@@ -2,11 +2,11 @@
 
 Build a searchable base of papers for your own literature review, from a list of papers you already have and a search of the open literature. The goal is an assistant that answers questions about those papers, cites the source of every claim, and refuses when the base has no answer.
 
-**Status:** collecting papers, splitting them into chunks and searching them works. Written answers, evaluation and the API are not built yet.
+**Status:** you can ask questions on your own computer and get short answers with sources. The answers have not been evaluated yet, and the API is not built.
 
 ## Use it for your own review
 
-You need Python 3.11. No API keys are needed.
+You need Python 3.11, and [Ollama](https://ollama.com) to write the answers on your own computer (the default model needs about 6 GB of GPU memory). No API keys are needed.
 
 1. **Install**
 
@@ -40,7 +40,8 @@ You need Python 3.11. No API keys are needed.
    | `search.exclude` | OpenAlex ids of off-topic or duplicate papers to leave out |
    | `tags` | Your own columns (method, population, dataset...), filled by patterns over title and abstract |
    | `chunks`, `embedding_model` | How text is split. The default model reads English only. |
-   | `retrieval` | Search by meaning (`dense`), by words (`bm25`) or both (`hybrid`), and how many chunks to return |
+   | `llm` | The Ollama model that writes the answers, its context size and number of tries |
+   | `retrieval` | Search by meaning (`dense`), by words (`bm25`) or both (`hybrid`), and how many chunks to return. `names` adds method names that the papers do not use for themselves. |
 
 5. **Run it**
 
@@ -48,12 +49,22 @@ You need Python 3.11. No API keys are needed.
    python -m litrag.ingest reviews/my-topic --pdfs    # metadata, abstracts, tags, open-access PDFs
    python -m litrag.chunk reviews/my-topic            # split everything into chunks
    python -m litrag.search reviews/my-topic           # build the search index
-   python -m litrag.search reviews/my-topic "How do papers handle large instances?"
    ```
 
    The ingest prints a coverage table. Check it before going on: if few papers have abstracts or tags, improve the queries or patterns and run it again. Finished calls are cached in `.cache/`, so repeating a run is cheap. OpenAlex allows a small number of free searches per day.
 
-6. **Add what is missing** (optional), in `reviews/my-topic/local/`, with files named by the paper's `id` in `papers.parquet`. Then run step 5 again.
+6. **Ask questions**
+
+   ```
+   ollama pull qwen3:8b
+   python -m litrag.ask reviews/my-topic                                # several questions in a row
+   python -m litrag.ask reviews/my-topic "What learning rate does POMO use?"
+   python -m litrag.search reviews/my-topic "What learning rate does POMO use?"    # only the passages, no LLM
+   ```
+
+   Name the method or paper you mean ("POMO", a full title, "Kool et al. 2019"), and its own text is searched first.
+
+7. **Add what is missing** (optional), in `reviews/my-topic/local/`, with files named by the paper's `id` in `papers.parquet`. Then run step 5 again.
 
    | File | Content |
    |---|---|
@@ -96,6 +107,8 @@ Retrieval and answer quality have not been measured yet. Those results will go h
 
 ## Known limits
 
+- **A source is not yet a proof.** The code rejects answers that cite something that was not retrieved, but it does not check that the passage says what the answer claims. In a first try, one wrong learning rate came with real but unrelated sources. Open the cited page before you use an answer.
+- "Which papers..." questions list at most the 12 passages that were retrieved, not every paper on the topic.
 - Tags come from patterns over title and abstract, so they miss what only the full text says.
 - Questions about details inside a paper can only work for papers with full text.
 - A few off-topic papers remain, and recent papers that few others cite yet can be missing.

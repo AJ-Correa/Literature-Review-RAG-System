@@ -67,7 +67,21 @@ chunks:
 
 retrieval:
   mode: hybrid          # dense, bm25 or hybrid
-  top_k: 8              # chunks returned
+  top_k: 12             # chunks returned
   candidates: 50        # chunks each method proposes before they are combined
   max_per_paper: 2      # so one paper cannot fill the whole answer
+  from_named_papers: 10 # of top_k, kept for papers the question names ("POMO", a full title, "Kool et al. 2019")
+  # Names that a paper's own title and abstract do not give. Others are found automatically.
+  names:
+    Attention Model: kool2019attention
+    AM: kool2019attention
+    S2V-DQN: dai2017learning
   query_prefix: "Represent this sentence for searching relevant passages: "  # what bge models expect
+
+# Writes the answers. Runs on your computer with Ollama: ollama pull qwen3:8b
+llm:
+  url: http://localhost:11434
+  model: qwen3:8b
+  context: 12288        # tokens; must hold all passages and the answer, or the question is refused with an error
+  max_answer: 800       # tokens
+  attempts: 2           # tries before refusing, when an answer cites something that was not retrieved
