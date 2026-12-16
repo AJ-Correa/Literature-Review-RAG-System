@@ -97,3 +97,7 @@ Retrieval and answer quality have not been measured yet. Those results will go h
 ```
 pytest
 ```
+
+## License
+
+The code is under the [MIT license](LICENSE). It does not cover the papers, which belong to their authors and publishers.
