@@ -1,4 +1,4 @@
-| field | cited by my papers (132) | found by search (872) | all (1004) |
+| field | seed papers (132) | found by search (872) | all (1004) |
 |---|---|---|---|
 | abstract | 121 (92%) | 690 (79%) | 811 (81%) |
 | problem | 98 (74%) | 754 (86%) | 852 (85%) |

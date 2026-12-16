@@ -1,5 +1,7 @@
 pandas==3.1.2
 pyarrow==26.0.1
+pypdfium2==5.15.2
+pytest==9.2.0
 PyYAML==6.0.5
 requests==2.34.2
-pytest==9.2.0
+tokenizers==0.23.3

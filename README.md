@@ -1,19 +1,75 @@
 # litreview-rag
 
-A RAG assistant over the literature on neural methods for vehicle routing. It is meant to cite the source papers for every claim and to refuse when the base has no answer.
+Build a searchable base of papers for your own literature review, from a list of papers you already have and a search of the open literature. The goal is an assistant that answers questions about those papers, cites the source of every claim, and refuses when the base has no answer.
 
-**Status: ingestion only.** Retrieval, evaluation and the API are not built yet.
+**Status:** collecting papers and splitting them into chunks works. Search, answers, evaluation and the API are not built yet.
 
-## The paper base
+## Use it for your own review
 
-`data/papers.parquet` has one row per paper, from two sources:
+You need Python 3.11. No API keys are needed.
 
-- **Cited by my papers:** every paper cited by [FiLMMeD](https://arxiv.org/abs/2604.28102), TuneNSearch (Computers & Operations Research, 2026) and [Locally Augmented Preferences](https://arxiv.org/abs/2608.24859), plus these three papers (`data/seeds.csv`).
-- **Found by search:** papers since 2015 with a routing term and a neural term in the title, from OpenAlex. The queries are in `config.yaml`.
+1. **Install**
 
-Coverage, as printed by the ingest:
+   ```
+   git clone https://github.com/AJ-Correa/Literature-Review-RAG-System.git
+   cd Literature-Review-RAG-System
+   python -m venv .venv
+   .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+   pip install -r requirements.txt -e .
+   ```
 
-| field | cited by my papers (132) | found by search (872) | all (1004) |
+2. **Create your review:** copy `reviews/template` to `reviews/my-topic`.
+
+3. **List the papers you already have** in `seeds.csv`. Each row needs a title or a DOI; a DOI is more reliable.
+
+   ```
+   title,year,doi
+   "Attention, learn to solve routing problems!",2019,10.48550/arxiv.1803.08475
+   ,,10.1038/s41746-020-00323-1
+   ```
+
+4. **Edit `config.yaml`:**
+
+   | Setting | What it does |
+   |---|---|
+   | `search.queries` | Finds more papers, in [OpenAlex](https://docs.openalex.org) filter syntax. Delete the `search` block to use only your own list. |
+   | `search.must_match` | Patterns that every search result must contain, to drop off-topic papers |
+   | `tags` | Your own columns (method, population, dataset...), filled by patterns over title and abstract |
+   | `chunks`, `embedding_model` | How text is split. The default model reads English only. |
+
+5. **Run it**
+
+   ```
+   python -m litrag.ingest reviews/my-topic --pdfs    # metadata, abstracts, tags, open-access PDFs
+   python -m litrag.chunk reviews/my-topic            # split everything into chunks
+   ```
+
+   The ingest prints a coverage table. Check it before going on: if few papers have abstracts or tags, improve the queries or patterns and run it again. Finished calls are cached in `.cache/`, so repeating a run is cheap. OpenAlex allows a small number of free searches per day.
+
+6. **Add what is missing** (optional), in `reviews/my-topic/local/`, with files named by the paper's `id` in `papers.parquet`. Then run step 5 again.
+
+   | File | Content |
+   |---|---|
+   | `pdfs/<id>.pdf` | A PDF you have access to |
+   | `notes/<id>.md` | Your notes on the paper |
+   | `abstracts/<id>.txt` | An abstract, used only when no open one was found |
+
+### What you get
+
+| File | Content | In git? |
+|---|---|---|
+| `papers.parquet` | One row per paper: id, title, authors, year, venue, DOI, link, citations and your tags | yes |
+| `coverage.md` | The coverage table | yes |
+| `local/papers.parquet` | The same table plus abstracts, notes and PDF paths | no |
+| `local/chunks.parquet` | The chunks, each with its paper, section and page | no |
+
+**Copyright:** abstracts, PDFs, full text and notes stay in `local/`, which git ignores. Keep it that way: open access does not always mean you may republish.
+
+## Results on the example review
+
+`reviews/neural-vrp` covers neural methods for vehicle routing: 132 seed papers, plus 872 found by search since 2015.
+
+| field | seed papers (132) | found by search (872) | all (1004) |
 |---|---|---|---|
 | abstract | 121 (92%) | 690 (79%) | 811 (81%) |
 | problem | 98 (74%) | 754 (86%) | 852 (85%) |
@@ -23,23 +79,21 @@ Coverage, as printed by the ingest:
 | notes | 0 (0%) | 0 (0%) | 0 (0%) |
 | pdf_path | 80 (61%) | 326 (37%) | 406 (40%) |
 
-Known limits:
+- **Abstracts:** 18 of the 811 were added by hand, so a fresh run gives about 793.
+- **PDFs:** 77 of the 483 open-access links failed, many of them at publishers that refuse scripts.
+- **Chunks:** 17,496, from 818 papers, 402 of them with full text. The other 186 papers have only a title and metadata, and are left out.
 
-- `problem`, `method` and `benchmark` are first-pass tags from regular expressions over title and abstract. Their accuracy has not been measured.
-- The title search misses papers that do not name the problem in the title, and lets in a few off-topic ones.
-- Missing abstracts are mostly Springer and Elsevier papers with no open abstract in OpenAlex, Semantic Scholar or arXiv.
-- 186 papers have neither an abstract nor a PDF, only a title and metadata.
+Retrieval and answer quality have not been measured yet. Those results will go here, including what did not work.
 
-Only metadata, links and tags are published. Abstracts, PDFs, full text and notes stay in `data/local/`, which git ignores; running the ingest fetches the abstracts again. 18 of the 811 abstracts come from my own bibliography, so a fresh run gives 793.
+## Known limits
 
-## Reproduce
+- Tags come from patterns, and their accuracy has not been measured.
+- A title search misses papers that do not name the topic in the title, and lets in a few off-topic ones.
+- PDFs that are scanned, garbled or not in English are detected and skipped (4 of 406 in the example).
+- Sections are found by pattern. Papers with unnumbered headings get coarse section names, some appendices are lost, and a few reference entries remain in the chunks.
 
-Python 3.11:
+## Tests
 
 ```
-pip install -r requirements.txt -e .
-python -m litrag.ingest          # rebuild the table; --pdfs also downloads open-access PDFs
 pytest
 ```
-
-OpenAlex gives a small free daily budget without a key. Finished calls are cached, so an interrupted run can be repeated. Results change as OpenAlex is updated.

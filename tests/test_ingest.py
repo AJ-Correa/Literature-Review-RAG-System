@@ -1,10 +1,14 @@
+import json
+from pathlib import Path
+
 import pandas as pd
 import pytest
 import yaml
 
 from litrag import ingest
 
-TAGS = yaml.safe_load((ingest.ROOT / "config.yaml").read_text(encoding="utf8"))["tags"]
+REVIEW = Path(__file__).parents[1] / "reviews" / "neural-vrp"
+TAGS = yaml.safe_load((REVIEW / "config.yaml").read_text(encoding="utf8"))["tags"]
 
 
 def test_abstract_is_rebuilt_in_word_order():
@@ -28,8 +32,8 @@ def test_same_title(a, b, same):
 
 
 @pytest.mark.parametrize("field, text, expected", [
-    ("problem", "A multi-depot VRP", {"MDVRP"}),
-    ("problem", "VRP with time windows (VRPTW)", {"VRPTW"}),
+    ("problem", "A multi-depot VRP", {"MDVRP", "VRP"}),
+    ("problem", "VRP with time windows (VRPTW)", {"VRPTW", "VRP"}),
     ("problem", "The vehicle routing problem", {"VRP"}),
     ("problem", "Flexible job shop", {"JSSP"}),
     ("problem", "Adam: stochastic optimization", set()),
@@ -47,16 +51,24 @@ def test_ids_are_unique_and_readable():
 
 
 def test_public_table_has_no_private_columns():
-    public = pd.read_parquet(ingest.DATA / "papers.parquet")
+    public = pd.read_parquet(REVIEW / "papers.parquet")
     assert not set(ingest.PRIVATE) & set(public.columns)
     assert public["id"].is_unique
 
 
-def test_local_abstract_fills_gaps_and_stays_out_of_the_public_table(tmp_path, monkeypatch):
-    monkeypatch.setattr(ingest, "LOCAL", tmp_path)
-    (tmp_path / "abstracts").mkdir()
+def test_local_abstract_fills_gaps_and_stays_out_of_the_public_table(tmp_path):
+    (tmp_path / "local" / "abstracts").mkdir(parents=True)
     for i in "ab":
-        (tmp_path / "abstracts" / f"{i}.txt").write_text("private", encoding="utf8")
+        (tmp_path / "local" / "abstracts" / f"{i}.txt").write_text("private", encoding="utf8")
     public = pd.DataFrame({"id": ["a", "b"], "abstract": ["open", ""]})
-    assert list(ingest.add_local(public).abstract) == ["open", "private"]
+    assert list(ingest.add_local(public, tmp_path).abstract) == ["open", "private"]
     assert list(public.abstract) == ["open", ""]
+
+
+def test_seeds_need_only_a_doi_or_a_title(monkeypatch):
+    work = {"title": "From OpenAlex", "publication_year": 2020, "authorships": []}
+    monkeypatch.setattr(ingest, "fetch", lambda m, url, **kw: json.dumps(work) if url.endswith("10.1/known") else None)
+    monkeypatch.setattr(ingest, "openalex", lambda flt: [])
+    monkeypatch.setattr(ingest, "arxiv_search", lambda titles: {})
+    seeds = pd.DataFrame([("", "", "10.1/known"), ("Only a title", "", ""), ("", "", "10.1/unknown")], columns=["title", "year", "doi"])
+    assert [(r["title"], r["year"]) for r in ingest.resolve_seeds(seeds)] == [("From OpenAlex", 2020), ("Only a title", 0)]

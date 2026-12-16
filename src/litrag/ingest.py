@@ -1,9 +1,10 @@
-"""Build the paper table: seeds.csv + literature search -> OpenAlex metadata -> parquet.
+"""Build the paper table of one review: seeds.csv + literature search -> OpenAlex metadata -> parquet.
 
-    python -m litrag.ingest          # metadata, abstracts, tags, coverage report
-    python -m litrag.ingest --pdfs   # also download open-access PDFs (local only)
+    python -m litrag.ingest reviews/neural-vrp          # metadata, abstracts, tags, coverage report
+    python -m litrag.ingest reviews/neural-vrp --pdfs   # also download open-access PDFs (local only)
 
-Writes data/papers.parquet (public) and data/local/papers.parquet (adds abstract, notes and pdf_path).
+A review is a folder with config.yaml and seeds.csv. Writes papers.parquet (public) and
+local/papers.parquet (adds abstract, notes and pdf_path) into it.
 """
 import argparse
 import hashlib
@@ -18,10 +19,7 @@ import pandas as pd
 import requests
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
-LOCAL = DATA / "local"
-CACHE = LOCAL / "cache"
+CACHE = Path(__file__).resolve().parents[2] / ".cache"
 PRIVATE = ["abstract", "notes", "pdf_path"]  # other authors' text and the user's own notes stay local
 
 OPENALEX = "https://api.openalex.org/works"
@@ -180,20 +178,23 @@ def resolve_seeds(seeds):
             text = fetch("GET", f"{OPENALEX}/doi:{s.doi}", params={"select": FIELDS})
             if text:
                 row = to_row(json.loads(text))
-                if not same_title(row["title"], s.title):
+                if s.title and not same_title(row["title"], s.title):
                     print(f"  DOI/title mismatch, kept DOI: {s.title!r} -> {row['title']!r}")
         else:
             hits = [w for w in by_title if same_title(w["title"], s.title)]
             if hits:
                 row = to_row(best(hits))
+        if row is None and not s.title:
+            print(f"  WARNING skipped, DOI not found and no title given: {s.doi or 'empty row'}")
+            continue
         if row is None:
             row = arxiv_search([s.title]).get(s.title)
         if row is None:
             print(f"  not found online, metadata from seeds.csv only: {s.title}")
-            row = {"openalex_id": "", "authors": [], "venue": "", "doi": s.doi, "abstract": "",
+            row = {"openalex_id": "", "year": 0, "authors": [], "venue": "", "doi": s.doi, "abstract": "",
                    "cited_by_count": 0, "pdf_url": ""}
-        # our own bibliography is right about title and year; OpenAlex often has the preprint's
-        rows.append(row | {"title": s.title, "year": int(s.year), "cited_by": s.cited_by, "source": "seed"})
+        # the user's bibliography is right about title and year; OpenAlex often has the preprint's
+        rows.append(row | {"title": s.title or row["title"], "year": int(s.year or row["year"]), "source": "seed"})
     return rows
 
 
@@ -209,7 +210,7 @@ def search_literature(cfg, seed_rows):
             elif w["id"].rsplit("/", 1)[-1] not in known_ids and not any(same_title(w["title"], r["title"]) for r in seed_rows):
                 groups.setdefault(title_key(w["title"]), []).append(w)
     print(f"  search: {len(groups)} new papers, {len(dropped)} off-topic hits dropped")
-    return [to_row(best(g)) | {"cited_by": "", "source": "search"} for g in groups.values()]
+    return [to_row(best(g)) | {"source": "search"} for g in groups.values()]
 
 
 def fill_abstracts(rows):
@@ -260,13 +261,11 @@ def add_tags(df, tags):
     text = df.title + ". " + df.abstract
     for field, patterns in tags.items():
         df[field] = [tag(t, patterns) for t in text]
-    # plain "VRP" only when no specific variant matched
-    df["problem"] = [[p for p in ps if p != "VRP"] if set(ps) - {"VRP", "TSP"} else ps for ps in df.problem]
     return df
 
 
-def download_pdfs(df):
-    folder = LOCAL / "pdfs"
+def download_pdfs(df, review):
+    folder = review / "local" / "pdfs"
     folder.mkdir(parents=True, exist_ok=True)
     failed = 0
     todo = [r for r in df.itertuples() if r.pdf_url and not (folder / f"{r.id}.pdf").exists()]
@@ -285,23 +284,23 @@ def download_pdfs(df):
     print(f"  pdfs: {len(todo) - failed} downloaded, {failed} failed")
 
 
-def add_local(df):
-    """Files named by paper id: notes/<id>.md, pdfs/<id>.pdf, abstracts/<id>.txt (only used when no open one exists)."""
+def add_local(df, review):
+    """Files in <review>/local named by paper id: notes/<id>.md, pdfs/<id>.pdf, abstracts/<id>.txt (only used when no open one exists)."""
     def read(folder, name):
-        p = LOCAL / folder / name
+        p = review / "local" / folder / name
         return p.read_text(encoding="utf8").strip() if p.exists() else ""
 
     def pdf(i):
-        p = LOCAL / "pdfs" / f"{i}.pdf"
-        return p.relative_to(ROOT).as_posix() if p.exists() else ""
+        p = review / "local" / "pdfs" / f"{i}.pdf"
+        return p.relative_to(review).as_posix() if p.exists() else ""
     return df.assign(abstract=[a or read("abstracts", f"{i}.txt") for i, a in zip(df.id, df.abstract)],
                      notes=[read("notes", f"{i}.md") for i in df.id], pdf_path=df.id.map(pdf))
 
 
-def coverage(df):
-    groups = {"cited by my papers": df[df.source == "seed"], "found by search": df[df.source == "search"], "all": df}
+def coverage(df, tags):
+    groups = {"seed papers": df[df.source == "seed"], "found by search": df[df.source == "search"], "all": df}
     out = ["| field | " + " | ".join(f"{k} ({len(g)})" for k, g in groups.items()) + " |", "|---" * 4 + "|"]
-    for f in ["abstract", "problem", "method", "benchmark", "doi", "notes", "pdf_path"]:
+    for f in ["abstract", *tags, "doi", "notes", "pdf_path"]:
         cells = [f"{(n := int((g[f].str.len() > 0).sum()))} ({100 * n / max(len(g), 1):.0f}%)" for g in groups.values()]
         out.append(f"| {f} | " + " | ".join(cells) + " |")
     return "\n".join(out)
@@ -309,24 +308,26 @@ def coverage(df):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pdfs", action="store_true", help="download open-access PDFs to data/local/pdfs")
+    ap.add_argument("review", type=Path, help="folder with config.yaml and seeds.csv")
+    ap.add_argument("--pdfs", action="store_true", help="download open-access PDFs to <review>/local/pdfs")
     args = ap.parse_args()
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf8"))
+    cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
 
-    seeds = pd.read_csv(DATA / "seeds.csv", dtype=str, keep_default_na=False)
+    seeds = pd.read_csv(args.review / "seeds.csv", dtype=str, keep_default_na=False)
     rows = resolve_seeds(seeds)
-    rows += search_literature(cfg["search"], rows)
+    if cfg.get("search"):
+        rows += search_literature(cfg["search"], rows)
     fill_abstracts(rows)
     df = add_tags(add_ids(pd.DataFrame(rows)), cfg["tags"])
     if args.pdfs:
-        download_pdfs(df)
-    df = add_local(df)
+        download_pdfs(df, args.review)
+    df = add_local(df, args.review)
 
-    LOCAL.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(LOCAL / "papers.parquet", index=False)
-    df.drop(columns=PRIVATE).to_parquet(DATA / "papers.parquet", index=False)
-    report = coverage(df)
-    (DATA / "coverage.md").write_text(report + "\n", encoding="utf8")
+    (args.review / "local").mkdir(parents=True, exist_ok=True)
+    df.to_parquet(args.review / "local" / "papers.parquet", index=False)
+    df.drop(columns=PRIVATE).to_parquet(args.review / "papers.parquet", index=False)
+    report = coverage(df, cfg["tags"])
+    (args.review / "coverage.md").write_text(report + "\n", encoding="utf8")
     print(report)
 
 

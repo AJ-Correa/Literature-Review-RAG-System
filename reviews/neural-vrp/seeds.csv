@@ -1,0 +1,133 @@
+title,year,doi
+A generic exact solver for vehicle routing and related problems,2020,10.1007/s10107-020-01523-z
+A genetic algorithm for the vehicle routing problem,2003,10.1016/s0305-0548(02)00051-5
+A hybrid genetic algorithm with adaptive diversity management for a large class of vehicle routing problems with time-windows,2013,10.1016/j.cor.2012.07.018
+A hybrid genetic – Particle Swarm Optimization Algorithm for the vehicle routing problem,2010,10.1016/j.eswa.2009.06.085
+A learning-based iterative method for solving vehicle routing problems,2020,
+A Memetic Algorithm for the Pickup and Delivery Problem with Time Windows Using Selective Route Exchange Crossover,2010,
+A mixed-curvature based pre-training paradigm for multi-task vehicle routing solver,2025,
+A New Heuristic for the Multi-Depot Vehicle Routing Problem that Improves upon Best-Known Solutions,1993,10.1080/01966324.1993.10737363
+A new matheuristic approach for the multi-depot vehicle routing problem with inter-depot routes,2020,10.1007/s00291-019-00568-7
+A particle swarm optimization for the vehicle routing problem with simultaneous pickup and delivery,2009,10.1016/j.cor.2008.04.003
+A reinforcement learning-based multi-agent framework applied for solving routing and scheduling problems,2019,10.1016/j.eswa.2019.04.056
+A reinforcement learning-Variable neighborhood search method for the capacitated Vehicle Routing Problem,2023,10.1016/j.eswa.2022.118812
+A review of dynamic vehicle routing problems,2013,10.1016/j.ejor.2012.08.015
+A scalable learning approach for the capacitated vehicle routing problem,2024,10.1016/j.cor.2024.106787
+A simple and effective evolutionary algorithm for the vehicle routing problem,2004,10.1016/s0305-0548(03)00158-8
+A survey on multi-task learning,2022,10.1109/tkde.2021.3070203
+A Survey on Transfer Learning,2010,10.1109/tkde.2009.191
+A tabu search heuristic for periodic and multi-depot vehicle routing problems,1997,10.1002/(sici)1097-0037(199709)30:2<105::aid-net5>3.0.co;2-g
+A tabu search heuristic for the multi-depot vehicle routing problem,1996,10.1016/0305-0548(95)o0026-p
+A Tabu Search Heuristic for the Vehicle Routing Problem,1994,10.1287/mnsc.40.10.1276
+A two-stage hybrid algorithm for pickup and delivery vehicle routing problems with time windows,2006,10.1016/j.cor.2004.08.001
+Adam: A method for stochastic optimization,2015,10.48550/arxiv.1412.6980
+Algorithms for the Vehicle Routing and Scheduling Problems with Time Window Constraints,1987,
+An Adaptive Large Neighborhood Search Heuristic for the Pickup and Delivery Problem with Time Windows,2006,10.1287/trsc.1050.0135
+An Algorithm for the Vehicle-dispatching Problem,1969,10.1057/jors.1969.75
+An effective implementation of the Lin-Kernighan traveling salesman heuristic,2000,10.1016/s0377-2217(99)00284-2
+An efficient variable neighborhood search with tabu shaking for a class of multi-depot vehicle routing problems,2021,10.1016/j.cor.2021.105269
+An Extension of the Lin-Kernighan-Helsgaun TSP Solver for Constrained Traveling Salesman and Vehicle Routing Problems,2017,
+An improved simulated annealing algorithm with crossover operator for capacitated vehicle routing problem,2021,10.1016/j.swevo.2021.100911
+An overview of multi-task learning in deep neural networks,2017,10.48550/arxiv.1706.05098
+Ant colony system: a cooperative learning approach to the traveling salesman problem,1997,10.1109/4235.585892
+"Artificial intelligence for industry 4.0: Systematic review of applications, challenges, and opportunities",2023,10.1016/j.eswa.2022.119456
+Attention is all you need,2017,10.48550/arxiv.1706.03762
+"Attention, learn to solve routing problems!",2019,
+Automatic differentiation in PyTorch,2017,
+Boosting neural combinatorial optimization for large-scale vehicle routing problems,2025,
+BOPO: Neural combinatorial optimization via best-anchored and objective-guided preference optimization,2025,
+BQ-NCO: Bisimulation quotienting for efficient neural combinatorial optimization,2023,
+CaDA: Cross-problem routing solver with constraint-aware dual-attention,2025,
+Chain-of-context learning: Dynamic constraint understanding for multi-task VRPs,2026,
+Collaboration! Towards robust neural methods for routing problems,2024,
+Collaborative multi-depot logistics network design with time window assignment,2020,10.1016/j.eswa.2019.112910
+Combinatorial optimization with policy adaptation using latent space search,2023,
+Cross-Problem Learning for Solving Vehicle Routing Problems,2024,
+Decoupled weight decay regularization,2019,10.48550/arxiv.1711.05101
+Deep reinforcement learning in smart manufacturing: A review and prospects,2023,10.1016/j.cirpj.2022.11.003
+Direct preference optimization: Your language model is secretly a reward model,2023,
+Dual-branch distance-aware neural solver for cross-distribution vehicle routing problems,2026,
+Fifty Years of Vehicle Routing,2009,10.1287/trsc.1090.0301
+FiLM: Visual reasoning with a general conditioning layer,2018,
+FiLMMeD: Feature-wise Linear Modulation for Cross-Problem Multi-Depot Vehicle Routing,2026,10.48550/arxiv.2604.28102
+Generalize a small pre-trained model to arbitrarily large TSP instances,2021,
+Generalize learned heuristics to solve large-scale vehicle routing problems in real-time,2023,
+GLOP: Learning global partition and local construction for solving large-scale routing problems in real-time,2024,
+GLU variants improve transformer,2020,10.48550/arxiv.2002.05202
+Gradient surgery for multi-task learning,2020,
+Graph Attention Networks,2018,10.48550/arxiv.1710.10903
+Graph neural network guided local search for the traveling salesperson problem,2022,
+Hybrid genetic search for the CVRP: Open-source implementation and SWAP* neighborhood,2022,10.1016/j.cor.2021.105643
+Hypernetworks,2017,10.48550/arxiv.1609.09106
+Improving Cross-Problem Vehicle Routing with Locally Augmented Preferences and Representation Disentanglement,2026,10.48550/arxiv.2608.24859
+Integrated production inventory routing planning for intelligent food logistics systems,2019,10.1109/tits.2018.2835145
+Language models are unsupervised multitask learners,2019,
+Learning 2-opt heuristics for the traveling salesman problem via deep reinforcement learning,2020,
+Learning collaborative policies to solve NP-hard routing problems,2021,
+Learning Generalizable Models for Vehicle Routing Problems via Knowledge Distillation,2022,
+Learning improvement heuristics for solving routing problems,2022,10.1109/tnnls.2021.3068828
+Learning to delegate for large-scale vehicle routing,2021,
+Learning to handle complex constraints for vehicle routing problems,2025,
+Learning to iteratively solve routing problems with dual-aspect collaborative transformer,2021,
+Learning to perform local rewriting for combinatorial optimization,2019,
+Learning to search feasible and infeasible regions of routing problems with flexible neural k-opt,2023,
+Machine learning for combinatorial optimization: A methodological tour d'horizon,2021,10.1016/j.ejor.2020.07.063
+Machine learning to solve vehicle routing problems: A survey,2024,10.1109/tits.2023.3334976
+Matrix Encoding Networks for Neural Combinatorial Optimization,2021,
+Metastrategy simulated annealing and tabu search algorithms for the vehicle routing problem,1993,10.1007/bf02023004
+MTL-KD: Multi-task learning via knowledge distillation for generalizable neural vehicle routing solver,2025,
+Multi-decoder attention model with embedding glimpse for solving vehicle routing problems,2021,
+Multi-task deep reinforcement learning with PopArt,2019,10.1609/aaai.v33i01.33013796
+Multi-task learning for routing problem with cross-problem zero-shot generalization,2024,10.1145/3637528.3672040
+Multi-task vehicle routing solver via mixture of specialized experts under state-decomposable MDP,2025,
+Multi-terminal vehicle-dispatch algorithm,1976,10.1016/0305-0483(76)90097-9
+Multi-type attention for solving multi-depot vehicle routing problems,2024,10.1109/tits.2024.3413077
+MVMoE: Multi-task vehicle routing solver with mixture-of-experts,2024,
+Neural Airport Ground Handling,2023,10.1109/tits.2023.3253552
+Neural combinatorial optimization with heavy decoder: Toward large scale generalization,2023,
+Neural combinatorial optimization with reinforcement learning,2017,
+Neural large neighborhood search for the capacitated vehicle routing problem,2020,10.3233/faia200124
+NeuroLKH: Combining deep learning model with Lin-Kernighan-Helsgaun heuristic for solving the traveling salesman problem,2021,
+New benchmark instances for the capacitated vehicle routing problem,2017,10.1016/j.ejor.2016.08.012
+On the Generalization of Neural Combinatorial Optimization Heuristics,2023,
+Pointer networks,2015,10.48550/arxiv.1506.03134
+POMO: Policy optimization with multiple optima for reinforcement learning,2020,
+PomtVRS: Preference-optimized multi-task vehicle routing solver with preference gating,2026,
+Preference optimization for combinatorial optimization problems,2025,
+Progressive layered extraction (PLE): A novel multi-task learning (MTL) model for personalized recommendations,2020,10.1145/3383313.3412236
+PyVRP: A high-performance VRP solver package,2024,10.1287/ijoc.2023.0055
+RBG: Hierarchically solving large-scale routing problems in logistic systems via reinforcement learning,2022,
+Recent exact algorithms for solving the vehicle routing problem under capacity and time window constraints,2012,10.1016/j.ejor.2011.07.037
+ReDe: Exploring relay transportation for efficient last-mile delivery,2023,10.1109/icde55515.2023.00230
+Reinforcement learning for combinatorial optimization: A survey,2021,10.1016/j.cor.2021.105400
+Reinforcement learning for solving the vehicle routing problem,2018,
+Reinforcement Learning: An Introduction,1998,10.1109/tnn.1998.712192
+Rethinking light decoder-based solvers for vehicle routing problems,2025,
+"Review of Vehicle Routing Problems: Models, Classification and Solving Algorithms",2022,10.1007/s11831-021-09574-x
+RoFormer: Enhanced transformer with rotary position embedding,2024,10.1016/j.neucom.2023.127063
+Root mean square layer normalization,2019,
+RouteFinder: Towards Foundation Models for Vehicle Routing Problems,2025,
+Select and optimize: Learning to solve large-scale TSP instances,2023,
+"Self-Improvement for Neural Combinatorial Optimization: Sample without Replacement, but Improvement",2024,
+Self-labeling the job shop scheduling problem,2024,
+SHIELD: Multi-task multi-distribution vehicle routing solver with sparsity and hierarchy,2025,
+Simple statistical gradient-following algorithms for connectionist reinforcement learning,1992,10.1007/bf00992696
+Soft parameter sharing model for cross-problem generalization in vehicle routing problems,2026,10.1109/tai.2025.3576336
+Solve routing problems with a residual edge-graph attention neural network,2022,10.1016/j.neucom.2022.08.005
+Sym-NCO: Leveraging symmetricity for neural combinatorial optimization,2022,
+"The Impact of Metaheuristics on Solving the Vehicle Routing Problem: Algorithms, Problem Sets, and Computational Results",1998,10.1007/978-1-4615-5755-5_2
+The multi-depot vehicle routing problem with inter-depot routes,2007,10.1016/j.ejor.2005.08.015
+"The vehicle routing problem in the last decade: variants, taxonomy and metaheuristics",2023,10.1016/j.procs.2023.03.051
+The vehicle routing problem: An overview of exact and approximate algorithms,1992,10.1016/0377-2217(92)90192-c
+The vehicle routing problem: State of the art classification and review,2016,10.1016/j.cie.2015.12.007
+Towards omni-generalizable neural methods for vehicle routing problems,2023,
+TSPLIB—A Traveling Salesman Problem Library,1991,10.1287/ijoc.3.4.376
+TuneNSearch: A hybrid transfer learning and local search approach for solving vehicle routing problems,2026,
+UDC: A unified neural divide-and-conquer framework for large-scale combinatorial optimization problems,2024,
+Unified language model pre-training for natural language understanding and generation,2019,
+Variable neighborhood search,1997,10.1016/s0305-0548(97)00031-2
+Vehicle routing problem with drones,2019,10.1016/j.trb.2019.03.005
+Vehicle routing problems for city logistics,2017,10.1007/s13676-014-0074-0
+Visual Classification With Multitask Joint Sparse Representation,2012,
+Visualizing data using t-SNE,2008,
+Winner takes it all: Training performant RL populations for combinatorial optimization,2023,

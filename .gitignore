@@ -1,5 +1,6 @@
-# never publish: PDFs, full text, private notes, API cache
-data/local/
+# other authors' text, PDFs, notes and anything built from them
+reviews/*/local/
+.cache/
 *.pdf
 *.faiss
 indexes/
