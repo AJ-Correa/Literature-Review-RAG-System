@@ -1,0 +1,11 @@
+# never publish: PDFs, full text, private notes, API cache
+data/local/
+*.pdf
+*.faiss
+indexes/
+mlruns/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/

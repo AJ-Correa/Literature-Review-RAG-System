@@ -1,0 +1,54 @@
+# Literature search that extends data/seeds.csv (OpenAlex filter syntax, one request series per entry).
+search:
+  from_year: 2015
+  queries:
+    - >-
+      title.search:("vehicle routing" OR "routing problem" OR "routing problems" OR "traveling salesman"
+      OR "travelling salesman" OR "traveling salesperson" OR TSP OR CVRP OR VRP)
+      AND (neural OR "reinforcement learning" OR "deep learning" OR attention OR transformer
+      OR "pointer network" OR "learning to" OR "language model" OR "language models" OR diffusion)
+    - 'title.search:"neural combinatorial optimization"'
+  # A search hit is kept only if title + abstract match both (TSP is also a chip and a tunnel sensor).
+  must_match:
+    - 'vehicle.routing|routing problem|sales(man|person)|combinatorial optimi[sz]ation|\bCVRP|(solv\w*|for|neural|dynamic|electric|heterogeneous|capacitated)( \w+)? (TSP|VRPs?)\b(?!-)|\b(TSP|VRPs?) (\w+ )?(problem|solver|instance|algorithm|heuristic|optimi)'
+    - 'neural|deep|reinforcement learning|transformer|attention|language model|diffusion|machine learning|learning.based|learning to|q.learning|meta.learning|pointer net'
+  types: [article, preprint, conference-paper, conference-abstract, book-chapter, review, dissertation, report, other]
+  not_a_paper: '.*(ovarian cancer|TSP pattern design)|software and data|replication (data|package)|comment on|(data|code|dataset|supplement\w*)( \w+)? for\b|correction|erratum|retract'
+
+# First-pass tags: regexes over title + abstract (case-insensitive). A paper can have several tags.
+tags:
+  problem:
+    TSP: '\bA?TSP\b|travell?ing sales(man|person)'
+    CVRP: '\bCVRP\b|capacitated (vehicle|VRP)'
+    VRPTW: '\w*VRP\w*TW\b|routing problems? with (\w+ )?time.windows?'
+    MDVRP: '\bMD\w*VRP|multi.?depot'
+    PDP: '\bPDP|pick.?up.and.delivery|pick.?up.delivery'
+    EVRP: '\bE-?VRP|electric vehicle'
+    DVRP: '\bDVRP|dynamic (\w+ )?(vehicle routing|VRP|travell?ing)|online vehicle routing'
+    SVRP: '\bSVRP|stochastic (\w+ )?(vehicle routing|VRP|travell?ing)'
+    HVRP: 'heterogeneous (\w+ )?(vehicle|fleet|capacitated)'
+    multi-task VRP: 'multi.?task (\w+ )?(vehicle|VRP|routing)|cross.problem|VRP variants'
+    JSSP: '\bF?JSS?P\b|job.?shop'
+    VRP: '\bVRPs?\b|vehicle.routing'
+  method:
+    RL: 'reinforcement learning|\bD?RL\b|policy gradient|\bREINFORCE\b|Q.learning|actor.critic'
+    Transformer/attention: 'transformer|attention'
+    GNN: 'graph (neural|attention|convolution\w*|transformer)|\bG(NN|CN|AT)s?\b'
+    Pointer network: 'pointer net'
+    RNN: '\bLSTM\b|recurrent neural'
+    Diffusion: 'diffusion'
+    LLM: 'large language model|\bLLMs?\b'
+    Supervised/imitation: 'supervised|imitation learning|self.improve'
+    Preference optimization: 'preference.optimi|preference.based'
+    Multi-task learning: 'multi.?task|mixture.of.experts|foundation model'
+    Neural improvement: 'improvement heuristic|learn\w* (to )?(improve|search|2.opt)|neural.{0,20}(local|neighbou?rhood) search|iterative(ly)? (solv|refin|improv)'
+    Local search: 'local search|2-opt|k-opt|neighbou?rhood search|Lin.Kernighan'
+    Metaheuristic: 'meta.?heuristic|genetic|tabu|simulated annealing|ant colony|particle swarm|memetic|evolutionary algorithm'
+    Exact: 'exact (algorithm|method|solver|approach)|branch.and.|column generation'
+    Survey: '^[^.]*(\bsurvey\b|\breview\b|state of the art classification|taxonomy)'  # title only
+  benchmark:
+    CVRPLIB: 'CVRPLib|\bset.?X\b'
+    TSPLIB: 'TSPLib'
+    Solomon: '\bSolomon'
+    Gehring-Homberger: 'Homberger'
+    Cordeau: "Cordeau('s)? (instances|benchmark|dataset)"
