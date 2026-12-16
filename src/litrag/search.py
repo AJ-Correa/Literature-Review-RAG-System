@@ -87,7 +87,7 @@ class Searcher:
             raise SystemExit(f"The index is missing or out of date. Build it: python -m litrag.search {review}")
         self.chunks = pd.read_parquet(review / "local" / "chunks.parquet")
         self.index = faiss.read_index(str(review / "local" / "chunks.faiss"))
-        self.model = SentenceTransformer(cfg["embedding_model"])
+        self.model = SentenceTransformer(cfg["embedding_model"], device="cpu")  # one question is quick; leaves the GPU to the LLM
         self.bm25 = BM25([words(t) for t in self.chunks.text])
         self.papers = pd.read_parquet(review / "local" / "papers.parquet")
         self.names = paper_names(self.papers, self.cfg.get("names") or {})
@@ -119,18 +119,29 @@ class Searcher:
             scores[~np.isin(np.arange(len(scores)), only)] = 0
         return [i for i in np.argsort(-scores, kind="stable")[:n].tolist() if scores[i] > 0]
 
+    def rank(self, query, mode=None, only=None, n=None):
+        """Chunks by relevance, best first. `only` limits them to some row numbers."""
+        methods = {"dense": [self.dense], "bm25": [self.sparse], "hybrid": [self.dense, self.sparse]}[mode or self.cfg["mode"]]
+        return self.chunks.iloc[fuse([m(query, n or self.cfg["candidates"], only) for m in methods])]
+
+    def in_papers(self, query, ids, mode=None):
+        return self.rank(self.without_names(query) or query, mode, np.flatnonzero(self.chunks.paper_id.isin(ids)))
+
+    def top_papers(self, query, n, year_from=None, year_to=None):
+        """Ids of the n papers with the most relevant chunks, published in the given years."""
+        years = self.papers.set_index("id").year
+        years = self.chunks.paper_id.map(years)
+        only = np.flatnonzero((years >= (year_from or 0)) & (years <= (year_to or 9999)))
+        return list(self.rank(query, only=only, n=20 * n).paper_id.unique()[:n])
+
     def search(self, query, mode=None, top_k=None):
         """The best chunks: first from the papers the question names, then at most `max_per_paper` from each paper."""
-        mode, n, top_k = mode or self.cfg["mode"], self.cfg["candidates"], top_k or self.cfg["top_k"]
-
-        def rank(query, only=None):
-            methods = {"dense": [self.dense], "bm25": [self.sparse], "hybrid": [self.dense, self.sparse]}[mode]
-            return self.chunks.iloc[fuse([m(query, n, only) for m in methods])]
-        hits = rank(query)
+        top_k = top_k or self.cfg["top_k"]
+        hits = self.rank(query, mode)
         hits = hits[hits.groupby("paper_id").cumcount() < self.cfg["max_per_paper"]]
         if named := self.named(query):
             share = self.cfg["from_named_papers"]
-            own = rank(self.without_names(query) or query, np.flatnonzero(self.chunks.paper_id.isin(named)))
+            own = self.in_papers(query, named, mode)
             own = own[own.groupby("paper_id").cumcount() < max(1, share // len(named))].head(share)
             hits = pd.concat([own, hits[~hits.chunk_id.isin(own.chunk_id)]])
         return hits.head(top_k)
