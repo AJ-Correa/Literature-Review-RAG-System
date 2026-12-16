@@ -62,3 +62,11 @@ def test_chunks_respect_size_overlap_and_cover_the_text():
     assert bodies[0][-5:] == bodies[1][:5]
     assert list(dict.fromkeys(w for b in bodies for w in b)) == words
     assert len({c["chunk_id"] for c in out}) == len(out)
+
+
+def test_checklists_and_tables_of_contents_are_dropped():
+    tok = Tokenizer(models.WordLevel({"[UNK]": 0}, unk_token="[UNK]"))
+    tok.pre_tokenizer = pre_tokenizers.Whitespace()
+    for text, kept in (("Answer: [Yes]\nGuidelines:\nAnswer: [No]", 0), ("1 A . . . . . . . . . 2\n" * 3, 0), ("A route of cost [12].", 1)):
+        paper = SimpleNamespace(id="x", title="T", abstract=text, notes="")
+        assert len(chunk.chunk_paper(paper, [], tok, size=200, overlap=5)) == kept

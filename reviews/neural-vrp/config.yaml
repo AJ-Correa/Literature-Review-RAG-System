@@ -1,6 +1,7 @@
 # Literature search that extends seeds.csv (OpenAlex filter syntax, one request series per entry).
 search:
   from_year: 2015
+  cited_by_at_least: 3  # also add on-topic papers that this many papers of the base cite
   queries:
     - >-
       title.search:("vehicle routing" OR "routing problem" OR "routing problems" OR "traveling salesman"
@@ -10,10 +11,17 @@ search:
     - 'title.search:"neural combinatorial optimization"'
   # A search hit is kept only if title + abstract match both (TSP is also a chip and a tunnel sensor).
   must_match:
-    - 'vehicle.routing|routing problem|sales(man|person)|combinatorial optimi[sz]ation|\bCVRP|(solv\w*|for|neural|dynamic|electric|heterogeneous|capacitated)( \w+)? (TSP|VRPs?)\b(?!-)|\b(TSP|VRPs?) (\w+ )?(problem|solver|instance|algorithm|heuristic|optimi)'
-    - 'neural|deep|reinforcement learning|transformer|attention|language model|diffusion|machine learning|learning.based|learning to|q.learning|meta.learning|pointer net'
+    - 'vehicle.routing|routing problem|sales(man|person)|combinatorial optimi[sz]ation|(neural|learning for) routing|pick.?up.and.delivery problem|\bCVRP|(solv\w*|for|neural|dynamic|electric|heterogeneous|capacitated)( \w+)? (TSP|VRPs?)\b(?!-)|\b(TSP|VRPs?) (\w+ )?(problem|solver|instance|algorithm|heuristic|optimi)'
+    - 'neural|deep|reinforcement learning|transformer|(?<!received )(?<!significant )(?<!particular )(?<!much )(?<!more )(?<!less )(?<!growing )(?<!increasing )(?<!limited )(?<!great )(?<!considerable )(?<!little )(?<!substantial )(?<!of )(?<!massive )(?<!getting )(?<!meet )(?<!their )(?<!main )(?<!paid )(?<!research )attention(?! (to|of|due|from|because|in recent)\b)|language model|diffusion|machine learning|learning.based|learning to|q.learning|meta.learning|pointer net|policy gradient|GFlowNet|autoencoder|learn(ing|ed) (a |large |local |improvement )?(heuristic|latent|neighbou?rhood|search)'
   types: [article, preprint, conference-paper, conference-abstract, book-chapter, review, dissertation, report, other]
   not_a_paper: '.*(ovarian cancer|TSP pattern design)|software and data|replication (data|package)|comment on|(data|code|dataset|supplement\w*)( \w+)? for\b|correction|erratum|retract'
+  # OpenAlex ids left out by hand.
+  exclude: [
+    # off topic: chip and packet routing, ride dispatch, road damage, encryption, no learning method
+    W2922272109, W3043621356, W2991927147, W3007953558, W3191952621, W3101837284, W3041529725, W4412947803,
+    W3095180254, W3087809036, W4291570741, W3204413990, W3178514907, W4387757667, W7162190857, W4415270240,
+    # second version of a paper that is already in
+    W2242814429, W2970846040, W7225552814, W4405849121, W4417511354]
 
 # First-pass tags: regexes over title + abstract (case-insensitive). A paper can have several tags.
 tags:
@@ -24,34 +32,31 @@ tags:
     MDVRP: '\bMD\w*VRP|multi.?depot'
     PDP: '\bPDP|pick.?up.and.delivery|pick.?up.delivery'
     EVRP: '\bE-?VRP|electric vehicle'
-    DVRP: '\bDVRP|dynamic (\w+ )?(vehicle routing|VRP|travell?ing)|online vehicle routing'
-    SVRP: '\bSVRP|stochastic (\w+ )?(vehicle routing|VRP|travell?ing)'
+    DVRP: '\bDVRP|dynamic ([\w-]+ ){0,4}(vehicle routing|VRP|travell?ing|pick.?up)|online vehicle routing'
+    SVRP: '\bSVRP|stochastic ([\w-]+ ){0,3}(vehicle routing|VRP|travell?ing|rout(e|ing)|requests?|demands?|travel times?|customers?)\b'
     HVRP: 'heterogeneous (\w+ )?(vehicle|fleet|capacitated)'
-    multi-task VRP: 'multi.?task (\w+ )?(vehicle|VRP|routing)|cross.problem|VRP variants'
+    multi-task VRP: 'multi.?task (\w+ )?(vehicle|VRP|routing)|cross.problem|(unified|foundation)[^.]{0,60}(VRP|rout(e|ing))'
     JSSP: '\bF?JSS?P\b|job.?shop'
     VRP: '\bVRPs?\b|vehicle.routing'
   method:
     RL: 'reinforcement learning|\bD?RL\b|policy gradient|\bREINFORCE\b|Q.learning|actor.critic'
-    Transformer/attention: 'transformer|attention'
+    # Attention is the wider tag: every Transformer uses it, pointer networks do too. The long tail skips "received attention".
+    Transformer: 'transformer|attention model|multi.?head|self.attention|\bPOMO\b'
+    Attention: 'transformer|pointer net|\bPOMO\b|(?<!received )(?<!significant )(?<!particular )(?<!much )(?<!more )(?<!less )(?<!growing )(?<!increasing )(?<!limited )(?<!great )(?<!considerable )(?<!little )(?<!substantial )(?<!of )(?<!massive )(?<!getting )(?<!meet )(?<!their )(?<!main )(?<!paid )(?<!research )attention(?!s? (to|due|from|because|in recent)\b)'
     GNN: 'graph (neural|attention|convolution\w*|transformer)|\bG(NN|CN|AT)s?\b'
     Pointer network: 'pointer net'
     RNN: '\bLSTM\b|recurrent neural'
     Diffusion: 'diffusion'
     LLM: 'large language model|\bLLMs?\b'
-    Supervised/imitation: 'supervised|imitation learning|self.improve'
+    Supervised/imitation: '\b(semi.|self.)?supervised|imitation learning|self.improve'
     Preference optimization: 'preference.optimi|preference.based'
     Multi-task learning: 'multi.?task|mixture.of.experts|foundation model'
     Neural improvement: 'improvement heuristic|learn\w* (to )?(improve|search|2.opt)|neural.{0,20}(local|neighbou?rhood) search|iterative(ly)? (solv|refin|improv)'
-    Local search: 'local search|2-opt|k-opt|neighbou?rhood search|Lin.Kernighan'
-    Metaheuristic: 'meta.?heuristic|genetic|tabu|simulated annealing|ant colony|particle swarm|memetic|evolutionary algorithm'
-    Exact: 'exact (algorithm|method|solver|approach)|branch.and.|column generation'
-    Survey: '^[^.]*(\bsurvey\b|\breview\b|state of the art classification|taxonomy)'  # title only
-  benchmark:
-    CVRPLIB: 'CVRPLib|\bset.?X\b'
-    TSPLIB: 'TSPLib'
-    Solomon: '\bSolomon'
-    Gehring-Homberger: 'Homberger'
-    Cordeau: "Cordeau('s)? (instances|benchmark|dataset)"
+    # The next three count only in the title or where the authors say they use it, not as a baseline or background.
+    Local search: '^[^.]*(local search|2-opt|k-opt|neighbou?rhood search|Lin.Kernighan)|\b(we|paper|study|work|approach|method|algorithm|framework)\b[^.]{0,40}\b(propos|develop|present|introduc|design|combin|integrat|embed|hybrid|augment|enhanc|implement|employ|utili[sz]|incorporat|leverag)\w*[^.]{0,120}(local search|2-opt|k-opt|neighbou?rhood search|Lin.Kernighan)'
+    Metaheuristic: '^[^.]*(meta.?heuristic|genetic (algorithm|search)|tabu search|NSGA|swarm|simulated annealing|ant colony|particle swarm|memetic|evolutionary (algorithm|comput|search))|\b(we|paper|study|work|approach|method|algorithm|framework)\b[^.]{0,40}\b(propos|develop|present|introduc|design|combin|integrat|embed|hybrid|augment|enhanc|implement|employ|utili[sz]|incorporat|leverag)\w*[^.]{0,120}(meta.?heuristic|genetic (algorithm|search)|tabu search|NSGA|swarm|simulated annealing|ant colony|particle swarm|memetic|evolutionary (algorithm|comput|search))'
+    Exact: '^[^.]*(exact (algorithm|method|solver|approach)|branch.and.|column generation)|\b(we|paper|study|work|approach|method|algorithm|framework)\b[^.]{0,40}\b(propos|develop|present|introduc|design|combin|integrat|embed|hybrid|augment|enhanc|implement|employ|utili[sz]|incorporat|leverag)\w*[^.]{0,120}(exact (algorithm|method|solver|approach)|branch.and.|column generation)'
+    Survey: '^[^.]*(\bsurvey\b|\breview\b|state of the art classification|taxonomy)|\bthis (paper|article|work|study|review|survey)\b[^.]{0,60}\b(review|survey)'
 
 embedding_model: BAAI/bge-small-en-v1.5  # English only, reads at most 512 tokens
 
@@ -59,3 +64,10 @@ embedding_model: BAAI/bge-small-en-v1.5  # English only, reads at most 512 token
 chunks:
   size: 500
   overlap: 75
+
+retrieval:
+  mode: hybrid          # dense, bm25 or hybrid
+  top_k: 8              # chunks returned
+  candidates: 50        # chunks each method proposes before they are combined
+  max_per_paper: 2      # so one paper cannot fill the whole answer
+  query_prefix: "Represent this sentence for searching relevant passages: "  # what bge models expect

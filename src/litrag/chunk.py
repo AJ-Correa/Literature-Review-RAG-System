@@ -2,7 +2,6 @@
 
     python -m litrag.chunk reviews/neural-vrp
 
-Local only: the chunks hold other authors' text.
 """
 import argparse
 import re
@@ -17,6 +16,8 @@ from tokenizers import Tokenizer
 
 NUMBERED = re.compile(r"(\d{1,2}|[IVX]{1,5})((?:\.\d{1,2}){0,2})\.?\s+([A-Z].{2,75})")
 NAMED = re.compile(r"(abstract|introduction|conclusions?|acknowledge?ments?|references|bibliography)\W*", re.I)
+# the NeurIPS paper checklist, and tables of contents ("2 Method . . . . . 4")
+JUNK = re.compile(r"\[(?:Yes|No|N/?A|TODO)\]|^Guidelines:|answer NA means|(?:\. ?){8}", re.M)
 ROMAN = {r: i for i, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII XIV XV".split(), 1)}
 
 
@@ -123,6 +124,8 @@ def chunk_paper(paper, pages, tok, size, overlap):
     for section, text, where in parts:
         room = size - len(tok.encode(f"{paper.title} | {section}\n").ids)
         for a, b in windows(text, tok, room, overlap):
+            if len(JUNK.findall(text[a:b])) >= 3:
+                continue
             page = bisect_right(where[1], where[0] + a) if where else 0  # 0 = not from the PDF
             out.append({"chunk_id": f"{paper.id}#{len(out)}", "paper_id": paper.id, "section": section,
                         "page": page, "text": f"{paper.title} | {section}\n{text[a:b]}"})
@@ -140,7 +143,11 @@ def main():
     rows, unreadable = [], []
     papers = pd.read_parquet(review / "local" / "papers.parquet")
     for p in papers.itertuples():
-        pages = pdf_pages(review / p.pdf_path) if p.pdf_path else []
+        try:
+            pages = pdf_pages(review / p.pdf_path) if p.pdf_path else []
+        except pypdfium2.PdfiumError:
+            unreadable.append(p.id)
+            pages = []
         if pages and not is_english(" ".join(pages)):
             unreadable.append(p.id)
             pages = []
@@ -149,7 +156,7 @@ def main():
     df.to_parquet(review / "local" / "chunks.parquet", index=False)
     print(f"{len(df)} chunks from {df.paper_id.nunique()} of {len(papers)} papers; "
           f"{df[df.page > 0].paper_id.nunique()} with full text")
-    print(f"PDF text not usable (not English or garbled): {', '.join(unreadable) or 'none'}")
+    print(f"PDF text not usable (broken, garbled or not English): {', '.join(unreadable) or 'none'}")
 
 
 if __name__ == "__main__":

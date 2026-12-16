@@ -3,6 +3,7 @@
 # Literature search that extends seeds.csv. Delete the whole block to use only your seed papers.
 search:
   from_year: 2015
+  cited_by_at_least: 3  # also add on-topic papers that this many papers of the base cite
   # OpenAlex filters: https://docs.openalex.org. Search titles only, or the results get very broad.
   queries:
     - 'title.search:("your topic" OR "its synonym") AND ("your angle" OR "another angle")'
@@ -12,6 +13,8 @@ search:
   types: [article, preprint, conference-paper, conference-abstract, book-chapter, review, dissertation, report, other]
   # Results whose title starts with a match are dropped.
   not_a_paper: 'software and data|replication (data|package)|comment on|(data|code|dataset|supplement\w*)( \w+)? for\b|correction|erratum|retract'
+  # OpenAlex ids (column openalex_id) of off-topic or duplicate papers to leave out.
+  exclude: []
 
 # Tags: each field becomes a column, filled by regular expressions over title + abstract. Use any fields you like.
 tags:
@@ -25,3 +28,10 @@ embedding_model: BAAI/bge-small-en-v1.5  # English only, reads at most 512 token
 chunks:
   size: 500
   overlap: 75
+
+retrieval:
+  mode: hybrid          # dense, bm25 or hybrid
+  top_k: 8              # chunks returned
+  candidates: 50        # chunks each method proposes before they are combined
+  max_per_paper: 2      # so one paper cannot fill the whole answer
+  query_prefix: "Represent this sentence for searching relevant passages: "  # what bge models expect

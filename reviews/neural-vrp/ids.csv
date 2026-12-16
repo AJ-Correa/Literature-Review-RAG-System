@@ -1,0 +1,1199 @@
+id,openalex_id,doi,title
+alipour2015new,W1272360329,10.3233/mgs-150232,A new multiagent reinforcement learning algorithm to solve the symmetric traveling salesman problem
+mueller2015base,W2242814429,10.1007/978-3-319-27000-5_18,Base Hybrid Approach for TSP Based on Neural Networks and Ant Colony Optimization
+mueller2015hybrid,W4255740685,10.1109/ssci.2015.203,Hybrid Approach for TSP Based on Neural Networks and Ant Colony Optimization
+steinhaus2015modified,W2243554543,10.1109/cse.2015.56,Modified Self Organizing Neural Network Algorithm for Solving the Vehicle Routing Problem
+avsar2015parallelized,W1159202373,10.1016/j.asoc.2015.06.011,Parallelized neural network system for solving Euclidean traveling salesman problem
+petrova2015selection,W1981026077,10.1145/2739482.2764646,Selection of Auxiliary Objectives in the Travelling Salesman Problem using Reinforcement Learning
+krishna2015solution,W4405139682,10.70729/ijser1584,Solution for a Travelling Salesman Problem in Neural Networks
+tarkov2015solving,W2172686974,10.1134/s1995423915030088,Solving the traveling salesman problem using a recurrent neural network
+uksza2015using,W1495827648,10.1109/cybconf.2015.7175910,Using passive neural networks to solve TSP
+li2016modified,W2525596608,10.1109/wcica.2016.7578744,A modified hopfield neural network for solving TSP problem
+muhammad2016systematic,W2437159567,10.1109/siu.2016.7495977,A systematic circular weight initialisation of Kohonen neural network for travelling salesman problem
+kanda2016meta,W2516406814,10.1016/j.neucom.2016.04.027,Meta-learning to select the best meta-heuristic for the Traveling Salesman Problem: A comparison of meta-features
+odili2017comparative,W2776503920,10.1166/asl.2017.10216,A Comparative Study of Neural Networks Methods and the African Buffalo Optimization for the Travelling Salesman’s Problems
+zhong2017continuous,W2734414922,10.1109/ijcnn.2017.7966272,A continuous hopfield neural network based on dynamic step for the traveling salesman problem
+alipour2017hybrid,W2591182809,10.1007/s00521-017-2880-4,A hybrid algorithm using a genetic algorithm and multiagent reinforcement learning heuristic to solve the traveling salesman problem
+wang2017massively,W2589150443,10.1016/j.neucom.2017.02.041,A massively parallel neural network approach to large-scale Euclidean traveling salesman problems
+skubalskarafajowicz2017exploring,W2617234641,10.1007/978-3-319-59063-9_15,Exploring the Solution Space of the Euclidean Traveling Salesman Problem Using a Kohonen SOM Neural Network
+tyasnurita2017learning,W2607817513,10.1109/cec.2017.7969477,Learning heuristic selection using a Time Delay Neural Network for Open Vehicle Routing
+luptakova2017maximum,W2614224947,10.1007/978-3-319-58088-3_16,Maximum Traveling Salesman Problem by Adapted Neural Gas
+chen2017multiconstrained,W2756205897,10.1155/2017/8594792,Multiconstrained Network Intensive Vehicle Routing Adaptive Ant Colony Algorithm in the Context of Neural Network Analysis
+xu2017optimizing,W2735018870,10.1109/ccdc.2017.7979096,Optimizing logistic distribution routing problem based on wavelet chaotic neural network
+a2017towards,W2772947310,10.5120/ijca2017915953,Towards Solving Travelling Salesperson Problem using Hybrid of Genetic Algorithm and Lin-Kernighan Algorithm: A Comparative Evaluation with Neural Network Model
+ottoni2018response,W2790485448,10.1007/s40313-018-0374-y,A Response Surface Model Approach to Parameter Estimation of Reinforcement Learning for the Travelling Salesman Problem
+lamosdiaz2018memetic,W2882995614,10.17981/ingecuc.14.1.2018.7,"A memetic algorithm for location-routing problem with time windows for the attention of seismic disasters: a case study from Bucaramanga, Colombia"
+odling2018metaheuristic,W2966680234,,A metaheuristic for vehicle routing problems based on reinforcement learning
+gencosman2018new,W7132602765,,A new genetic algorithm improved with heuristic methods and reinforcement learning to solve the symmetric traveling salesman problem
+mao2018reinforcement,W2809329936,10.1016/j.trc.2018.06.001,A reinforcement learning framework for the adaptive routing problem in stochastic time-dependent network
+miki2018applying,W2920821075,10.1109/iccecome.2018.8659266,Applying Deep Learning and Reinforcement Learning to Traveling Salesman Problem
+samuelsson2018applying,W2805244030,10.1007/978-3-319-93736-6_18,Applying Reinforcement Learning to Basic Routing Problem
+kool2018attention,W2790770538,,Attention Solves Your TSP.
+mostafizi2018autonomous,W2998940326,10.1061/9780784481530.011,Autonomous Vehicle Routing Optimization in a Competitive Environment: A Reinforcement Learning Application
+rachmad2018comparison,W2913031824,10.2991/icst-18.2018.213,Comparison of the Traveling Salesman Problem Analysis Using Neural Network Method
+hansknecht2018cuts,W2798768004,10.48550/arxiv.1805.01415,"Cuts, Primal Heuristics, and Learning to Branch for the Time-Dependent Traveling Salesman Problem"
+zhang2018deep,W2922272109,,Deep reinforcement learning on 1-layer circuit routing problem
+zahavy2018hierarchical,W2789561913,10.48550/arxiv.1803.04674,Hierarchical Reinforcement Learning: Approximating Optimal Discounted TSP Using Local Policies
+qiao2018hysteretic,W2804715750,10.1007/s00521-018-3535-9,Hysteretic noisy frequency conversion sinusoidal chaotic neural network for traveling salesman problem
+saadatmandtarzjan2018computational,W2890596977,10.1016/j.neucom.2018.09.039,On computational complexity of the constructive-optimizer neural network for the traveling salesman problem
+feng2018optimization,W2784545443,10.1007/978-3-319-73447-7_71,Optimization Spiking Neural P System for Solving TSP
+kubek2018predictive,W3106715774,10.5604/01.3001.0014.4776,Predictive model for vehicle routing problem under uncertainty with artificial neural network application
+pekel2018solving,W2901796512,10.7307/ptt.v30i5.2640,Solving Capacitated Location Routing Problem by Variable Neighborhood Descent and GA-Artificial Neural Network Hybrid Method
+gu2018implementation,W2804691765,10.1007/978-3-319-92537-0_16,The Implementation of a Pointer Network Model for Traveling Salesman Problem on a Xilinx PYNQ Board
+gandhi2019reinforcement,W3043621356,10.1109/mlcad48534.2019.9142109,A Reinforcement Learning-Based Framework for Solving Physical Design Routing Problem in the Absence of Large Test Sets
+oudouar2019novel,W2996368298,10.1016/j.simpat.2019.102064,A novel approach based on heuristics and a neural network to solve a capacitated location routing problem
+ramachandranpillai2019adaptive,W2976900230,10.1007/s13369-019-04153-6,An Adaptive Spiking Neural P System for Solving Vehicle Routing Problems
+fairee2019combinatorial,W2999951843,10.1109/ecti-con47248.2019.8955176,Combinatorial Artificial Bee Colony Optimization with Reinforcement Learning Updating for Travelling Salesman Problem
+joshi2019graph,W2945625259,,Graph convolutional neural networks for the travelling salesman problem
+zhang2019home,W2954913905,10.1016/j.procir.2019.03.088,Home health care routing problem via off-line learning and neural network
+nguyen2019hopfield,W7145398402,,Hopfield-type chaotic neural network: Bit-length effect on solving traveling salesman problems
+han2019learning,W2969185746,10.1109/cec.2019.8790295,Learning to Solve Capacitated Arc Routing Problems by Policy Gradient
+prates2019learning,W2889619879,10.1609/aaai.v33i01.33014731,Learning to Solve NP-Complete Problems: A Graph Neural Network for Decision TSP
+hernandez2019modeling,W2991927147,10.3390/app9235254,"Modeling and Solution of the Routing Problem in Vehicular Delay-Tolerant Networks: A Dual, Deep Learning Perspective"
+chen2019neural,W2962932915,10.1016/j.eswa.2019.112833,Neural-like encoding particle swarm optimization for periodic vehicle routing problems
+yu2019online,W2938157874,10.1109/tits.2019.2909109,Online Vehicle Routing With Neural Combinatorial Optimization and Deep Reinforcement Learning
+iima2019solution,W2992808965,10.1541/ieejeiss.139.1494,Solution of an Optimal Routing Problem by Reinforcement Learning with Generalization Ability
+malazgirt2019tauriel,W2945663163,10.48550/arxiv.1905.05567,TauRieL: Targeting Traveling Salesman Problem with a deep reinforcement learning inspired architecture
+malazgirt2019tauriel-2,W2970846040,,TauRieL: targeting Traveling Salesman Problem with deep reinforcement learning
+hernandez2019towards,W3007953558,10.1109/tla.2019.9011548,Towards the Optimal Solution for the Routing Problem in Vehicular Delay Tolerant Networks: A Deep Learning Approach
+oxenstierna2019warehouse,W2987763233,,Warehouse Vehicle Routing using Deep Reinforcement Learning
+jimenez2020deep,W3191952621,,A Deep Learning-based Algorithm for the Routing Problem in Vehicular Delay-Tolerant Networks
+peng2020deep,W3097400948,10.1007/978-981-15-5577-0_51,A Deep Reinforcement Learning Algorithm Using Dynamic Attention Model for Vehicle Routing Problems
+xing2020graph,W2998057994,10.1109/access.2020.3000236,A Graph Neural Network Assisted Monte Carlo Tree Search Approach to Traveling Salesman Problem
+zhao2020hybrid,W3043239066,10.1109/tits.2020.3003163,A Hybrid of Deep Reinforcement Learning and Local Search for the Vehicle Routing Problems
+sheng2020pointer,W3036607343,10.5755/j01.itc.49.2.24613,A Pointer Neural Network for the Vehicle Routing Problem with Task Priority and Limited Resources
+hu2020bidirectional,W3103176522,10.1016/j.engappai.2020.104061,A bidirectional graph neural network for traveling salesman problems on arbitrary symmetric graphs
+son2020design,W3027313987,,A design of Optimized Vehicle Routing System(OVRS) based on RSU communication and deep learning
+hu2020reinforcement,W3040879766,10.1016/j.knosys.2020.106244,A reinforcement learning approach for optimizing multiple traveling salesman problems over graphs
+ruan2020reinforcement,W3110971738,10.1016/j.eswa.2020.114399,A reinforcement learning-based algorithm for the aircraft maintenance routing problem
+chen2020variable,W2970726627,10.1051/ro/2019080,A variable neighborhood search algorithm with reinforcement learning for a real-life periodic vehicle routing problem with time windows and open routes
+berezin2020applying,W3100047592,10.29003/m1642.silicon-2020/335-338,APPLYING NEURAL COMBINATORIAL OPTIMIZATION TO THE OPTIMAL RETICLE FLOORPLANNING PROBLEM
+ibrahim2020capacitated,W3037430982,10.30538/psrp-odam2020.0029,Capacitated vehicle routing problem with column generation and reinforcement learning techniques
+knippenberg2020complex,W3088884244,10.1109/icps48405.2020.9274782,Complex Vehicle Routing with Memory Augmented Neural Networks
+kyaw2020coverage,W3111602004,10.1109/access.2020.3045027,Coverage Path Planning for Decomposition Reconfigurable Grid-Maps Using Deep Reinforcement Learning Based Travelling Salesman Problem
+khaytbaev2020decision,W3101837284,10.5614/10.5614/itbj.ict.res.appl.2020.14.2.2,Decision Routing Problems in A Wireless Sensor Network Based on A Neural Mechanism
+seiler2020deep,W3029372092,10.1007/978-3-030-58112-1_4,Deep Learning as a Competitive Feature-Free Approach for Automated Algorithm Selection on the Traveling Salesperson Problem
+joe2020deep,W3037428092,10.1609/icaps.v30i1.6685,Deep Reinforcement Learning Approach to Solve Dynamic Vehicle Routing Problem with Stochastic Customers
+lu2020deep,W3115476618,10.1007/978-3-030-65955-4_16,Deep Reinforcement Learning for Solving AGVs Routing Problem
+zhang2020deep,W3091755028,10.1109/ijcnn48605.2020.9207026,Deep Reinforcement Learning for Traveling Salesman Problem with Time Windows and Rejections
+bono2020deep,W3120263189,10.70675/428eaf46zca28z49c0zadd0zacb6d118d6ca,Deep multi-agent reinforcement learning for dynamic and stochastic vehicle routing problems
+lisicki2020evaluating,W3103410567,10.48550/arxiv.2011.06188,Evaluating Curriculum Learning Strategies in Neural Combinatorial Optimization
+guo2020ggtan,W3175348205,10.1109/wiiat50758.2020.00102,GGTAN: Graph Gated Talking-Heads Attention Networks for Traveling Salesman Problem
+falkner2020learning,W3034975643,10.48550/arxiv.2006.09100,Learning to Solve Vehicle Routing Problems with Time Windows through Joint Attention
+poullet2020leveraging,W3131613609,,Leveraging machine learning to solve The vehicle Routing Problem with Time Windows
+zhang2020multi,W3109386843,10.1016/j.trc.2020.102861,Multi-vehicle routing problems with soft time windows: A multi-agent reinforcement learning approach
+jiang2020neural,W3008862718,10.1109/access.2020.2974484,Neural Combinatorial Optimization for Energy-Efficient Offloading in Mobile Edge Computing
+gannouni2020neural,W3112951867,10.1109/smc42975.2020.9282869,Neural Combinatorial Optimization for Production Scheduling with Sequence-Dependent Setup Waste
+huang2020neural,W3123627499,10.1109/globecom42002.2020.9321984,Neural Combinatorial Optimization for Throughput Maximization in IRS-Aided Systems
+delarue2020reinforcement,W3094001213,10.48550/arxiv.2010.12001,Reinforcement Learning with Combinatorial Actions: An Application to Vehicle Routing
+nakanishi2020reinforcement,W3123694808,,Reinforcement learning for solving time-dependent traveling salesman problem
+perepelkin2020research,W3041529725,10.1109/meco49872.2020.9134253,Research of Neural Network Architectures for Solving Adaptive Routing Problems in Multiprovider Networks of Distributed Data Centers
+yongquan2020solution,W7104044692,10.19678/j.issn.1000-3428.0055910,Solution Construction Methods Based on Reinforcement Learning for the Traveling Salesman Problem
+jaimes2020solution,W7133473409,,Solution to capacitated vehicle routing problem (cvrp) using the reinforcement learning algorithm qlearning. *
+xing2020solve,W3025807925,10.48550/arxiv.2005.06879,Solve Traveling Salesman Problem by Monte Carlo Tree Search and Deep Neural Network
+bono2020solving,W3045710730,10.1109/tits.2020.3009289,Solving Multi-Agent Routing Problems Using Deep Attention Mechanisms
+ramachandranpillai2020spiking,W3027101721,10.1007/s00521-020-04983-8,Spiking neural firefly optimization scheme for the capacitated dynamic vehicle routing problem with time windows
+xin2020step,W3109714359,10.1109/tii.2020.3031409,Step-Wise Deep Learning Models for Solving Routing Problems
+zhao2020two,W3011133888,10.2514/1.i010754,Two-Phase Neural Combinatorial Optimization with Reinforcement Learning for Agile Satellite Scheduling
+landge2020n,W3089717668,10.1109/ijcnn48605.2020.9206856,n-Oscillator Neural Network based Efficient Cost Function for n-city Traveling Salesman Problem
+phiboonbanakit2021hybrid,W3215277647,10.1109/access.2021.3131799,A Hybrid Reinforcement Learning-Based Model for the Vehicle Routing Problem in Transportation Logistics
+akashi2021study,W3183670769,,A Study of Reinforcement Learning for Solving Multi-Vehicle Routing Problems
+qiu2021deep,W3211422038,10.1016/j.ijpe.2021.108362,A deep reinforcement learning-based approach for the home delivery and installation routing problem
+qin2021novel,W3136908367,10.1016/j.cie.2021.107252,A novel reinforcement learning-based hyper-heuristic for heterogeneous vehicle routing problem
+ramachandranpillai2021solution,W3133374389,10.1007/s11227-021-03635-5,A solution to dynamic green vehicle routing problems with time windows using spiking neural P systems with modified rules and learning
+deng2021build,W3207036918,10.1145/3474085.3475440,Build Your Own Bundle - A Neural Combinatorial Optimization Method
+zheng2021combining,W3113123584,10.1609/aaai.v35i14.17476,Combining Reinforcement Learning with Lin-Kernighan-Helsgaun Algorithm for the Traveling Salesman Problem
+rbihou2021comparative,W4200602616,10.1109/icds53782.2021.9626724,"Comparative study between a neural network, approach metaheuristic and exact method for solving Traveling salesman Problem"
+mandi2021data,W3188029602,10.48550/arxiv.2108.04578,Data Driven VRP: A Neural Network Model to Learn Hidden Preferences for VRP
+satyananda2021deep,W4200285564,10.1088/1742-6596/2129/1/012023,Deep Learning to Handle Congestion in Vehicle Routing Problem: A Review
+altaf2021deep,W3202022299,10.32604/cmc.2022.019448,Deep Reinforcement Learning Model for Blood Bank Vehicle Routing Multi-Objective Optimization
+li2021deep,W3199468096,10.1109/tcyb.2021.3111082,Deep Reinforcement Learning for Solving the Heterogeneous Capacitated Vehicle Routing Problem
+lin2021deep,W3090234698,10.1109/tits.2021.3105232,Deep Reinforcement Learning for the Electric Vehicle Routing Problem With Time Windows
+hamzehi2021distance,W3170261355,10.1109/vtc2021-spring51267.2021.9448741,Distance-Based Neural Combinatorial Optimization for Context-based Route Planning
+chen2021dy,W4206042591,10.1007/978-3-030-92238-2_18,Dy-Drl2Op: Learning Heuristics for TSP on the Dynamic Graph via Deep Reinforcement Learning
+cui2021dynamic,W3155167027,10.1155/2021/5521192,Dynamic Analysis and FPGA Implementation of New Chaotic Neural Network and Optimization of Traveling Salesman Problem
+basso2021dynamic,W3203981070,10.1016/j.tre.2021.102496,Dynamic stochastic electric vehicle routing with safe reinforcement learning
+yang2021extended,W3199951936,10.1109/ijcnn52387.2021.9533472,Extended Attention Mechanism for TSP Problem
+sultana2021fast,W3130295968,10.48550/arxiv.2102.12088,Fast Approximate Solutions using Reinforcement Learning for Dynamic Capacitated Vehicle Routing with Time Windows
+keswani2021formulating,W3204546255,10.18653/v1/2021.inlg-1.13,Formulating Neural Sentence Ordering as the Asymmetric Traveling Salesman Problem
+wang2021hierarchical,W3175095632,10.21428/594757db.f0516e23,Hierarchical Reinforcement Learning for Vehicle Routing Problems with Time Windows
+stohy2021hybrid,W3203460037,10.1371/journal.pone.0260995,Hybrid pointer networks for traveling salesman problems optimization
+ouyang2021improving,W3201713031,10.1109/ssci50451.2021.9659970,Improving Generalization of Deep Reinforcement Learning-based TSP Solvers
+afonso2021kdd,W4200089648,10.5753/eniac.2021.18426,KDD-BR 2021: Using Graph Neural Networks for Link Prediction in TSP Problem
+costa2021learning,W3185606095,10.1007/s42979-021-00779-2,Learning 2-Opt Heuristics for Routing Problems via Deep Reinforcement Learning
+sui2021learning,W7238702161,,Learning 3-opt heuristics for traveling salesman problem via deep reinforcement learning
+sultana2021learning,W3201418760,10.1109/ijcnn52387.2021.9534010,Learning to Optimise Routing Problems using Policy Optimisation
+fitzpatrick2021learning,W3159738738,10.1007/978-3-030-78230-6_26,Learning to Sparsify Travelling Salesman Problem Instances
+barbahan2021multi,W3217069871,10.1016/j.procs.2021.10.023,Multi-Agent Deep Reinforcement Learning-Based Algorithm For Fast Generalization On Routing Problems
+xueke2021neural,W4238563193,10.1109/cac53003.2021.9727707,Neural Combinatorial Optimization for Coverage Planning in UGV Reconnaissance
+solozabal2021neural,W3168420556,,Neural combinatorial optimization as an enabler technology to design real-time virtual network function placement decision systems
+bdeir2021rp,W3159881462,10.1007/978-3-030-87626-5_1,RP-DQN: An Application of Q-Learning to Vehicle Routing Problems
+xu2021reinforcement,W3180008386,10.1109/tcyb.2021.3089179,Reinforcement Learning With Multiple Relational Attention for Solving Vehicle Routing Problems
+mele2021reinforcement,W3197180035,10.1145/3463858.3463885,Reinforcement Learning and Additional Rewards for the Traveling Salesman Problem
+ottoni2021reinforcement,W3168367332,10.1007/s40747-021-00444-4,Reinforcement learning for the traveling salesman problem with refueling
+du2021simultaneous,W3164346901,10.1155/2021/5590758,Simultaneous Pickup and Delivery Traveling Salesman Problem considering the Express Lockers Using Attention Route Planning Network
+zhang2021solving,W3199469541,10.1109/tnnls.2021.3105905,Solving Dynamic Traveling Salesman Problems With Deep Reinforcement Learning
+guojin2021solving,W4206039311,10.1109/smc52423.2021.9658956,Solving Time-Dependent Traveling Salesman Problem with Time Windows with Deep Reinforcement Learning
+alharbi2021solving,W3215179302,10.3390/su132212906,Solving Traveling Salesman Problem with Time Windows Using Hybrid Pointer Networks with Time Features
+bresson2021transformer,W3135302029,10.48550/arxiv.2103.03012,The Transformer Network for the Traveling Salesman Problem
+zhao2021towards,W3199683637,10.1109/ijcnn52387.2021.9533538,Towards Feature-free TSP Solver Selection: A Deep Learning Approach
+wang2021varl,W3212283129,10.1007/s10489-021-02920-3,VARL: a variational autoencoder-based reinforcement learning Framework for vehicle routing problems
+kramer2021sfc2cpu,W3158663493,,sfc2cpu: Operating a Service Function Chain Platform with Neural Combinatorial Optimization
+gao2022bidirectional,W4378966616,10.1109/acait56212.2022.10137925,A Bidirectional Parameter Transfer Reinforcement Learning Approach for Bi-Objectives Traveling Salesman Problem
+parasteh2022deep,W4309345280,10.1109/smc53654.2022.9945274,A Deep Averaged Reinforcement Learning Approach for the Traveling Salesman Problem
+wang2022deep,W4293763788,10.1007/978-3-031-16075-2_26,A Deep Reinforcement Learning Algorithm Using A New Graph Transformer Model for Routing Problems
+huang2022deep,W4312198878,10.1109/ieem55944.2022.9989773,A Deep Reinforcement Learning Approach for Crowdshipping Vehicle Routing Problem
+ren2022multi,W4213190850,10.1109/tits.2022.3150151,A Multi-Agent Reinforcement Learning Method With Route Recorders for Vehicle Routing in Supply Chain Management
+anuar2022multi,W4289175826,10.3390/math10152699,A Multi-Depot Dynamic Vehicle Routing Problem with Stochastic Road Capacity: An MDP Model and Dynamic Policy for Post-Decision State Rollout Algorithm in Reinforcement Learning
+bahrami2022neural,W4310584124,10.1109/smartgridcomm52983.2022.9961033,A Neural Combinatorial Optimization Algorithm for Unit Commitment in AC Power Systems
+aljohani2022real,W4306772724,10.3390/vehicles4040062,A Real-Time Energy Consumption Minimization Framework for Electric Vehicles Routing Optimization Based on SARSA Reinforcement Learning
+narayanan2022reinforcement,W4223438321,10.48550/arxiv.2204.05545,A Reinforcement Learning Approach for Electric Vehicle Routing Problem with Vehicle-to-Grid Supply
+paul2022scalable,W4312707345,10.1115/detc2022-90123,A Scalable Graph Learning Approach to Capacitated Vehicle Routing Problem Using Capsule Networks and Attention Mechanism
+delamer2022system,W4280654235,10.1109/syscon53536.2022.9773930,A System Based on Deep-Learning for Dynamic Routing problems
+rabecq2022deep,W4312091607,10.48550/arxiv.2212.10399,A deep learning Attention model to solve the Vehicle Routing Problem and the Pick-up and Delivery Problem with Time Windows
+liu2022deep,W4281397393,10.1117/12.2640015,A deep reinforcement learning algorithm for large-scale vehicle routing problems
+luo2022graph,W4226363157,10.1016/j.engappai.2022.104848,A graph convolutional encoder and multi-head attention decoder network for TSP via reinforcement learning
+zhong2022accelerating,W4297943666,10.48550/arxiv.2209.13077,Accelerating the Genetic Algorithm for Large-scale Traveling Salesman Problems by Cooperative Coevolutionary Pointer Network with Reinforcement Learning
+hussein2022ambulance,W4283702444,10.1109/atsip55956.2022.9805857,Ambulance Vehicle Routing in Smart Cities Using Artificial Neural Network
+zou2022improved,W4283166772,10.1007/s10479-022-04788-z,An improved transformer model with multi-head attention and attention to attention for low-carbon multi-depot vehicle routing problem
+hansuwa2022analysis,W4226047967,10.1007/s12046-022-01833-2,"Analysis of box and ellipsoidal robust optimization, and attention model based reinforcement learning for a robust vehicle routing problem"
+anon2022autonomous,W4291570741,10.22381/crlsj14120222,"Autonomous Vehicle Routing and Navigation, Mobility Simulation and Traffic Flow Prediction Tools, and Deep Learning Object Detection Technology in Smart Sustainable Urban Transport Systems"
+hussein2022ba,W4281788823,10.1155/2022/7339647,BA-CNN: Bat Algorithm-Based Convolutional Neural Network Algorithm for Ambulance Vehicle Routing in Smart Cities
+garciatorres2022combining,W4310282819,10.48550/arxiv.2211.13922,Combining Constructive and Perturbative Deep Learning Algorithms for the Capacitated Vehicle Routing Problem
+goh2022combining,W4221143672,10.48550/arxiv.2203.00903,Combining Reinforcement Learning and Optimal Transport for the Traveling Salesman Problem
+pugliese2022combining,W4206522737,10.1007/s11590-021-01833-x,Combining variable neighborhood search and machine learning to solve the vehicle routing problem with crowd-shipping
+karapetyan2022creating,W7239582504,,Creating Neural Network and Single Solution Human-Based Metaheuristic Methods of Solving the Traveling Salesman Problem
+shin2022deep,W4205921891,10.2514/6.2022-2209,Deep Generative Model and Reinforcement Learning Solutions to Traveling Salesman Problems with Unit Circles
+gupta2022deep,W4206357259,10.1145/3493700.3493723,Deep Reinforcement Learning Algorithm for Fast Solutions to Vehicle Routing Problem with Time-Windows
+levin2022deep,W4310561443,10.48550/arxiv.2211.17078,Deep Reinforcement Learning for Multi-Truck Vehicle Routing Problems with Multi-Leg Demand Routes
+xiaohe2022deep,W4321064241,10.1109/wcsp55476.2022.10039414,Deep Reinforcement Learning for the Capacitated Vehicle Routing Problem with Soft Time Window
+chen2022deep,W4291270697,10.1007/978-3-031-14714-2_25,Deep Reinforcement Learning with Two-Stage Training Strategy for Practical Electric Vehicle Routing Problem with Time Windows
+pan2022deep,W4224138275,10.1007/s10489-022-03456-w,Deep reinforcement learning for the dynamic and uncertain vehicle routing problem
+fellek2022edge,W4312198697,10.1109/ieem55944.2022.9989997,Edge Encoded Attention Mechanism to Solve Capacitated Vehicle Routing Problem with Reinforcement Learning
+zhang2022edge,W4312309184,10.1109/ijcnn55064.2022.9892537,Edge-based Formulation with Graph Attention Network for Practical Vehicle Routing Problem with Time Windows
+tien2022enhancing,W7218026258,,Enhancing vehicle routing problem solutions through deep reinforcement learning and graph neural networks
+comert2022hopfield,W4293252900,10.5267/j.ijiec.2022.6.002,Hopfield neural network based on clustering algorithms for solving green vehicle routing problem
+aktas2022hybrid,W4312306433,10.1109/asyu56188.2022.9925480,Hybrid Method by Integrating Deep Reinforcement Learning and Heuristics Approach for Capacitated Vehicle Routing Problem
+yaddaden2022is,W4285199629,10.31577/cai_2022_1_172,Is Transfer Learning Helpful for Neural Combinatorial Optimization Applied to Vehicle Routing Problems?
+zhang2022learning,W4296872783,10.1109/tits.2022.3207011,Learning to Solve Multiple-TSP With Time Window and Rejections via Deep Reinforcement Learning
+jiang2022learning,W4226053965,10.1609/aaai.v36i9.21214,Learning to Solve Routing Problems via Distributionally Robust Optimization
+tang2022learning,W4286750833,10.48550/arxiv.2207.09860,Learning to Solve Soft-Constrained Vehicle Routing Problems with Lagrangian Relaxation
+zhang2022learning-2,W4226340499,10.1609/aaai.v36i8.20899,Learning to Solve Travelling Salesman Problem with Hardness-Adaptive Curriculum
+sultana2022learning,W4210271172,10.1007/s13042-022-01516-8,Learning to optimise general TSP instances
+fedorov2022methods,W7239643829,,Methods for Solving the Traveling Salesman Problem Based on Reinforcement Learning and Metaheuristics
+paul2022multi,W4320232511,10.48550/arxiv.2206.05990,Multi-Agent Neural Rewriter for Vehicle Routing with Limited Disclosure of Costs
+habib2022multi,W4313200849,10.1016/j.procs.2022.11.026,Multi-Agent Reinforcement Learning For Multi Vehicles One-commodity Vehicle Routing Problem
+liu2022neural,W4297359848,10.1007/s11063-022-11028-9,Neural Combinatorial Optimization with Explanation
+yaddaden2022neural,W4312291393,10.1007/978-3-031-22039-5_14,Neural Order-First Split-Second Algorithm for the Capacitated Vehicle Routing Problem
+boffa2022neural,W4221155844,10.48550/arxiv.2201.00668,Neural combinatorial optimization beyond the TSP: Existing architectures under-represent graph structure
+wu2022neural,W4313469462,10.32657/10356/163617,Neural combinatorial optimization: from routing to integer programming
+hottung2022neural,W4296520336,10.1016/j.artint.2022.103786,Neural large neighborhood search for routing problems
+kim2022neuro,W4282037696,10.48550/arxiv.2206.02771,Neuro CROSS exchange: Learning to CROSS exchange to solve realistic vehicle routing problems
+sanyal2022neuro,W4226269574,10.1109/tcad.2022.3164330,Neuro-Ising: Accelerating Large-Scale Traveling Salesman Problems via Graph Neural Network Guided Localized Ising Solvers
+xiao2022opn,W4225463501,10.1007/978-3-030-97774-0_39,OPN-DTSP: Optimized Pointer Networks for Approximate Solution of Dynamic Traveling Salesman Problem
+norov2022convergence,W4320925823,10.37394/23201.2022.21.31,On the Convergence of an Efficient and Robust Dynamic Neural Network Concept with Application to Solving Traveling Salesman Problems
+hildebrandt2022opportunities,W4308780247,10.1016/j.cor.2022.106071,Opportunities for reinforcement learning in stochastic dynamic vehicle routing
+shi2022pointer,W4285814490,10.1109/cvidliccea56201.2022.9824787,Pointer Network Solution Pool : Combining Pointer Networks and Heuristics to Solve TSP Problems
+ardon2022reinforcement,W4225620503,10.48550/arxiv.2201.05393,Reinforcement Learning to Solve NP-hard Problems: an Application to the CVRP
+anon2022reinforcement,W7126649382,,Reinforcement learning for combinatorial optimization : an evaluation based on the traveling salesman problem
+cai2022research,W4281563577,10.1109/icccbda55098.2022.9778911,Research on Extended CVRP Problem Based on Memory Pointer Network
+sanches2022short,W3200849153,10.1103/physreva.105.062403,Short quantum circuits in reinforcement learning policies for the vehicle routing problem
+choo2022simulation,W7133217758,10.52202/068431-0637,Simulation-Guided Beam Search for Neural Combinatorial Optimization
+zhang2022solving,W4309374250,10.1109/smc53654.2022.9945424,Solving Quadratic Traveling Salesman Problem with Deep Reinforcement Learning
+schab2022solving,W4289746600,10.1007/978-3-031-14599-5_8,Solving an Instance of a Routing Problem Through Reinforcement Learning and High Performance Computing
+lowens2022solving,W4296193419,10.1007/978-3-031-15791-2_14,Solving the Traveling Salesperson Problem with Precedence Constraints by Deep Reinforcement Learning
+delacour2022solving,W4323348960,,Solving the Travelling Salesman Problem in Continuous Phase Domain with Neuromorphic Oscillatory Neural Networks
+foa2022solving,W4289644902,10.48550/arxiv.2208.00202,Solving the vehicle routing problem with deep reinforcement learning
+wen2022spectral,W4285814357,10.1109/cvidliccea56201.2022.9825323,Spectral-Pointer Network : Pre-sort leads the Pointer Network to elude the TSP vortex
+liu2022flying,W4283643224,10.1016/j.tre.2022.102816,The flying sidekick traveling salesman problem with stochastic travel time: A reinforcement learning approach
+shi2022neural,W4210462762,10.1016/j.procs.2022.01.084,The neural network methods for solving Traveling Salesman Problem
+gaile2022unsupervised,W4319239077,10.1007/978-3-031-24866-5_25,Unsupervised Training for Neural TSP Solver
+raza2022vehicle,W4285112699,10.1007/978-981-19-0840-8_20,Vehicle Routing Problem Using Reinforcement Learning: Recent Advancements
+uthayasuriyan2023comparative,W4367673858,10.37256/rrcs.2320232642,A Comparative Study on Genetic algorithm and Reinforcement Learning to Solve the Traveling Salesman Problem
+lee2023deep,W4317651330,10.2514/6.2023-2662,A Deep Reinforcement Learning Approach to solve the Vehicle Routing Problem with Resource Constraints
+ling2023deep,W4328008210,10.1109/tits.2023.3256563,A Deep Reinforcement Learning Based Real-Time Solution Policy for the Traveling Salesman Problem
+xu2023discrete,W4385212955,10.3390/math11143221,A Discrete JAYA Algorithm Based on Reinforcement Learning and Simulated Annealing for the Traveling Salesman Problem
+perera2023graph,W4316467343,10.3390/math11020437,A Graph Pointer Network-Based Multi-Objective Deep Reinforcement Learning Algorithm for Solving the Traveling Salesman Problem
+monemi2023neural,W4386561810,10.48550/arxiv.2309.01022,A Neural Benders Decomposition for the Hub Location Routing Problem
+wang2023neural,W4387459238,10.3390/electronics12194167,A Neural Multi-Objective Capacitated Vehicle Routing Optimization Algorithm Based on Preference Adjustment
+wang2023new,W4388176890,10.1145/3615884.3629429,A New Approach for Solving Location Routing Problems with Deep Reinforcement Learning of Emergency Medical Facility
+chatterjee2023novel,W4388677581,10.1007/978-3-031-45170-6_24,A Novel Graph Representation Learning Approach for Visual Modeling Using Neural Combinatorial Optimization
+liu2023privacy,W4381327883,10.1109/tcc.2023.3287552,A Privacy-Preserving Service Framework for Traveling Salesman Problem-Based Neural Combinatorial Optimization Network
+kim2023reinforcement,W4390719401,10.7737/kmsr.2023.40.4.055,A Reinforcement Learning for Electric Vehicle Routing Problem Considering the Waiting Time at Charging Stations
+song2023reinforcement,W4381744282,10.1109/cscwd57460.2023.10152696,A Reinforcement Learning-driven Iterated Greedy Algorithm for Traveling Salesman Problem
+ren2023self,W4386869827,10.2139/ssrn.4643703,A Self-Comparison Based Reinforcement Learning Method for Dynamic Traveling Salesman Problem
+bogyrbayeva2023deep,W4313678757,10.1016/j.trc.2022.103981,A deep reinforcement learning approach for solving the Traveling Salesman Problem with Drone
+yang2023deep,W4361186929,10.1117/12.2672270,A deep reinforcement learning framework with generalization performance for the large-scale capacitated vehicle routing problem
+ke2023hybrid,W4387461452,10.1117/12.3004816,A hybrid network with spatial attention mechanism for solving large-scale TSP
+arishi2023multi,W4382987553,10.1080/23270012.2023.2229842,A multi-agent deep reinforcement learning approach for solving the multi-depot vehicle routing problem
+koc2023reinforcement,W7241850521,,A reinforcement learning based approach for the multi-objective traveling salesman problem: Q-learning
+wang2023ant,W4385188767,10.1145/3583133.3596424,An Ant Colony Algorithm Assisted by Graph Neural Networks for Solving Vehicle Routing Problems
+rabbanian2023analysis,W7110992077,,Analysis of Decoding Strategies for Transformer-Based Solution of Multi-Depot Vehicle Routing Problems
+yang2023application,W4392940726,10.1109/cac59555.2023.10450482,Application of Diffusion Artificial Hummingbird Algorithm for Multimodal Transportation Logistics Distribution Routing Problem
+kosolsombat2023applied,W4390874587,10.1109/iccia59741.2023.00012,Applied Deep Reinforcement Learning for Solving the Vehicle Routing Problem with Time Windows
+bdeir2023attention,W4360982166,10.1007/978-3-031-26422-1_31,"Attention, Filling in the Gaps for Generalization in Routing Problems"
+shi2023carss,W4390306327,10.48550/arxiv.2312.15412,CARSS: Cooperative Attention-guided Reinforcement Subpath Synthesis for Solving Traveling Salesman Problem
+mak2023coalitional,W4387994356,10.48550/arxiv.2310.17458,Coalitional Bargaining via Reinforcement Learning: An Application to Collaborative Vehicle Routing
+vamsi2023comparison,W4376623156,10.1007/978-981-99-0047-3_53,Comparison of Attention Mechanisms in Machine Learning Models for Vehicle Routing Problems
+zhang2023coordinated,W4381429300,10.1049/itr2.12394,Coordinated multi‐agent hierarchical deep reinforcement learning to solve multi‐trip vehicle routing problems with soft time windows
+s2023decision,W7130665854,,Decision Transformer-based Traveling Salesman Tour Generation
+fellek2023deep,W4389077443,10.1109/icmlc58545.2023.10327970,Deep Graph Representation Learning to Solve Vehicle Routing Problem
+su2023deep,W4392940679,10.1109/cac59555.2023.10452020,Deep Reinforcement Learning Algorithm Combining Different Representations to Solve the Traveling Salesman Problem
+yang2023deep-2,W4391307041,10.1109/smc53992.2023.10394240,Deep Reinforcement Learning for Large-Scale TSP Graph
+zhang2023deep,W4385377096,10.1007/978-981-99-4755-3_13,Deep Reinforcement Learning for Solving Multi-objective Vehicle Routing Problem
+ding2023deep,W4396648398,10.1145/3653081.3653103,Deep Reinforcement Learning for Solving Multi-period Routing Problem with Binary Driver-customer Familiarity
+mustakhov2023deep,W4380551608,10.1109/icecco58239.2023.10147154,Deep Reinforcement Learning for Stochastic Dynamic Vehicle Routing Problem
+marroquincano2023deep,W4383752859,10.1007/978-981-99-2322-9_21,Deep Reinforcement Learning to Solve Stochastic Vehicle Routing Problems
+guo2023deep,W4327757829,10.1016/j.tre.2023.103095,Deep attention models with dimension-reduction and gate mechanisms for solving practical time-dependent vehicle routing problems
+li2023deep,W4386865729,10.1016/j.swevo.2023.101398,Deep reinforcement learning for multi-objective combinatorial optimization: A case study on multi-objective traveling salesman problem
+yaddaden2023deep,W7151364871,10.70675/e02b7a6cz150az4b0azac87z3050656f40f0,Deep reinforcement learning for the vehicle routing problem
+su2023design,W4388915798,10.1109/ifuzzy60076.2023.10324176,Design of the self-optimal tuning fuzzy inference system for transformer network-based traveling salesman problem in tidying up objects
+chen2023enhancing,W4388039708,10.1109/docs60977.2023.10294826,Enhancing Vehicle Routing Solutions Through Attention-Based Deep Reinforcement Learning
+jaghaoui2023enhancing,W4390549996,10.1109/sita60746.2023.10373716,Enhancing the Traveling Salesman Problem Solutions with Reinforcement Learning: A Variant Exploration-Exploitation Approach Beyond ε-Greedy
+jiang2023ensemble,W7133254605,10.52202/075280-2311,Ensemble-based Deep Reinforcement Learning for Vehicle Routing Problems under Distribution Shift
+lee2023estimation,W4319787125,10.3390/ijgi12020057,Estimation of Travel Cost between Geographic Coordinates Using Artificial Neural Network: Potential Application in Vehicle Routing Problems
+mak2023fair,W4387629941,10.1016/j.trc.2023.104376,Fair collaborative vehicle routing: A deep multi-agent reinforcement learning approach
+wang2023generative,W4387363963,10.1016/j.jksuci.2023.101787,Generative inverse reinforcement learning for learning 2-opt heuristics without extrinsic rewards in routing problems
+wang2023graph,W4392942207,10.1109/icmla58977.2023.00074,Graph Representation Learning with Graph Transformers in Neural Combinatorial Optimization
+fellek2023graph,W4320734012,10.1002/tee.23771,Graph Transformer with Reinforcement Learning for Vehicle Routing Problem
+zhang2023graph,W4313559865,10.1016/j.physa.2023.128451,Graph attention reinforcement learning with flexible matching policies for multi-depot vehicle routing problems
+liu2023hitsp,W4387848055,10.1007/s40305-023-00507-y,HiTSP: Towards a Hierarchical Neural Framework for Large-scale Traveling Salesman Problems
+liu2023how,W4385539489,10.1109/mci.2023.3277768,How Good is Neural Combinatorial Optimization? A Systematic Evaluation on the Traveling Salesman Problem
+caballeromorales2023hybrid,W4387138772,10.1007/978-3-031-40688-1_22,Hybrid Neural Network Meta-heuristic for Solving Large Traveling Salesman Problem
+rezaee2023iomt,W4379805013,10.1109/jiot.2023.3284056,IoMT-Assisted Medical Vehicle Routing Based on UAV-Borne Human Crowd Sensing and Deep Learning in Smart Cities
+peng2023joint,W4387806471,10.48550/arxiv.2310.10856,Joint Optimization of Traffic Signal Control and Vehicle Routing in Signalized Road Networks using Multi-Agent Deep Reinforcement Learning
+zhang2023learning,W4394829773,10.1109/icsmd60522.2023.10490595,Learning to Optimize Vehicle Routes Problem: A Two-Stage Hybrid Reinforcement Learning
+fitzpatrick2023learning,W4387917901,10.1007/978-3-031-44505-7_26,Learning to Prune Electric Vehicle Routing Problems
+costa2023learning,W4384024295,10.1145/3583131.3590397,Learning to Select Initialisation Heuristic for Vehicle Routing Problems
+dai2023learning,W4392941715,10.1109/cac59555.2023.10451289,Learning to Solve the Travelling Salesman Problem via Fourier Representation
+morabit2023learning,W4389738699,10.1002/net.22200,Learning to repeatedly solve routing problems
+ding2023marl,W4388551615,10.1007/978-981-99-7025-4_40,MARL$$_{4}DRP$$: Benchmarking Cooperative Multi-agent Reinforcement Learning Algorithms for Drone Routing Problems
+yang2023memory,W4321113880,10.1016/j.neunet.2023.02.014,Memory-efficient Transformer-based network model for Traveling Salesman Problem
+faria2023meta,W4398248516,10.59254/sbpo-2023-174826,Meta-Learning To Recommend Lin-Kernighan-Based Heuristics For the Traveling Salesman Problem
+singh2023multi,W4321439618,10.1007/978-3-031-25271-6_26,Multi-agent Reinforcement Learning Based Approach for Vehicle Routing Problem
+elija2023neural,W7110555209,,Neural Combinatorial Optimization in Transport Logistics: Solving Freight Transport Planning Problems using Deep Learning
+varol2023neural,W4389648789,10.1287/trsc.2022.0015,Neural Network Estimators for Optimal Tour Lengths of Traveling Salesperson Problem Instances with Arbitrary Node Distributions
+santana2023neural,W4377249550,10.1007/978-3-031-33271-5_13,Neural Networks for Local Search and Crossover in Vehicle Routing: A Possible Overkill?
+zhang2023neural,W4382203015,10.1609/aaai.v37i10.26432,Neural TSP Solver with Progressive Distillation
+krenn2023neural,W7132091603,,Neural network-based approaches for solving the travelling salesman problem
+sui2023neuralgls,W4387503929,10.1007/s00521-023-09042-6,NeuralGLS: learning to guide local search with graph convolutional network for the traveling salesman problem
+marroquincano2023optimizing,W4389779891,10.2139/ssrn.4666187,Optimizing Decisions in Vehicle Routing Problems Using Deep Reinforcement Learning: Overview And Systematic Review
+jin2023pointerformer,W4382237551,10.1609/aaai.v37i7.25982,Pointerformer: Deep Reinforced Multi-Pointer Transformer for the Traveling Salesman Problem
+ruiz2023prize,W4387872607,10.1109/icc45041.2023.10279682,Prize-Collecting Traveling Salesman Problem: A Reinforcement Learning Approach
+iklassov2023reinforcement,W4385938074,10.1109/access.2023.3306076,Reinforcement Learning Approach to Stochastic Vehicle Routing Problem With Correlated Demands
+ke2023reinforcement,W4385392751,10.1007/978-981-99-4761-4_54,Reinforcement Learning for Routing Problems with Hybrid Edge-Embedded Networks
+zhou2023reinforcement,W4383895242,10.1016/j.cie.2023.109443,Reinforcement Learning-based approach for dynamic vehicle routing problem with stochastic demand
+wang2023reinforcement,W4386391167,10.1049/tje2.12303,Reinforcement learning for the traveling salesman problem: Performance comparison of three algorithms
+pan2023research,W4386858599,10.1109/icsp58490.2023.10248912,Research on Vehicle Routing Problem Based on Deep Reinforcement Learning
+wang2023research,W4392745909,10.1109/icftic59930.2023.10456204,Research on Vehicle Routing Problem Based on Heuristic Neural Network
+lee2023sequential,W4317651455,10.2514/6.2023-2658,Sequential Cooperative Reinforcement Learning of Mothership Routing Problem
+hou2023soc,W4387501282,10.3390/electronics12204191,SoC-VRP: A Deep-Reinforcement-Learning-Based Vehicle Route Planning Mechanism for Service-Oriented Cooperative ITS
+tsang2023solving,W4391423609,10.1109/ieem58616.2023.10406836,Solving Capacitated and Time-constrained Vehicle Routing Problems by Deep Reinforcement Learning-based Method
+ling2023solving,W4353097457,10.1049/csy2.12084,Solving multiple travelling salesman problem through deep convolutional neural network
+fuertes2023solving,W4323870466,10.1016/j.engappai.2023.106085,Solving routing problems for multiple cooperative Unmanned Aerial Vehicles using Transformer networks
+altaani2023solving,W4392905404,10.1109/acit58888.2023.10453771,Solving the Multiple Travelling Salesman Problem using Gaussian Mixture Model and Artificial Neural Network
+zawalska2023solving,W4367155788,10.1007/978-3-031-30445-3_17,Solving the Traveling Salesman Problem with a Hybrid Quantum-Classical Feedforward Neural Network
+ren2023solving,W4389077457,10.1109/icmlc58545.2023.10327956,Solving the VRP Using Transformer-Based Deep Reinforcement Learning
+wang2023solving,W4387754077,10.1109/icnc-fskd59587.2023.10280869,Solving the Vehicle Routing Problem with Time Window based on Reinforcement Learning
+liang2023splitnet,W4382469071,10.1609/aaai.v37i7.26049,SplitNet: A Reinforcement Learning Based Sequence Splitting Method for the MinMax Multiple Travelling Salesman Problem
+tran2023symmetry,W4387947293,10.48550/arxiv.2310.15543,Symmetry-preserving graph attention network to solve routing problems at multiple resolutions
+yang2023tsp,W4386973026,10.1007/978-3-031-44201-8_38,TSP Combination Optimization with Semi-local Attention Mechanism
+zhang2023first,W4362588063,10.1016/j.artint.2023.103918,The first AI4TSP competition: Learning to solve stochastic routing problems
+falkner2023too,W4387294070,10.48550/arxiv.2309.17089,"Too Big, so Fail? -- Enabling Neural Construction Methods to Solve Large-Scale Routing Problems"
+fan2023trajectory,W4386072411,10.1109/icma57826.2023.10215879,Trajectory Planning for Capacitated Vehicle Routing Problem: A Deep Reinforcement Learning Approach
+he2023two,W4388653715,10.1007/978-981-99-8082-6_10,Two-Stage Attention Model to Solve Large-Scale Traveling Salesman Problems
+seiler2023using,W4390483336,10.1109/ssci52147.2023.10372008,Using Reinforcement Learning for Per-Instance Algorithm Configuration on the TSP
+schoepf2023using,W4385261313,10.48550/arxiv.2307.12136,Using Reinforcement Learning for the Three-Dimensional Loading Capacitated Vehicle Routing Problem
+ara2023vehicle,W4392209787,10.1109/iccit60459.2023.10441644,Vehicle Routing Problem Solving Using Reinforcement Learning
+zhao2023weight,W4386173071,10.1109/iseda59274.2023.10218491,Weight Uncertainty in Transformer Network for the Traveling Salesman Problem
+liu20242d,W7124313607,10.65109/qbef6705,2D-Ptr: 2D Array Pointer Network for Solving the Heterogeneous Capacitated Vehicle Routing Problem
+kang2024deep,W4408281783,10.1109/iecon55916.2024.10905409,A Deep Reinforcement Learning Algorithm for Dynamic EV Routing Problem*
+tian2024deep,W4401414240,10.1109/cec60901.2024.10611814,A Deep Reinforcement Learning Assisted Heuristic for Solving Traveling Salesman Problems
+xu2024deep,W4415844840,10.65286/icic.v20i1.79847,A Deep Reinforcement Learning Method for Solving the Multi-depot Vehicle Routing Problem
+wang2024deep,W4402039893,10.1109/tetci.2024.3444698,A Deep Reinforcement Learning-Based Adaptive Large Neighborhood Search for Capacitated Electric Vehicle Routing Problems
+yue2024deep,W4392125088,10.1109/access.2024.3369474,A Deep Reinforcement Learning-Based Adaptive Search for Solving Time-Dependent Green Vehicle Routing Problem
+sanokowski2024diffusion,W4399448936,10.48550/arxiv.2406.01661,A Diffusion Model Framework for Unsupervised Neural Combinatorial Optimization
+su2024discrete,W4406611210,10.1109/smc54092.2024.10831808,A Discrete Diffusion-Based Approach for Solving Multi-Objective Traveling Salesman Problem
+diaz2024flexible,W4401886377,10.1145/3674558.3674576,A Flexible Vehicle Routing Reinforcement Learning Environment for the Reusability of Trained Agents
+yang2024hybrid,W4400985460,10.1007/978-981-97-5495-3_18,A Hybrid Method Combing Reinforcement Learning and Heuristics in Solving Two-Echelon Vehicle Routing Problem with Backhauls
+hou2024learning,W4404307133,10.1109/tase.2024.3493617,A Learning-Based Assembly Sequence Planning Method Using Neural Combinatorial Optimization With Satisfactory Generalization Ability
+xincheng2024method,W4407693375,10.1109/iccwamtip64812.2024.10873798,A Method of the Traveling Salesman Problem Based On Q-Learning Reinforcement Learning and Local Dynamic Programming
+xia2024neural,W4401025142,10.24963/ijcai.2024/218,A Neural Column Generation Approach to the Vehicle Routing Problem with Two-Dimensional Loading and Last-In-First-Out Constraints
+irtiza2024reinforcement,W4401214237,10.1145/3638530.3664049,A Reinforcement Learning-assisted Evolutionary Computing Approach to Capacitated Vehicle Routing with Time Windows
+ma2024travel,W4396237524,10.53106/199115992024043502014,A Travel Salesman Problem Solving Algorithm Based on Feature Enhanced Attention Model
+akkerman2024comparison,W4404844123,10.1016/j.cie.2024.110747,A comparison of reinforcement learning policies for dynamic vehicle routing problems with stochastic customer requests
+heidari2024decision,W4404633561,10.1108/k-10-2024-2935,A decision support system for resilient vehicle route planning using mathematical modeling and artificial neural networks: a case study
+zhao2024deep,W4396620529,10.1016/j.neunet.2024.106359,A deep reinforcement learning algorithm framework for solving multi-objective traveling salesman problem based on feature transformation
+christy2024hybrid,W4400491014,10.1109/icitiit61487.2024.10580876,A hybrid approach for Capacitated Vehicle Routing Problem with Time Windows based on Conflict-Driven Clause Learning and Reinforcement Learning
+ma2024hybrid,W4401666759,10.1007/s40747-024-01600-2,A hybrid neural combinatorial optimization framework assisted by automated algorithm design
+jung2024lightweight,W4399813745,10.1007/s10489-024-05603-x,A lightweight CNN-transformer model for learning traveling salesman problems
+bootaki2024location,W4400269099,10.1016/j.ijpe.2024.109325,A location-production-routing problem for distributed manufacturing platforms: A neural genetic algorithm solution methodology
+rodriguezesparza2024new,W4398187821,10.1016/j.eswa.2024.124197,A new Hyper-heuristic based on Adaptive Simulated Annealing and Reinforcement Learning for the Capacitated Electric Vehicle Routing Problem
+li2024novel,W4400747844,10.1016/j.neunet.2024.106548,A novel fractional-order memristive Hopfield neural network for traveling salesman problem and its FPGA implementation
+zou2024reinforcement,W4400392025,10.1016/j.cor.2024.106758,A reinforcement learning guided hybrid evolutionary algorithm for the latency location routing problem
+sun2024reinforcement,W7112074282,,A reinforcement learning method to solve dynamic truck-drone routing problem
+bektur2024reinforcement,W4403063408,10.1016/j.asoc.2024.112290,A reinforcement learning-based multiobjective heuristic algorithm for multiple-truck routing problems with heterogeneous drones
+sui2024survey,W4405347795,10.1007/s11704-024-40490-y,A survey on deep learning-based algorithms for the traveling salesman problem
+zhang2024accelerating,W4406461372,10.1109/cvci63518.2024.10830095,Accelerating Quadratic Unconstrained Binary Optimization Solution for Logistics Distribution Routing Problem with Graph Attention Network
+zhang2024adaptive,W4402351659,10.1109/ijcnn60899.2024.10650621,Adaptive Distance-Aware Attention Models for Routing Problems
+liang2024algorithm,W4408794008,10.1109/swc62898.2024.00087,An Algorithm Combining Deep Reinforcement Learning and Dynamic Programming for Solving TSP-D
+li2024efficient,W4412610529,10.1109/hpcc64274.2024.00156,An Efficient Attribute Attention-based Vehicle Routing Algorithm with Adaptive Training Strategy
+do2024efficient,W4401018621,10.1109/ur61395.2024.10597455,An Efficient Method for Solving Routing Problems With Energy Constraints Using Reinforcement Learning
+wang2024end,W4400944416,10.1109/jiot.2024.3432911,An End-to-End Deep Reinforcement Learning Framework for Electric Vehicle Routing Problem
+chen2024improved,W4401577501,10.3390/app14167135,An Improved Ant Colony Algorithm with Deep Reinforcement Learning for the Robust Multiobjective AGV Routing Problem in Assembly Workshops
+garmendia2024applicability,W4391682046,10.1145/3647644,Applicability of Neural Combinatorial Optimization: A Critical View
+liang2024bignn,W4395478273,10.1016/j.jag.2024.103863,BiGNN: Bipartite graph neural network with attention mechanism for solving multiple traveling salesman problems in urban logistics
+mak2024budget,W4408898079,10.1109/secon64284.2024.10934896,Budget-Constrained Traveling Salesman Problem: a Cooperative Multi-Agent Reinforcement Learning Approach
+wang2024c,W4402335312,10.1016/j.cja.2024.09.005,C-SPPO: A deep reinforcement learning framework for large-scale dynamic logistics UAV routing problem
+liu2024cl4co,W4407832254,10.1109/icdm59182.2024.00092,CL4CO: A Curriculum Training Framework for Graph-Based Neural Combinatorial Optimization
+ruiyang2024capsule,W4409113769,10.1360/scm-2023-0307,Capsule aggregated attention for vehicle routing problems
+baty2024combinatorial,W4391812043,10.1287/trsc.2023.0107,Combinatorial Optimization-Enriched Machine Learning to Solve the Dynamic Vehicle Routing Problem with Time Windows
+li2024combining,W4404618411,10.1088/1674-1056/ad95f1,Combining deep reinforcement learning with heuristics to solve the traveling salesman problem
+ruan2024combining,W4399189197,10.1049/tje2.12393,Combining reinforcement learning algorithm and genetic algorithm to solve the traveling salesman problem
+fan2024conditional,W4393066141,10.1109/tnnls.2024.3371706,Conditional Neural Heuristic for Multiobjective Vehicle Routing Problems
+tyasnurita2024constructing,W4394912678,10.1016/j.knosys.2024.111731,Constructing selection hyper-heuristics for open vehicle routing with time delay neural networks using multiple experts
+cao2024dan,W4391405856,10.1007/978-3-031-51497-5_15,DAN: Decentralized Attention-Based Neural Network for the MinMax Multiple Traveling Salesman Problem
+zhi2024dpn,W4399115039,10.48550/arxiv.2405.17272,DPN: Decoupling Partition and Navigation for Neural Solvers of Min-max Vehicle Routing Problems
+pichon2024deep,W4403382756,,Deep Learning Based Hybrid Genetic Algorithm for the CVRP
+fu2024deep,W4404688255,10.1109/access.2024.3505436,Deep Reinforcement Learning Algorithm Based on Graph Weight Multi-Pointer Network for Solving Multiobjective Traveling Salesman Problem
+dunn2024deep,W4391631511,10.48550/arxiv.2402.03525,Deep Reinforcement Learning for Picker Routing Problem in Warehousing
+wang2024deep-2,W4393325715,10.1109/tnnls.2024.3371781,Deep Reinforcement Learning for Solving Vehicle Routing Problems With Backhauls
+cai2024deep,W4401415642,10.1109/cec60901.2024.10612190,Deep Reinforcement Learning for Solving the Vehicle Routing Problem in Practical Logistics
+ma2024deep,W4400727656,10.1109/ccdc62350.2024.10587944,Deep Reinforcement Learning with Detour Estimation for Vehicle Routing Problems
+zhang2024deep,W4402352612,10.1109/ijcnn60899.2024.10650335,Deep Reinforcement Learning-Based Multi-Agent Algorithm for Vehicle Routing Problem in Complex Logistics Scenarios
+liu2024deep,W4404290595,10.1007/s11227-024-06691-9,Deep reinforcement learning combined with transformer to solve the traveling salesman problem
+tang2024dynamic,W4406611353,10.1109/smc54092.2024.10831573,Dynamic Capacitated Vehicle Routing Problem with Stochastic Requests Using Deep Reinforcement Learning
+yang2024dynamic,W4407458095,10.1109/cac63892.2024.10865664,Dynamic Hybrid Temporal Attention With Attention on Attention for the Capacity Vehicle Routing Problem
+mozhdehi2024efectiw,W4404612065,10.1145/3678717.3691208,EFECTIW-ROTER: Deep Reinforcement Learning Approach for Solving Heterogeneous Fleet and Demand Vehicle Routing Problem With Time-Window Constraints
+mozhdehi2024edge,W7126372933,10.21428/594757db.52f0016b,Edge-DIRECT: A Deep Reinforcement Learning-based Method for Solving Heterogeneous Electric Vehicle Routing Problem with Time Window Constraints
+liu2024efficient,W4392013579,10.1007/978-981-97-0837-6_18,Efficient Graph Sequence Reinforcement Learning for Traveling Salesman Problem
+kikuta2024electric,W7124288238,10.65109/abzf4280,Electric Vehicle Routing for Emergency Power Supply with Deep Reinforcement Learning
+wang2024enmatch,W4393148114,10.1609/aaai.v38i8.28760,EnMatch: Matchmaking for Better Player Engagement via Neural Combinatorial Optimization
+shu2024energy,W4403516281,10.3390/s24206698,Energy-Saving Multi-Agent Deep Reinforcement Learning Algorithm for Drone Routing Problem
+yao2024enhanced,W4408860453,10.1109/iccbd-ai65562.2024.00043,Enhanced Reinforcement Learning for TSP: Proximal Policy Optimization with Graph Attention and Entropy Regularization
+son2024equity,W4393152572,10.1609/aaai.v38i18.30007,Equity-Transformer: Solving NP-Hard Min-Max Routing Problems as Sequential Generation with Equity Context
+andoni2024exploring,W7110672975,,Exploring Neural Combinatorial Optimization: Current State and Future Perspectives
+fellek2024g,W4391847761,10.1016/j.neucom.2024.127392,G-DGANet: Gated deep graph attention network with reinforcement learning for solving traveling salesman problem
+wang2024gase,W4401363951,10.1007/s12293-024-00428-0,Gase: graph attention sampling with edges fusion for solving vehicle routing problems
+sobhanan2024genetic,W4402456268,10.1287/trsc.2023.0369,Genetic Algorithms with Neural Cost Predictor for Solving Hierarchical Vehicle Routing Problems
+sohiburoyyan2024graph,W4409494870,10.1109/isriti64779.2024.10963460,Graph Neural Network - Variable Neighborhood Search for Solving Symmetric Traveling Salesman Problem
+delamer2024graph,W4399729048,10.1109/syscon61195.2024.10553609,Graph Neural Network to Solve the Dynamic Emergency Vehicles Routing Problems
+kruse2024hamiltonian,W4406261230,10.1109/qce60285.2024.00189,Hamiltonian-Based Quantum Reinforcement Learning for Neural Combinatorial Optimization
+goh2024hierarchical,W4401857125,10.1145/3637528.3672053,Hierarchical Neural Constructive Solver for Real-world TSP Scenarios
+bani2024hybrid,W4390935884,10.2139/ssrn.4698436,Hybrid Vehicle-Delivery Quadcopter Routing Problem with Roaming Delivery Locations: Construction and Improvement vs Reinforcement Learning Based Heuristics
+han2024invit,W4391590942,10.48550/arxiv.2402.02317,INViT: A Generalizable Routing Problem Solver with Invariant Nested View Transformer
+pichon2024improving,W4403382715,,Improving Hybrid-Genetic-Search for the Capacited Vehicle Routing Problem : a deep learning approach
+zhu2024improving,W4391822915,10.1117/12.3024076,Improving graph convolutional networks with reinforcement learning for pure electric logistics vehicle routing
+zhang2024llmco4mr,W4403940910,10.1007/978-3-031-73226-3_15,LLMCO4MR: LLMs-Aided Neural Combinatorial Optimization for Ancient Manuscript Restoration from Fragments with Case Studies on Dunhuang
+wang2024large,W4406611717,10.1109/smc54092.2024.10831145,Large Language Model Implemented Simulated Annealing Algorithm for Traveling Salesman Problem
+wang2024leader,W4399026279,10.48550/arxiv.2405.13947,Leader Reward for POMO-Based Neural Combinatorial Optimization
+deineko2024learn,W4403109107,10.2139/ssrn.4975275,Learn to Solve Vehicle Routing Problems Asap:A Neural Optimization Approach for Time-Constrained Vehicle Routing Problems with Finite Vehicle Fleet
+sun2024learning,W4393146881,10.1609/aaai.v38i18.30069,Learning Encodings for Constructive Neural Combinatorial Optimization Needs to Regret
+chin2024learning,W4392425547,10.48550/arxiv.2403.00026,Learning to Deliver: a Foundation Model for the Montreal Capacitated Vehicle Routing Problem
+jiang2024learning,W4394582033,10.36227/techrxiv.171261343.36084709/v1,Learning to Generate Hard Instances: Towards Robust Solutions for Vehicle Routing Problems
+yang2024learning,W7103978427,10.65286/icic.v20i2.44243,Learning to Solve Vehicle Routing Problem with Soft Time Window via Collaborative Transformer
+sultana2024learning,W4399567857,10.1016/j.orl.2024.107136,Learning to guide local search optimisation for routing problems
+deng2024multi,W4401513233,10.3390/sym16081030,Multi-Task Multi-Objective Evolutionary Search Based on Deep Reinforcement Learning for Multi-Objective Vehicle Routing Problems with Time Windows
+luo2024multi,W7238717778,,Multi-objective Adaptive Dynamics Attention Model to Solve Multi-objective Vehicle Routing Problem
+gao2024multiobjective,W4404411601,10.1109/tai.2024.3499946,Multiobjective Optimization for Traveling Salesman Problem: A Deep Reinforcement Learning Algorithm via Transfer Learning
+wu2024multiobjective,W4405778703,10.1109/tits.2024.3515997,Multiobjective Vehicle Routing Optimization With Time Windows: A Hybrid Approach Using Deep Reinforcement Learning and NSGA-II
+cui2024multiple,W4406261514,10.1109/iccsse63803.2024.10823751,Multiple-Relational Attention for Vehicle Routing Problem with Simultaneous Delivery-Pickup
+sorathiya2024navigating,W4402191438,10.1109/inc460750.2024.10649308,Navigating Activity Cliffs with Neural Combinatorial Optimization: A Graph-Based Roadmap for Drug Discovery
+kafakthong2024near,W4406039188,10.14569/ijacsa.2024.0151295,Near-Optimal Traveling Salesman Solution with Deep Attention
+garmendia2024neural,W4401414703,10.1109/cec60901.2024.10612021,Neural Combinatorial Optimization by Means of Partial Solution Strategies
+xiao2024neural,W4415800669,10.52202/079017-4285,Neural Combinatorial Optimization for Robust Routing Problem with Uncertain Travel Times
+luttmann2024neural,W4399177076,10.1609/icaps.v34i1.31494,Neural Combinatorial Optimization on Heterogeneous Graphs: An Application to the Picker Routing Problem in Mixed-shelves Warehouses
+kaleem2024neural,W4405253665,10.48550/arxiv.2412.05665,Neural Embedded Mixed-Integer Optimization for Location-Routing Problems
+kaleem2024neural-2,W4413419781,10.21872/2024iise_6627,Neural Embedded Optimization for Integrated Location and Routing Problems
+xiao2024neural-2,W4406613050,10.1109/smc54092.2024.10831472,Neural Model Embedded Heuristics for Robust Traveling Salesman Problem with Interval Uncertainty
+kovacs2024neural,W4401617564,10.32971/als.2024.014,Neural Networks for Vehicle Routing Problem
+shati2024neural,W4399261743,10.1609/socs.v17i1.31549,Neural Sequence Generation with Constraints via Beam Search with Cuts: A Case Study on VRP
+cheng2024optimizing,W4401279700,10.2139/ssrn.4913614,Optimizing Vehicle Routing by Incorporating Driver Preferences: A Pointer Network and Deep Q Network (Pndqn) Approach
+konovalenko2024optimizing,W4403071634,10.3390/logistics8040096,Optimizing a Dynamic Vehicle Routing Problem with Deep Reinforcement Learning: Analyzing State-Space Components
+yifan2024position,W4399453709,10.48550/arxiv.2406.03503,Position: Rethinking Post-Hoc Search-Based Neural Approaches for Solving Large-Scale Traveling Salesman Problems
+zhu2024reinforcement,W4402626670,10.1109/tai.2024.3461630,Reinforcement Learning for Solving Colored Traveling Salesman Problems: An Entropy-Insensitive Attention Approach
+zong2024reinforcement,W4391221820,10.1145/3625232,Reinforcement Learning for Solving Multiple Vehicle Routing Problem with Time Window
+iklassov2024reinforcement,W4388717823,10.48550/arxiv.2311.07708,Reinforcement Learning for Solving Stochastic Vehicle Routing Problem
+iklassov2024reinforcement-2,W4391900840,10.48550/arxiv.2402.09765,Reinforcement Learning for Solving Stochastic Vehicle Routing Problem with Time Windows
+ma2024reinforcement,W4402569807,10.23919/ccc63176.2024.10662001,Reinforcement Learning for Solving the Job Shop Scheduling Problem Based on Traveling Salesman Problem Model
+papalamprou2024reinforcement,W4403488359,10.2139/ssrn.4990271,Reinforcement Learning with Heuristic Refinement for the Traveling Salesman Problem with Refueling
+xiao2024reinforcement,W4403863644,10.1109/tnnls.2024.3483231,Reinforcement Learning-Based Nonautoregressive Solver for Traveling Salesman Problems
+khallaf2024reinforcement,W4400616730,10.21608/ijci.2024.288957.1163,Reinforcement Learning-Driven Enhancement of Medical Waste Collection within Capacity-Homogeneous Vehicle Routing
+errachidi2024reinforcement,W7206398283,,Reinforcement learning based heuristic to solve selective routing problem
+jiao2024research,W4391811407,10.1117/12.3024179,Research on traveling salesman problem based on diffusion Monte Carlo method
+fellek2024rl,W4403553484,10.2139/ssrn.4992645,Rl-Stam: Reinforcement Learning-Based Spatio-Temporal Attention Model for Solving Vehicle Routing Problems
+wang2024robust,W4401907098,10.1007/978-981-97-7244-5_41,Robust Multi-vehicle Routing with Communication Enhanced Multi-agent Reinforcement Learning for Last-Mile Logistics
+kaji2024safe,W4404445861,10.1007/978-3-031-77367-9_25,Safe Multi-agent Reinforcement Learning for Drone Routing Problems
+luo2024self,W4393336209,10.48550/arxiv.2403.19561,Self-Improved Learning for Scalable Neural Combinatorial Optimization
+imran2024smartpathfinder,W4405787520,10.1109/iros58592.2024.10801949,SmartPathfinder: Pushing the Limits of Heuristic Solutions for Vehicle Routing Problem with Drones Using Reinforcement Learning
+osman2024solving,W4405849121,10.2139/ssrn.5294248,Solving Stochastic and Dynamic Capacitated Vehicle Routing Problem Utilization Advisory Board Reinforcement Learning
+li2024solving,W4401683612,10.1007/978-3-031-65123-6_26,Solving Traveling Salesman Problem with Deep Reinforcement Learning and Knowledge Distillation
+han2024solving,W4405802222,10.1007/s11760-024-03709-w,Solving method of traveling salesman problem based on performer graph self-attention mechanism
+domazlicky2024solving,W7200150203,,Solving the Close Enough Multi Traveling Salesman Problem with the Hopfield Neural Network
+li2024solving-2,W4405909079,10.1109/csrswtc64338.2024.10811473,Solving the Traveling Salesman Problem with Quantum Self-Attention Networks
+cai2024solving,W4401612688,10.3390/electronics13163242,Solving the Vehicle Routing Problem with Stochastic Travel Cost Using Deep Reinforcement Learning
+baraghi2024solving,W7207302839,,Solving the collaborative vehicle routing problem via multi-agent deep reinforcement learning
+blokhin2024solving,W4403193495,10.18127/j20700970-202402-02,Solving the traveling salesman problem using reinforcement learning
+saidala2024supervised,W4411949689,10.1109/icaccm61117.2024.11059045,Supervised Deep Learning Methodology for Autonomous Vehicle Routing
+pirnay2024take,W4403487911,10.3233/faia240707,Take a Step and Reconsider: Sequence Decoding for Self-Improved Neural Combinatorial Optimization
+wang2024token,W4400192724,10.1016/j.knosys.2024.112173,Token-based deep reinforcement learning for Heterogeneous VRP with Service Time Constraints
+gao2024towards,W4401025096,10.24963/ijcai.2024/764,Towards Generalizable Neural Solvers for Vehicle Routing Problems via Ensemble with Transferrable Local Policy
+yang2024traffic,W4404377373,10.2139/ssrn.5020938,Traffic Flow Prediction Based on Graph Attention Network and Dynamic Vehicle Routing Planing for Urban Logistics Distribution
+hong2024unsupervised,W4404390460,10.48550/arxiv.2411.00003,Unsupervised Training of Diffusion Models for Feasible Solution Generation in Neural Combinatorial Optimization
+alrashidi2024variable,W4392982294,10.1109/icaiic60209.2024.10463347,Variable Neighborhood Search Based on Reinforcement Learning for Green Vehicle Routing Problem
+fellek2024vehicle,W7136206803,10.20556/0002004406,Vehicle Routing Optimization with Graph Embedding Based on Deep Reinforcement Learning
+elhenawy2024visual,W4401580665,10.3390/make6030093,Visual Reasoning and Multi-Agent Approach in Multimodal Large Language Models (MLLMs): Solving TSP and mTSP Combinatorial Challenges
+taresh2025solving,W4410830332,10.52783/jisem.v10i48s.10105,"""Solving the Traveling Salesman Problem with Drones Using Proximal Policy Optimization and Deep Reinforcement Learning"""
+liao2025cnn,W4415034554,10.23919/ccc64809.2025.11178435,A CNN-Transformer Model for Learning Electric Vehicle Routing Problem
+qiao2025combined,W4411725089,10.1109/access.2025.3583984,A Combined Diffusion Model and Reinforcement Learning Approach for Solving the Vehicle Routing Problem With Multiple Soft Time Windows
+xu2025deep,W4416407556,10.3390/aerospace12111027,A Deep Learning Approach to Accelerate MILP Solvers with Application to the Aircraft Routing Problem
+salcuni2025deep,W7117552375,10.1109/rasse64831.2025.11315346,A Deep Reinforcement Learning Framework for Real-Time Vehicle Routing with Dynamic Traffic Conditions
+marroquincano2025deep,W4414386001,10.3390/math13183050,A Deep Reinforcement Learning Model to Solve the Stochastic Capacitated Vehicle Routing Problem with Service Times and Deadlines
+yan2025deep,W4409965410,10.3390/app15094951,A Deep Reinforcement Learning-Based Decision-Making Approach for Routing Problems
+cherrered2025deep,W4415974785,10.1016/j.procs.2025.09.277,A Deep Reinforcement Learning-based Large Neighborhood Search for Capacitated Vehicle Routing Problems
+zhou2025hierarchical,W7161823171,10.1109/acait67930.2025.11522642,A Hierarchical Reinforcement Learning Based Framework for Solving Complex Vehicle Routing Problems
+kavus2025hybrid,W4411338456,10.3390/app15126747,A Hybrid IVFF-AHP and Deep Reinforcement Learning Framework for an ATM Location and Routing Problem
+cao2025large,W7136695264,10.1109/itsc60802.2025.11423177,A Large Language Model-Enhanced Q-Learning for Capacitated Vehicle Routing Problem with Time Windows
+park2025multi,W4416381441,10.1109/lra.2025.3632724,A Multi-View Attention-Based Encoder-Decoder Framework for Clustered Traveling Salesman Problem
+yu2025neural,W4413947126,10.1109/icca65672.2025.11129779,A Neural Network Model Based on Differential Evolution Algorithm for Traveling Salesman Problem
+soh2025new,W4406918470,10.46298/arima.13340,A New Hybrid Algorithm Based on Ant Colony Optimization and Recurrent Neural Networks with Attention Mechanism for Solving the Traveling Salesman Problem
+amar2025reinforcement,W4414672370,10.3390/electronics14193879,A Reinforcement Learning Framework for Scalable Partitioning and Optimization of Large-Scale Capacitated Vehicle Routing Problems
+wang2025reinforcement,W4414009971,10.1109/icipca65645.2025.11138621,A Reinforcement Learning Heuristic Framework with Residual Graph Convolutional Networks for Solving the CVRP
+wang2025reinforcement-2,W4413428399,10.3390/a18090536,A Reinforcement Learning Hyper-Heuristic with Cumulative Rewards for Dual-Peak Time-Varying Network Optimization in Heterogeneous Multi-Trip Vehicle Routing
+yldz2025reinforcement,W4406703214,10.3390/app15031068,A Reinforcement Learning-Based Solution for the Capacitated Electric Vehicle Routing Problem from the Last-Mile Delivery Perspective
+nishida2025solution,W4413159331,10.1007/978-3-031-94937-1_30,A Solution of Traveling Salesman Problem Using Deep Learning
+fan2025unified,W4416371025,10.48550/arxiv.2510.03065,A Unified Deep Reinforcement Learning Approach for Close Enough Traveling Salesman Problem
+huang2025deep,W4412507455,10.1016/j.cor.2025.107210,A deep reinforcement learning method for solving Two-Echelon Location-Routing Problem
+ji2025deep,W4415886502,10.1080/23307706.2025.2556991,A deep reinforcement learning-assisted large neighbourhood dynamic robust algorithm for dynamic robust traveling salesman problems
+musavi2025deep,W4411218063,10.1051/ro/2025074,A deep reinforcement learning-enhanced metaheuristic approach for a multi-objective sustainable hub location-routing problem
+chi2025generalized,W4412431088,10.1016/j.eswa.2025.128876,A generalized neural solver based on LLM-guided heuristic evoluation framework for solving diverse variants of vehicle routing problems
+zhao2025heuristic,W4407441433,10.1016/j.trc.2025.105031,A heuristic-attention method for location-routing problems with shared pick-up stations in green last-mile delivery
+yin2025hierarchical,W4416867064,10.1016/j.neucom.2025.132253,A hierarchical deep reinforcement learning framework for surface mount vehicle routing problem
+chen2025reinforcement,W4415552817,10.1016/j.trc.2025.105387,"A reinforcement learning approach for the dynamic vehicle routing and scheduling problem with stochastic request times and time-dependent, stochastic travel times"
+zhao2025transformer,W4409222687,10.1371/journal.pone.0319711,A transformer-based structure-aware model for tackling the traveling salesman problem
+diaz2025action,W4415097284,10.1007/978-3-032-08462-0_24,Action Space Size Effects in Reinforcement Learning for the Vehicle Routing Problem
+xiao2025adaptive,W7234896966,10.48321/d18cbc33c5,Adaptive H3 Dynamic Encoding and Transformer/GNN-Optimized Vehicle Routing for Multi-Objective Decarbonization and Environmental Justice in Medium- and Long-Haul Freight Transportation
+mili2025adaptive,W4414486052,10.3389/ffutr.2025.1603726,Adaptive vehicle routing for humanitarian aid in conflict-affected regions: a practitioner-informed deep reinforcement learning approach
+kim2025alpharouter,W4408039773,10.3390/e27030251,AlphaRouter: Bridging the Gap Between Reinforcement Learning and Optimization for Vehicle Routing with Monte Carlo Tree Searches
+wang2025efficient,W4409149657,10.1145/3690624.3709343,An Efficient Diffusion-based Non-Autoregressive Solver for Traveling Salesman Problem
+zeng2025end,W4416271941,10.48550/arxiv.2511.05265,An End-to-End Deep Reinforcement Learning Approach for Solving the Traveling Salesman Problem with Drones
+ishaque2025intelligent,W4407874136,10.1016/j.hazadv.2025.100655,An Intelligent Deep Learning based Classification with Vehicle Routing Technique for municipal solid waste management
+bai2025improved,W4415534398,10.1007/s10489-025-06932-1,An improved graph attention network combined with reinforcement learning for capacitated vehicle routing problem
+wang2025attention,W4410808793,10.1109/tte.2025.3574546,Attention-Enhanced Deep Reinforcement Learning for Electric Vehicle Routing Optimization
+hua2025camp,W7124308305,10.65109/qsur5950,CAMP: Collaborative Attention Model with Profiles for Vehicle Routing Problems
+lv2025cascaded,W4415427764,10.3233/faia251408,Cascaded Large-Scale TSP Solving with Unified Neural Guidance: Bridging Local and Population-Based Search
+gonzalez2025comparing,W7117958417,10.1007/978-3-032-10126-6_11,Comparing SARSA and Q-Learning in Reinforcement Learning-Based Vehicle Routing
+shi2025conflict,W7137379618,10.1109/itsc60802.2025.11423697,Conflict-Aware Platoon Scheduling at Unsignalised Intersections Via Traveling Salesman Problem: A Large Language Model-Guided Heuristic Solution
+aanisha2025contra,W7131100049,10.1109/idicaihei65991.2025.11378384,Contra Harmonic Mean Labeling of Some Graphs and Python-Based Continuous-Time Neural Networks for Solving the Travelling Salesman Problem in Artificial Intelligence
+senerler2025deep,W7117908263,10.70269/10.70269/4371271586,DEEP REINFORCEMENT LEARNING APPROACH FOR PRIORITY-CONSTRAINED DYNAMIC MULTI-STOP VEHICLE ROUTING PROBLEM
+kappagantula2025dpso,W4413488602,10.1155/int/8918171,DPSO‐Q: A Reinforcement Learning–Enhanced Swarm Algorithm for Solving the Traveling Salesman Problem
+hu2025drl,W4411550813,10.1109/access.2025.3582025,DRL-ED-TSPP: A Deep Reinforcement Learning Model With Encoder-Decoder for Solving the Traveling Salesman Problem With Profits
+lin2025decoupled,W4413917623,10.1109/icra55743.2025.11128415,Decoupled Training Neural Solver for Dynamic Traveling Salesman Problem
+zhong2025deep,W4411600142,10.1109/cec65147.2025.11043069,Deep Reinforcement Learning Model for Robust Travel Salesman Problem via Multiobjective Optimization Framework
+jha2025deep,W4416925168,10.1109/sefet65155.2025.11255525,Deep Reinforcement Learning algorithm for Capacitated Pollution Routing Problem
+sun2025deep,W4416057842,10.65286/icic.v21i1.48276,Deep Reinforcement Learning for Solving Electric Vehicle Routing Problems with Battery Swapping Station
+sun2025deep-2,W4410204260,10.1109/lra.2025.3568309,Deep Reinforcement Learning for Solving Two-Echelon Capacity Vehicle Routing Problem: An End-to-End Method
+wan2025deep,W7118029642,10.48550/arxiv.2512.24251,Deep Reinforcement Learning for Solving the Fleet Size and Mix Vehicle Routing Problem
+huang2025deep-2,W4417131080,10.1109/tccn.2025.3641520,Deep Resource Allocation for Spectrum-Aggregated AAV Multicast Systems: A Neural Combinatorial Optimization Approach
+kadyrov2025deep,W4412979743,10.1016/j.orp.2025.100351,Deep reinforcement learning for dynamic vehicle routing with demand and traffic uncertainty
+zhang2025deep,W4413148335,10.1016/j.asoc.2025.113705,Deep reinforcement learning with evolutionary algorithm-guided imitation for capacitated vehicle routing problems
+zhang2025deep-2,W4413751570,10.1007/s10489-025-06829-z,Deep reinforcement learning with graph attention mechanism for vehicle routing problem with time windows
+li2025design,W4412919788,10.3233/atde250482,Design and Optimization of Intelligent Traffic Vehicle Routing Models Based on Deep Learning
+guan2025diverse,W4413118461,10.1016/j.neucom.2025.131099,Diverse route-driven deep reinforcement learning for vehicle routing problems
+li2025diversity,W4409150577,10.1145/3690624.3709181,Diversity Optimization for Travelling Salesman Problem via Deep Reinforcement Learning
+guan2025dynamic,W4411488286,10.1016/j.eswa.2025.128660,Dynamic embedding-based deep reinforcement learning for heterogeneous capacitated VRPs with unloading time constraints
+meng2025eformer,W4414359712,10.24963/ijcai.2025/954,EFormer: An Effective Edge-based Transformer for Vehicle Routing Problems
+liang2025enhancing,W7133279574,,"ENHANCING NEURAL NETWORKS FOR TSP AND VRP: ALGORITHMIC BIAS, HIERARCHICAL STRUCTURES, AND FOUNDATION MODELS FOR EFFICIENT ROUTING"
+yan2025edge,W4408122199,10.3390/app15052679,Edge-Driven Multiple Trajectory Attention Model for Vehicle Routing Problems
+wang2025efficient-2,W4415884291,10.1109/icbdse65491.2025.11220029,Efficient Agent Attention Mechanisms for the Colored Traveling Salesperson Problem via Convolution-Augmented Design
+wang2025efficient-3,W7236533958,,Efficient and Robust Neural Combinatorial Optimization via Wasserstein-Based Coresets
+maity2025electric,W4414296791,10.1080/15472450.2025.2559242,Electric vehicle routing with stochastic customers using deep reinforcement learning and graph convolutional networks
+simon2025energy,W7136770396,10.21528/cbic2025-1191175,Energy Efficiency Metrics for Reinforcement Learning on the Travelling Salesman Problem: An Experimental Approach in Green Computing
+iguchi2025enhanced,W4409166911,10.1007/978-3-031-82439-5_26,Enhanced Vehicle Routing Algorithm for Reinforcement Learning Using Artificial Potentials for Multi-objective Logistic Network
+lu2025enhanced,W4414681569,10.1007/s44176-025-00053-2,Enhanced multi-task deep reinforcement learning for the integrated inventory-routing problem under VMI mode
+khallaf2025enhanced,W4407386611,10.3389/frai.2025.1496653,Enhanced vehicle routing for medical waste management via hybrid deep reinforcement learning and optimization algorithms
+salte2025enhancing,W7236978090,,Enhancing Deep Reinforcement Learning–Based Metaheuristics with Attention Mechanisms for Vehicle Routing Problems
+wu2025enhancing,W7122399699,10.23977/ieim.2025.080217,Enhancing Urban E-grocery Delivery Efficiency: Adaptive Reinforcement Learning for Dynamic Vehicle Routing
+xu2025enhancing,W4410217957,10.1016/j.cie.2025.111138,Enhancing column generation by reinforcement learning-based hyper-heuristic for vehicle routing and scheduling problems
+cao2025enhancing,W4415121259,10.1016/j.neucom.2025.131707,Enhancing neural combinatorial optimization by progressive training paradigm
+benslimane2025evolutionary,W4409853352,10.1007/978-3-031-87620-2_7,Evolutionary Reinforcement Learning Based Approaches for Solving the Traveling Salesman Problem
+elhenawy2025eyeballing,W4408128024,10.1007/978-3-031-82377-0_29,Eyeballing Combinatorial Problems: A Case Study of Using Multimodal Large Language Models to Solve Traveling Salesman Problems
+wang2025flexible,W4408829872,10.3390/math13071061,Flexible Capacitated Vehicle Routing Problem Solution Method Based on Memory Pointer Network
+pichon2025from,W7223078914,,From TSP to VRP with deep learning
+jari2025g,W4417339094,10.1109/ictai66417.2025.00073,G-UniRouting: A Graph-Based Unified Neural Model for Solving Multi-Attribute Vehicle Routing Problems
+chen2025gama,W4416189732,10.48550/arxiv.2511.07850,GAMA: A Neural Neighborhood Search Method with Graph-aware Multi-modal Attention for Vehicle Routing Problem
+yang2025gapso,W4412640520,10.1007/978-981-96-9955-1_21,GAPSO-ACO: Graph Attention-PSO Enhanced Ant Colony Optimization for Capacitated Vehicle Routing Problems
+xiao2025geld,W4417107500,10.1016/j.patcog.2025.112865,GELD: A unified neural model for efficiently solving traveling salesman problems across different scales
+zhou2025generalizable,W4416843187,10.32657/10356/204489,Generalizable neural solvers for vehicle routing problems
+li2025generative,W4416864523,10.48550/arxiv.2508.08718,Generative Modeling for Robust Deep Reinforcement Learning on the Traveling Salesman Problem
+karalias2025geometric,W7196943144,10.52202/085713-2632,Geometric Algorithms for Neural Combinatorial Optimization with Constraints
+dornemann2025graph,W4415028735,10.1007/978-3-031-90095-2_21,Graph Convolutional Neural Network Assisted Monte Carlo Tree Search for the Capacitated Vehicle Routing Problem with Time Windows
+kong2025graph,W4415688881,10.32604/cmc.2025.071269,Graph Guide Diffusion Solvers with Noises for Travelling Salesman Problem
+anon2025graph,W7126144620,,Graph Neural Networks for solving the traveling salesman problem : combining mathematical programming and machine learning
+luo2025graph,W4406020443,10.1007/s40747-024-01716-5,"Graph attention, learning 2-opt algorithm for the traveling salesman problem"
+sohiburoyyan2025graph,W4415706284,10.1063/5.0295165,Graph neural network – Local search for solving traveling salesman problem
+yan2025graph,W4409804989,10.3390/app15094776,Graph-Driven Deep Reinforcement Learning for Vehicle Routing Problems with Pickup and Delivery
+zhang2025heuristic,W4412587402,10.1007/978-981-96-9901-8_27,Heuristic Algorithm with Graph Transformer Network for Solving Dynamic Electric Vehicle Routing Problem
+cherrered2025hybrid,W4416167004,,Hybrid Approach for Vehicle Routing Problem with Deep Reinforcement Learning and Large Neighborhood Search
+nguyen2025hybridising,W4406640570,10.2139/ssrn.5106560,Hybridising Reinforcement Learning and Heuristics for Hierarchical Directed Arc Routing Problems
+chen2025improving,W4415132868,10.52202/085713-2570,Improving Generalization of Neural Combinatorial Optimization for Vehicle Routing Problems via Test-Time Projection Learning
+xiao2025improving,W4408490728,10.1016/j.neunet.2025.107380,Improving generalization of neural Vehicle Routing Problem solvers through the lens of model architecture
+fan2025jpds,W4416749971,10.1109/iros60139.2025.11246979,JPDS-NN: Reinforcement Learning-Based Dynamic Task Allocation for Agricultural Vehicle Routing Optimization
+yap2025joint,W4416250888,10.1109/ijcnn64981.2025.11227544,Joint Optimisation of Electric Vehicle Routing and Scheduling: A Deep Learning-Driven Approach for Dynamic Fleet Sizes
+shahbazian2025knowledge,W4413099333,10.1016/j.cor.2025.107217,Knowledge-guided hybrid deep reinforcement learning for the dynamic multi-depot electric vehicle routing problem
+wang2025learning,W7114912747,10.1145/3748636.3764603,Learning Heuristics to Solve Dynamic Vehicle Routing Problems Using Large Language Models
+kaleta2025learning,W7124174548,10.1109/codit66093.2025.11321536,Learning Insertion Heuristics for the Traveling Salesman Problem via Neural Networks and Black-Box Optimization
+zouitine2025learning,W7152740513,10.70675/09d1bc8ez3728z4c86zbbe3z5a8328cc2ba8,Learning neural combinatorial optimization policies beyond simple problems
+wang2025learning-2,W4415988962,10.2139/ssrn.5712084,Learning to Group for Large-Scale Vehicle Routing Optimization
+luo2025learning,W4415020699,10.52202/085713-2918,Learning to Insert for Constructive Neural Vehicle Routing Solver
+xu2025learning,W4417436470,10.1016/j.cie.2025.111760,Learning to search for vehicle routing with multiple time windows
+li2025learning,W4412968330,10.1007/s40747-025-02018-0,Learning to solving vehicle routing problems via local–global feature fusion transformer
+guzey2025liquid,W4413212118,10.2139/ssrn.5365815,Liquid Neural-Network Crossover Operator for Genetic Algorithms: A Benchmark Study on CVRP
+bai2025local,W7124257538,10.65109/qxjy2094,Local Topological Information as a Powerful Enhancer for Generalizable Neural Method in Travelling Salesman Problem
+wen2025localescaper,W4407759537,10.48550/arxiv.2502.12484,LocalEscaper: A Weakly-supervised Framework with Regional Reconstruction for Scalable Neural TSP Solvers
+jiang2025machine,W4415452550,10.3390/app152111320,Machine Learning-Enhanced Last-Mile Delivery Optimization: Integrating Deep Reinforcement Learning with Queueing Theory for Dynamic Vehicle Routing
+chalumeau2025memory,W7197012466,10.52202/085713-1108,Memory-Enhanced Neural Solvers for Routing Problems
+ding2025modeling,W4415178758,10.1109/tfuzz.2025.3621215,Modeling Contexts in Trade-off Total Cost and Customer Satisfaction VRP via Large Language Models
+pamungkas2025modified,W4413902589,10.14445/22315381/ijett-v73i8p126,Modified Sailfish Optimizer with Opposition Based Learning to Optimize Traveling Salesman Problem
+che2025multi,W4412947803,10.26599/tst.2024.9010159,Multi-Agent Reinforcement Learning-Based Flow Splitting for Combinatorial Network Packet Routing Problem
+zhang2025multi,W4415047925,10.23919/ccc64809.2025.11178773,Multi-Objective Reinforcement Learning with Enhanced Pointer Networks for TSP
+mei2025multi,W4416431129,10.1016/j.apenergy.2025.126958,Multi-agent heterogeneous graph reinforcement learning for electric vehicle routing and charging scheduling in coupled power-transportation networks
+kolii2025neural,W4415301214,10.33042/3083-6727-2025-4-192-455-463,NEURAL NETWORKS FOR SOLVING THE VEHICLE ROUTING PROBLEM
+dat2025neufaco,W7127331226,10.1109/rivf68649.2025.11365075,NeuFACO: Neural Focused Ant Colony Optimization for Traveling Salesman Problem
+xiao2025neural,W4408100588,10.1109/tvt.2025.3546914,Neural Combinatorial Optimization for Multiobjective Task Offloading in Mobile Edge Computing
+smit2025neural,W4409362347,10.1609/aaai.v39i25.34870,Neural Combinatorial Optimization for Stochastic Flexible Job Shop Scheduling Problems
+yang2025neural,W7196989902,10.52202/085713-2442,Neural Combinatorial Optimization for Time-Dependent Traveling Salesman Problem
+hottung2025neural,W4406191503,10.48550/arxiv.2501.03715,Neural Deconstruction Search for Vehicle Routing Problems
+rivera2025neural,W4408955602,10.1016/j.asr.2025.03.050,Neural combinatorial optimization for multi-rendezvous mission design
+chung2025neural,W4407572398,10.1007/s10462-024-11045-1,Neural combinatorial optimization with reinforcement learning in industrial engineering: a survey
+angioni2025neural,W4410610627,10.1016/j.cor.2025.107102,Neural combinatorial optimization: A tutorial
+majid2025noise,W4416529347,10.1016/j.asoc.2025.114279,Noise resilient quantum learning: Adaptive policy guided error mitigation in quantum reinforcement learning for the traveling salesman problem
+zhang2025online,W4412986115,10.1109/ccdc65474.2025.11090772,Online Deep Reinforcement Learning Approach for Solving Dynamic Vehicle Routing Problems with Time Windows
+akhter2025optimizing,W7216106023,,Optimizing Dynamic Vehicle Routing with Deep Reinforcement Learning: A Hybrid Approach for Real-Time Logistics
+li2025optimizing,W4412846467,10.1177/03611981251338719,Optimizing Heterogeneous Capacitated Vehicle Routing with Linformer and Multi-Relationship Decoding: A Deep Reinforcement Learning Approach
+rajasekar2025optimizing,W4409761285,10.1109/icicacs65178.2025.10968632,Optimizing Load and Routes in Supply Chain Management with Travelling Salesman Problem and CapsNet Attention
+fu2025optimizing,W4412816935,10.1016/j.neunet.2025.107904,Optimizing the multi-objective traveling salesman problem with a deep reinforcement learning algorithm using cross fusion attention networks
+zhu2025parallel,W4416923633,10.1109/cscloud66326.2025.00068,Parallel Environments for Traveling Salesman Problems Using Reinforcement Learning
+hottung2025polynet,W4392126173,10.48550/arxiv.2402.14048,PolyNet: Learning Diverse Solution Strategies for Neural Combinatorial Optimization
+zhang2025probing,W7196979448,10.52202/085713-4389,Probing Neural Combinatorial Optimization Models
+liu2025purity,W4417511354,10.48550/arxiv.2505.04558,Purity Law for Generalizable Neural TSP Solvers
+liu2025purity-2,W7196932646,10.52202/085713-2166,Purity Law for Neural Routing Problem Solvers with Enhanced Generalizability
+liu2025quantum,W7131104634,10.1109/csrswtc67757.2025.11383891,Quantum-Inspired Deep Reinforcement Learning for Solving the Traveling Salesman Problem
+bogyrbayeva2025reinforcement,W4407561019,10.3390/app15042007,Reinforcement Learning for Efficient Drone-Assisted Vehicle Routing
+wen2025reinforcement,W4415034269,10.23919/ccc64809.2025.11179614,Reinforcement Learning for Solving Open Vehicle Routing Problem with Time Window: A Gated Focused Attention Method
+liu2025reinforcement,W4415374519,10.1007/s13369-025-10744-3,"Reinforcement Learning for the Vehicle Routing Problem: Methodologies, Applications, and Research Outlook"
+cherrered2025reinforcement,W4416167268,,Reinforcement Learning-Based Operator Selection in Adaptive Large Neighborhood Search for Vehicle Routing Problem
+anon2025reinforcement,W7155032939,10.57001/huih5804.2025.356,Reinforcement learning for the traveling salesman problem with drone
+wang2025reinforcement-3,W4415537112,10.1007/s10878-025-01364-6,Reinforcement learning-guided adaptive large neighborhood search for vehicle routing problem with time windows
+anon2025research,W4410244870,10.12677/aam.2025.145231,Research on 3D-TSP Intelligent Path Planning Algorithm Based on Deep Reinforcement Learning
+luo2025rethinking,W4414858123,10.52202/085713-4240,Rethinking Neural Combinatorial Optimization for Vehicle Routing Problems with Different Constraint Tightness Degrees
+yao2025rethinking,W4403318044,10.1145/3694690,Rethinking Supervised Learning-Based Neural Combinatorial Optimization for Routing Problem
+ya2025revisit,W4408063002,10.5220/0013153400003890,Revisit the Algorithm Selection Problem for TSP with Spatial Information Enhanced Graph Neural Networks
+mozhdehi2025sed2am,W4408221131,10.1145/3721983,SED2AM: Solving Multi-Trip Time-Dependent Vehicle Routing Problem Using Deep Reinforcement Learning
+mozhdehi2025spade,W7125775515,10.21428/594757db.efbe03e5,SPADE: Solving the Multi-Depot Vehicle Routing Problem with Inter-Depot Routes Using Multi-Agent Deep Reinforcement Learning
+ren2025solving,W4409293258,10.2139/ssrn.5211084,Solving Dynamic Traveling Salesman Problem Using Reinforcement Learning with Augmented Group Relative Policy Optimization
+chen2025solving,W4414231317,10.1109/amlds63918.2025.11159420,Solving Heterogeneous Capacitated Vehicle Routing Problem Assisted with Deep Reinforcement Learning
+hu2025solving,W4412722232,10.1109/tnnls.2025.3591311,Solving Scalable Multiagent Routing Problems With Reinforcement Learning
+zavyalov2025solving,W4408061212,10.1007/978-3-031-80463-2_6,Solving TSP Problem with Spiking Neural Network
+sun2025solving,W4415386834,10.1016/j.eswa.2025.130116,Solving electric vehicle routing problem with recharging and battery swapping using a collaborative decision attention network
+li2025symmetry,W4411551561,10.1109/cscwd64889.2025.11033472,Symmetry-Regularized Transformer for Solving Traveling Salesman Problems
+guan2025synergetic,W4407994464,10.1016/j.eswa.2025.126961,Synergetic attention-driven transformer: A deep reinforcement learning approach for vehicle routing problems
+tang2025terran,W7105591214,10.1109/tase.2025.3632767,TERRAN: A Transformer-Based Electric Vehicle Routing Agent for Real-Time Adaptive Navigation
+yonetani2025tspdiffuser,W4413918361,10.1109/icra55743.2025.11128405,TSPDiffuser: Diffusion Models as Learned Samplers for Traveling Salesperson Path Planning Problems
+meng2025temporal,W4412939548,10.1109/tits.2025.3591794,Temporal and Spatial Attention-Based Reinforcement Learning for Vehicle Routing Problem With Mixed Backhauls and Late Penalties
+sim2025test,W4414809815,10.48550/arxiv.2510.00958,Test-Time Search in Neural Graph Coarsening Procedures for the Capacitated Vehicle Routing Problem
+chen2025dynamic,W4407423616,10.1016/j.trc.2025.105022,The Dynamic Traveling Salesman Problem with Time-Dependent and Stochastic travel times: A deep reinforcement learning approach
+motheram2025generalized,W4407412379,10.2514/6.2025-1106,The Generalized Planetary Surface Vehicle Routing Problem with Uncertain Profits and Weights: A Reinforcement Learning Approach
+lagos2025stochastic,W4414989099,10.1016/j.cor.2025.107298,The stochastic and dynamic inventory routing problem with fine time granularity: A reinforcement learning approach
+ma2025time,W4410630512,10.3390/su17114829,Time-Dependent Vehicle Routing Optimization Incorporating Pollution Reduction Using Hybrid Gray Wolf Optimizer and Neural Networks
+guan2025token,W4411385919,10.1016/j.apenergy.2025.126314,Token-specific deep reinforcement learning for energy-efficient capacitated electric vehicle routing problems
+liang2025traffix,W4415274101,10.1007/978-981-95-3462-3_23,TraffiX-MoE: A Traffic-Aware Neural VRP Solver
+rho2025traveling,W4415270240,10.48550/arxiv.2510.12343,Traveling Salesman-Based Token Ordering Improves Stability in Homomorphically Encrypted Language Models
+meng2025uniteformer,W7196953918,10.52202/085713-3139,UniteFormer: Unifying Node and Edge Modalities in Transformers for Vehicle Routing Problems
+zafar2025using,W4411337848,10.1109/cpe-powereng63314.2025.11027311,Using Large Language Models to Solve the Electric Vehicle Routing Problem with Advanced Prompting Techniques
+elija2025using,W7110654788,,Using Neural Combinatorial Optimisation for Solving TimeConstrained Vehicle Routing Problems
+konovalenko2025using,W4407981292,10.1016/j.cor.2025.107029,Using machine learning to identify hidden constraints in vehicle routing problems
+nouicer2025xai,W7115059359,10.1007/978-3-032-13562-9_42,XAI-Guided Feature Pruning for Deep Reinforcement Learning in EV Routing Problems
+zou2026collective,W7202356594,10.1155/int/1159050,A Collective Attention Deep Reinforcement Learning Framework for Constrained Multidepot Vehicle Routing
+daysalilar2026curriculum,W7125392624,10.48550/arxiv.2601.15038,A Curriculum-Based Deep Reinforcement Learning Framework for the Electric Vehicle Routing Problem
+ren2026decoder,W7223155117,10.1109/icist71072.2026.11727846,A Decoder-Centric Co-Design for Edge Deployment of Transformer-Based Neural TSP Solvers on FPGAs
+dastpak2026deep,W7169667282,10.2139/ssrn.7140491,A Deep Reinforcement Learning Algorithm for the Vehicle Routing Problem with Stochastic Demands and Outsourcing
+svane2026deep,W7236895346,,A Deep Reinforcement Learning Hyperheuristic for the Vehicle Routing Problem with Time Windows: Use Case in HI Giørtz
+almasad2026deep,W7221717226,10.1109/access.2026.3742962,A Deep Reinforcement Learning-Guided Variable Neighborhood Search for the Controlled Split Delivery Vehicle Routing Problem
+zuo2026diffusion,W7154850917,10.2139/ssrn.6626357,A Diffusion-Driven Two-Stage Optimization Approach for Large-Scale Traveling Salesman Problems with a Drone
+liu2026generic,W7151858243,10.2139/ssrn.6543213,A Generic Neural Solver for Vehicle Routing Problems
+ou2026graph,W7154948007,10.1002/net.70042,A Graph‐Based Diverse Trajectory‐Driven Attention Model for Vehicle Routing Problems
+ou2026hierarchical,W7160540725,10.1002/net.70049,A Hierarchical Divide‐and‐Conquer Neural Approach for Multiple Traveling Salesman Problems
+dave2026hybrid,W7117977654,10.1007/978-981-96-6329-3_14,A Hybrid Approach to Dynamic Vehicle Routing: Integrating Capsule Networks and Reinforcement Learning for Traffic Prediction and Optimization
+thai2026hybrid,W7202374879,10.1145/3795101.3815565,A Hybrid CVRP Framework with RL-Based Neural Guidance
+dornemann2026hybrid,W7117971108,10.1007/978-3-032-09192-5_8,A Hybrid Quantum-Inspired and Deep Learning Approach for the Capacitated Vehicle Routing Problem with Time Windows
+zhang2026hybrid,W7162685805,10.62517/jcte.202606101,A Hybrid Spatio-Temporal Graph Convolutional Network with Attention Mechanism for Dynamic Traffic Prediction and Intelligent Vehicle Routing
+zhang2026novel,W7166580035,10.1007/978-981-92-1926-1_11,A Novel Attention-Based Approach for Solving the Selective Traveling Salesman Problem
+wei2026population,W7225126066,10.1016/j.procs.2026.10.160,A Population-Based Large Language Model Evolutionary Framework for the Capacitated Vehicle Routing Problem
+li2026reinforcement,W7202293633,10.3390/drones10080616,A Reinforcement Learning Framework for Traveling Salesman and Vehicle Routing Problem with Drones
+andreatta2026reinforcement,W7167030932,10.1007/978-3-032-30521-3_22,A Reinforcement Learning–Guided General Variable Neighborhood Search for the Traveling Salesman Problem
+li2026sequential,W7204208822,10.1109/aim65483.2026.11658327,A Sequential Constructive Reinforcement Learning Approach to Heterogeneous and Dynamic Multi-Vehicle Routing
+santos2026statistical,W7161753307,10.17605/osf.io/rtxds,A Statistical Assessment of Energy Consumption in Reinforcement Learning for the Traveling Salesman Problem
+kim2026survey,W7237869731,10.5626/jok.2026.53.11.1158,A Survey of Algorithms for the Traveling Salesman Problem: From Classical Methods to Neural and Generative Solvers
+wang2026unified,W7161271730,10.24963/ijcai.2026/691,A Unified Knowledge Embedded Reinforcement Learning-based Framework for Generalized Capacitated Vehicle Routing Problems
+ruibin2026universal,W7162556521,10.1007/s40305-026-00692-6,A Universal Framework for Vehicle Routing Problems with Large Language Models
+schroder2026comparison,W4404316593,10.48130/ker-0026-0001,A comparison of state-of-the-art reinforcement learning algorithms applied to the traveling salesman problem
+faramarzzadeh2026deep,W7241776400,,A deep reinforcement learning model with local search for the electric vehicle routing problem
+ma2026deep,W7225104875,10.1016/j.tre.2026.105355,A deep reinforcement learning-based algorithm for regional drone routing problem with nonlinear fuel consumption
+zhaoxia2026dimension,W7225961572,,A dimension-reducing residual attention model for solving the time-dependent vehicle routing problems
+zou2026dual,W7204088330,10.1016/j.tre.2026.105188,A dual-phase spatio-temporal deep reinforcement learning approach for the time-dependent green multi-depot vehicle routing problem with time windows
+comert2026novel,W7165544990,10.1016/j.cie.2026.112210,A novel NSGA-II method integrated with Hopfield Neural Network for solving the multi-objective drone routing problem: pharmaceutical distribution application
+koc2026novel,W7165127946,10.5267/j.ijiec.2026.5.004,A novel reinforcement learning–assisted genetic algorithm for the multi-objective capacitated vehicle routing problem with time windows
+ghatei2026reinforcement,W7162416127,10.1038/s41598-026-53013-5,A reinforcement learning-enhanced discrete zebra optimization algorithm for solving the traveling salesman problem
+huang2026unified,W7213549934,10.1016/j.tre.2026.105248,A unified deep reinforcement learning framework for solving the heterogeneous fleet vehicle routing problem
+shen2026agdn,W7165132884,10.1145/3770855.3817789,AGDN: Learning to Solve Traveling Salesman Problem with Anisotropic Graph Diffusion Network
+seth2026ai,W7165748672,10.71097/ijsat.v17.i2.11320,AI-Driven Vehicle Route Optimization Using GNN and Multi-Agent Reinforcement Learning
+sofi2026apgem,W7213501882,10.48550/arxiv.2609.18219,APGEM: Adaptive Policy-Guided Error Mitigation for Quantum Reinforcement Learning on a Real-World CVRP Case Study
+han2026asap,W4406975401,10.48550/arxiv.2501.17377,ASAP: Exploiting the Satisficing Generalization Edge in Neural Combinatorial Optimization
+tamizharasi2026adaptive,W7203460810,10.1007/978-3-032-34789-3_3,Adaptive Emergency Vehicle Routing with Reinforcement Learning and Graph Search
+razdan2026adaptive,W7154475078,10.1109/icetems66917.2026.11469619,Adaptive Parameter Setting for Genetic Algorithms Using Reinforcement Learning: A Case Study on the Capacitated Vehicle Routing Problem
+ghahfarokhi2026adaptive,W7124828824,10.1016/j.trip.2025.101795,Adaptive electric vehicle routing and charging with deep reinforcement learning
+wang2026adaptive,W7160268271,10.1016/j.asoc.2026.115379,Adaptive heuristic for routing problems via integrated self-attention and convolution in deep reinforcement learning
+tobi2026advancing,W7164946402,10.2139/ssrn.6951043,Advancing Epigenetic Learning Through Evolved Neural Adaptation with Chaotic Maps and Lévy Flights for Hard-Constrained Traveling Salesman Problem and Emergency Medical Logistics
+liu2026adversarial,W7119088240,10.21203/rs.3.rs-9899562/v1,Adversarial Instance Generation and Robust Training for Neural Combinatorial Optimization with Multiple Objectives
+zabraoui2026ai,W7123339638,10.1007/s10696-025-09653-2,Ai-driven optimization of vehicle routing problems in supply chain: integrating graph neural networks and reinforcement learning
+gao2026ai,W7166026331,10.54097/qsmkb612,An AI-Driven Approach to Green and Resilient Vehicle Routing: A Comparative Study of Genetic Algorithms and Reinforcement Learning
+eddaoudi2026intelligent,W7250982533,10.5269/bspm.83014,An Intelligent Simulated Annealing Algorithm using Neural Networks for Solving the Traveling Salesman Problem
+khriss2026xlnet,W7167242778,10.1007/978-3-032-08600-6_15,An XLNet-Based Deep Reinforcement Learning for Solving the Traveling Salesman Problem
+xiao2026edge,W7229457935,10.1016/j.neucom.2026.135687,An edge-route representation refined attention model for the capacitated vehicle routing problem with time windows
+hs2026application,W7215127724,10.47194/ijgor.v7i3.474,Application of Reinforcement Learning for Optimizing the Capacitated Vehicle Routing Problem
+martingarcia2026applying,W7225264033,10.1007/978-3-032-43170-7_25,Applying Neural Combinatorial Optimization for the Generalized Regenerator Location Problem
+kim2026assessing,W7169755027,10.7737/kmsr.2026.43.2.029,Assessing the Validity of Prompting Large Language Models for Vehicle Routing Problems
+thanh2026attention,W7211951018,10.1007/978-3-032-26927-0_23,Attention-Based Reinforcement Learning for the Electric Capacitated VRP with Time Windows
+tang2026augmented,W7163200876,10.23919/jsee.2026.000107,Augmented Benchmarks for Deep Reinforcement Learning in Solving Vehicle Routing Problems
+he2026autoheuristic,W7202369624,10.1145/3795101.3815559,AutoHeuristic-CVRP: Evolving Mutation Operators for Hybrid Genetic Search via Large Language Models
+gu2026autopref,W7171973783,10.48550/arxiv.2607.27953,AutoPref: Automatic Discovery of Task-Specific Preference Objectives for Neural Combinatorial Optimization
+cheng2026balanced,W7225650462,10.1109/tits.2026.3739787,Balanced Decoding of Constructive Neural Solvers for Vehicle Routing Problems
+sepulveda2026baseline,W7164206177,10.48550/arxiv.2606.10321,Baseline-Free Policy Optimization for Neural Combinatorial Optimization
+hu2026boost,W7130957810,10.1007/978-981-95-7081-2_39,Boost Cross-Distribution Generalization by Expert Multi-head Attention for Capacitated Arc Routing Problem
+xu2026branch,W7160720559,10.1016/j.eswa.2026.132596,Branch-and-price algorithm augmented by deep learning for the truck-drone routing problem with 3D loading constraints
+li2026camo,W7139958453,10.48550/arxiv.2603.19074,CAMO: A Conditional Neural Solver for the Multi-objective Multiple Traveling Salesman Problem
+zhao2026clustering,W7155560868,10.1109/tetci.2026.3681463,Clustering Based Neural Combinatorial Optimization for Scanning Path Planning of Heterogeneous Multi-Agent System
+zhang2026collaborative,W7202173104,10.3390/math14203815,Collaborative Attention Ant Colony Optimization for Large-Scale Traveling Salesman Problems
+wang2026constraints,W7134824651,10.48550/arxiv.2603.07568,Constraints Matrix Diffusion based Generative Neural Solver for Vehicle Routing Problems
+corominas2026construct,W7133239825,10.1145/3795101.3805379,"Construct, Merge, Solve & Adapt with Reinforcement Learning for the min-max Multiple Traveling Salesman Problem"
+yan2026continuous,W7129219522,10.1016/j.trc.2026.106204,Continuous spatiotemporal truck-drone traveling salesman problem with en-route interaction and recharging: A multi-agent deep reinforcement learning approach
+zhang2026cooperative,W7222984715,10.1109/ijcnn69854.2026.11728512,Cooperative Multi-Agent Reinforcement Learning for Heterogeneous Vehicle Routing
+gerolymatos2026crystal,W7156893754,10.48550/arxiv.2604.23921,Crystal structure prediction using graph neural combinatorial optimization
+zhang2026deg,W7224883387,10.48550/arxiv.2610.39512,DEG: Diffusion-Enhanced GFlowNet for Solving Vehicle Routing Problems
+li2026dema,W7155719735,10.12133/j.smartag.sa202506004,DEMA-3D TSP: An Enhanced Reinforcement Learning with DEMA Attention in Sequence Optimization for Safflower Picking Robot
+wang2026decoupling,W7140158551,10.1109/cec69861.2026.11727262,Decoupling Numerical and Structural Parameters: An Empirical Study on Adaptive Genetic Algorithms via Deep Reinforcement Learning for the Large-Scale TSP
+tzagkarakis2026deep,W7171625667,10.2139/ssrn.6140166,Deep Learning Driven Metaheuristic for Enhancing Vehicle Routing Solutions
+bahredar2026deep,W7172326533,10.2139/ssrn.7225758,Deep Reinforcement Learning and HyperHeuristics for Dynamic Vehicle Routing with Scheduled and Stochastic Requests
+fang2026deep,W7172414690,10.1109/icca69928.2026.11618277,Deep Reinforcement Learning for Dubins Traveling Salesman Problem
+cao2026deep,W7213568233,,Deep Reinforcement Learning for Multi-Compartment Vehicle Routing with Hybrid Refinement and Cross-Configuration Training
+g2026deep,W7221345306,10.2139/ssrn.7592698,"Deep Reinforcement Learning for the Electric Vehicle Routing Problem with Time Windows,Partial Charging, Charging-Station Queues and Time-of-Use Electricity Prices"
+papaloukas2026deep,W7214661139,10.1109/iisa71656.2026.11705575,Deep Reinforcement Learning for the Vehicle Routing Problem with Time Windows: A Study on Scalability and Constraint Satisfaction
+zhang2026deep,W7167090151,10.6180/jase.202610_33.015,Deep Reinforcement Learning-Enhanced Multi-Objective Cold-Chain Vehicle Routing with Dynamic Order Insertion and Carbon Emission Constraints
+fu2026deep,W7240228273,10.1109/aiahpc71467.2026.11795058,Deep Reinforcement Learning-Guided Adaptive Search for Dynamic Green Vehicle Routing
+wu2026deep,W7128682336,10.1016/j.tre.2026.104742,Deep reinforcement learning approach to solving clustered vehicle routing problems
+li2026deep,W7163058558,10.1016/j.asoc.2026.115623,Deep reinforcement learning for capacitated vehicle routing with time windows: Leveraging multi-dimensional feature fusion and a gated selection mechanism
+li2026deep-2,W7225880024,10.1049/icp.2026.4615,Deep reinforcement learning for dynamic vehicle routing optimization in intelligent supply chain management
+sadagopan2026deep,W7118583779,10.1016/j.egyr.2025.108928,Deep reinforcement learning for electric vehicle routing: A proximal policy optimization approach with a token-based reward system
+xiao2026deep,W7120080465,10.1016/j.tre.2025.104632,Deep reinforcement learning for the vehicle routing problem with route balancing
+najar2026demand,W7138059159,10.48550/arxiv.2603.13279,Demand Acceptance using Reinforcement Learning for Dynamic Vehicle Routing Problem with Emission Quota
+hamada2026depot,W7214712358,10.48550/arxiv.2609.35066,Depot-Closed Multi-Component Construction for Neural Vehicle Routing
+zhang2026diffusion,W7225552814,,Diffusion-enhanced GFlowNet for solving vehicle routing problems
+anon2026distance,W7214999367,10.1007/s12293-026-00514-5,Distance augmented attention for enhancing neural solver of routing problems
+ardali2026dynamic,W7203625787,10.1109/sscet69323.2026.11735505,Dynamic Multi-Depot Vehicle Routing with Online Requests: Event-Driven Transformer–DRL and Rolling-Horizon Benchmarking
+guan2026dynamic,W7124842615,10.2139/ssrn.6099817,Dynamic Perception-driven Deep Reinforcement Learning for Heterogeneous CVRPs with Discharging Time Constraints
+zhao2026dynamic,W7118006369,10.3390/math14010166,Dynamic Topology-Aware Linear Attention Network for Efficient Traveling Salesman Problem Optimization
+chen2026dynamic,W7163610448,,Dynamic and Stochastic Vehicle Routing Problems:A reinforcement learning approach
+zheng2026dynamic,W7204255211,10.1016/j.eswa.2026.135212,Dynamic vehicle routing for on-demand microtransit: A deep reinforcement learning approach
+guan2026dynamic-2,W7140691683,10.1016/j.apenergy.2026.127757,Dynamic-aware deep reinforcement learning for heterogeneous fleet-based capacitated electric vehicle routing problems
+wang2026egam,W7126190147,10.48550/arxiv.2601.21281,EGAM: Extended Graph Attention Model for Solving Routing Problems
+jia2026edge,W7154574258,10.1109/tetci.2026.3681302,Edge Filtering Attention Model With Depot-Neighbor Strategy for Multi-Depot Capacitated Arc Routing Problem
+kang2026edgegt,W7204919059,10.2139/ssrn.7391658,EdgeGT: Edge-Biased Attention for the Multi-Depot Vehicle Routing Problem in Road Maintenance Applications
+su2026efficient,W7221065066,10.1109/cvprf71909.2026.00601,Efficient Discrete Diffusion Model for Scalable Multi-Objective Traveling Salesman Problem
+guan2026efficient,W7167614231,10.1016/j.apenergy.2026.128361,Efficient dynamic-aware deep reinforcement learning for solving capacitated electric vehicle routing problems with service time windows and time-of-use electricity prices
+wu2026efficient,W7164745875,10.1016/j.eswa.2026.133234,Efficient neural combinatorial optimization solver for the min-max heterogeneous capacitated vehicle routing problem
+garmendia2026enabling,W7124166223,10.1109/tevc.2026.3730516,Enabling Population-Based Architectures for Neural Combinatorial Optimization
+passarini2026energy,W7238876666,10.1109/issc70693.2026.11792312,Energy-Aware Reinforcement Learning for the Capacitated Vehicle Routing Problem: A Comparative Analysis of Tabular Methods
+hamdan2026evaluating,W7214188784,10.1080/00207543.2026.2737946,Evaluating large language models for complex supply chain optimisation: a focus on routing problems
+gu2026evolutionary,W7162148020,10.1109/tevc.2026.3696052,Evolutionary Augmented Reinforcement Learning for Neural Combinatorial Optimization
+dorantes2026evolutionary,W7164889818,10.1007/978-3-031-94630-1_20,Evolutionary Serial Fuzzy Neural Network Vehicle Routing Problem with Profits (EFNNVRP). A TTTDP for Industry 5.0
+wu2026evolutionary,W7170096698,10.3390/biomimetics11070516,"Evolutionary, Neural, or LLM-Driven Heuristic Generation? A Unified Ant Colony Optimization Benchmark for Nature-Inspired Routing Heuristics on the TSP and CVRP"
+kotzbach2026exploring,W7213779109,10.1007/978-3-032-36868-3_11,Exploring Hamiltonian Control of a Quantum Walk Environment via Reinforcement Learning: A Case Study on the Traveling Salesman Problem
+soleymani2026fast,W7241617782,10.48550/arxiv.2611.35767,Fast Neural Combinatorial Optimization via Parallel Oracles
+yap2026fleet,W7172497950,10.1109/tia.2026.3721016,Fleet-Size-Agnostic Transformer Model for Electric Vehicle Routing and Scheduling
+lassoued2026from,W7223101239,10.48550/arxiv.2610.27936,From Comparison to Selection: Enhancing Cross-Scale Generalization of Pointer Networks Trained with Reinforcement Learning for Capacitated Vehicle Routing Problem
+fares2026from,W7248847085,10.1109/icoa71047.2026.11809615,From Exact Models to Neural Solvers: Reframing the Traveling Salesman Problem with TSP-T3CO
+wang2026from,W7204095468,10.1007/978-3-032-36214-8_21,From Small to Large: A Heuristic Divide-and-Neural-Conquer Framework for Large-Scale Vehicle Routing Problems
+celik2026from,W7136098656,,From Stochastic Programming to Deep Learning:Advancing Time Window Assignment and Vehicle Routing in Last-Mile Logistics
+smaili2026ga,W7215047133,10.2139/ssrn.7550187,GA-QL: An Adaptive Reinforcement Learning-Guided Genetic Algorithm for the Traveling Salesman Problem
+ji2026grawa,W7225622376,10.3390/math14214090,GRAWA: A Deep Reinforcement Learning Approach for the Multi-Objective Traveling Salesman Problem
+lischka2026great,W4402712323,10.1016/j.trc.2026.106184,GREAT: A graph edge attention network for the electric vehicle routing problem with asymmetric costs
+pellizzoni2026gelato,W7140966020,,Gelato: Graph Edit Distance via Autoregressive Neural Combinatorial Optimization
+yang2026generating,W7118817531,10.48550/arxiv.2601.01132,Generating Diverse TSP Tours via a Combination of Graph Pointer Network and Dispersion
+li2026georoutenet,W7165657130,10.48550/arxiv.2606.22776,GeoRouteNet: A Geometry-Aware Non-Autoregressive Neural Solver for the Euclidean Traveling Salesman Problem
+aguado2026geometric,W7172451825,10.48550/arxiv.2608.00270,Geometric Self-Supervised Pre-training for Neural Combinatorial Optimization
+song2026geometrically,W7118019774,10.1007/978-3-032-09156-7_16,Geometrically Invariant and Equivariant Graph Neural Networks for TSP Algorithm Selection and Hardness Prediction
+xia2026geometry,W7213931347,10.21203/rs.3.rs-10556975/v1,Geometry-Anchored Graph Attention and Gate- Aware Dynamic Sampling for the Euclidean Traveling Salesman Problem
+li2026graph,W7170078405,10.2139/ssrn.7288498,Graph Neural Network-based Algorithm Selection for the Traveling Salesman Problem: A Systematic Study of Cost and Rank Losses under Distinct Budget Regimes
+yue2026graph,W7225390803,10.1016/j.aei.2026.105447,Graph neural network ensemble reinforcement learning for multi-Automated Guided Vehicle routing optimization with dynamic task allocation
+zhang2026graph,W7162078784,10.1504/ijcse.2026.155103,Graph transformer decision model for efficiently UAV-UGV joint routing problem
+zhang2026graph-2,W7214664669,10.3390/bdcc10100329,Graph-Constrained Diffusion with Progressive Distillation for Traveling Salesman Problem
+zheng2026graph,W7166679847,10.1016/j.neucom.2026.134376,Graph-oriented deep reinforcement learning approach for vehicle routing problems
+siveriogonzalez2026guided,W7220675617,10.1016/j.eswa.2026.134651,Guided strategic oscillation with reinforcement learning for the shared customer collaboration vehicle routing problem
+lin2026hed,W7164572731,10.5281/zenodo.20665208,HED-CVRP: A Hybrid Evolutionary Diffusion Framework for 4D Asymmetric Capacitated Vehicle Routing in Drone Logistics
+zhang2026hrc,W7204567343,10.3390/make8090263,HRC: A Hybrid Reconstruction Framework for Neural Combinatorial Optimization Solvers
+liu2026heatmap,W7125602973,10.3390/electronics15030501,Heatmap-Assisted Reinforcement Learning Model for Solving Larger-Scale TSPs
+guettala2026heterogeneous,W7124446755,10.1016/j.neucom.2026.132718,Heterogeneous graph neural networks for scalable asymmetric traveling salesman problem optimization
+wang2026heuristic,W7129424382,10.1109/tvt.2026.3665950,Heuristic-Augmented Attentions for the Electric Vehicle Routing Problem With Time Windows
+tang2026hierarchical,W7248821339,10.1115/detc2026-194273,Hierarchical Reinforcement Learning With Graph Neural Networks for Vehicle Routing Problem With Time Windows
+koga2026how,W7239848017,10.1109/smc63593.2026.11789192,How can Evolutionary Computation Support Multi-Objective Reinforcement Learning?: Application to Traveling Salesman Problem
+yook2026hybrid,W7225722777,10.1109/eais69050.2026.11759677,Hybrid Genetic Algorithm with Neural Local Search for Large-Scale Traveling Salesman Problems
+murthy2026hybrid,W7160296509,10.48550/arxiv.2605.01574,Hybrid Quantum Reinforcement Learning with QAOA for Improved Vehicle Routing Optimization
+kumar2026hybrid,W7171494799,10.1109/conit69683.2026.11620624,Hybrid Reinforcement Learning Algorithm for Solving the Traveling Salesman Problem Using Intelligent Transportation Systems
+movahedkor2026hybrid,W7143485673,10.1016/j.eswa.2026.132238,Hybrid knowledge-guided reinforcement learning with adaptive variable neighborhood search for dynamic multi-depot electric vehicle routing problems
+nucci2026hybrid,W7161785430,10.1016/j.rico.2026.100724,Hybrid neural–heuristic TSP solver with attention-guided refinement for real-time AMR coordination
+basson2026improving,W7162568533,10.1007/978-3-032-21480-5_21,Improving Diffusion Models for the Traveling Salesman Problem (TSP) by Leveraging the Structure of the Solution Space
+abushaega2026incremental,W7246472374,10.5281/zenodo.24888089,Incremental Graph Re-Encoding for Mid-Route Adaptive Reinforcement Learning in Dynamic Supply Chain Vehicle Routing
+alagozlu2026incremental,W7161842957,10.1007/978-3-032-21477-5_24,Incremental Learning and Reward Shaping Strategies for Deep Reinforcement Learning upon CVRP
+marouane2026integrating,W7225179115,10.1504/ijbpscm.2027.10082121,Integrating reinforcement learning for dynamic vehicle routing problem optimisation: a methodological framework and comparative analysis
+duan2026interpreting,W7165368460,10.48550/arxiv.2606.19741,Interpreting Neural Combinatorial Optimization via Evolving Programmatic Bottlenecks
+soroka2026jampr,W7214121226,10.48550/arxiv.2609.26275,JAMPR+/L2D: scalable neural heuristic for constrained vehicle routing problems in dynamic environment
+chen2026knowledge,W7154587703,10.1049/icp.2026.0506,Knowledge augmented-large language model for intra-logistics vehicle routing problem optimization modelling in digital manufacturing
+malik2026llmaide,W7162256714,10.65109/isoa2063,LLMAide: Language-Assisted Neural Solver for Vehicle Routing Problems
+ohigashi2026langnco,W7222915204,10.48550/arxiv.2610.23190,LangNCO: Compiling Natural-Language Constraints into Inference-Time Interventions for Neural Combinatorial Optimization
+li2026large,W7160291047,10.1109/tevc.2026.3690665,Large Language Model-Driven Neural–Heuristic Optimization for Large-Scale Routing Problems
+li2026large-2,W7167585234,10.1109/csis-iac70275.2026.11585063,Large Language Models for Designing Heuristic Components in Vehicle Routing Problems
+yamaguchi2026latent,W7222838268,10.1007/978-3-032-41794-7_29,Latent Reward Design for Drone Routing Problems via Multi-agent Reinforcement Learning
+wang2026learning,W7204874813,10.1016/j.neunet.2026.109565,Learning Constraints-Based adaptive hypergraph neural networks for solving vehicle routing problems
+loevenich2026learning,W7215931250,10.48550/arxiv.2610.00422,Learning to Cover Locally: Graph Neural Combinatorial Optimization under a Hard Information Horizon
+cao2026learning,W7197000900,10.1145/3770855.3817954,Learning to Handle Constrained Routing Problems From a Decoupling Perspective
+lu2026learning,W7169807611,10.1007/978-981-92-3450-9_14,Learning to Refine Solutions via Geometry-Aware Multi-turn Supervision for the Traveling Salesman Problem
+seo2026learning,W7171870217,10.1109/access.2026.3717897,Learning to Scan: Solving 3-D Coverage Path Planning as a Traveling Salesman Problem via Reinforcement Learning
+yang2026learning,W7204071479,10.1007/978-3-032-36214-8_24,Learning to Solve Complex Constrained Routing Problems with Feasibility-Guided Reward And Diversity-Guided Policy
+fan2026learning,W7161675734,10.48550/arxiv.2605.18094,Learning to Solve Compositional Geometry Routing Problems
+li2026learning,W7154971207,10.1109/iscait69154.2026.11477421,Learning to Solve Multi-Type Green Vehicle Routing Problem with Time Windows via LSTCT
+luttmann2026learning,W7117966572,10.1007/978-3-032-09156-7_3,Learning to Solve the Min-Max Mixed-Shelves Picker-Routing Problem via Hierarchical and Parallel Decoding
+zepeda2026learning,W7117981457,10.1007/978-3-032-09192-5_17,Learning to Solve the Skill Vehicle Routing Problem with Deep Reinforcement Learning
+basson2026leveraging,W7164038606,10.48550/arxiv.2606.09343,Leveraging Structural Constraints for Diffusion-based Neural TSP Solvers
+levchenko2026leveraging,W7161064447,10.1007/s00521-026-12120-0,Leveraging transformer model and heuristic strategies for solving the Traveling Salesman Problem
+feng2026lifelong,W4414458221,10.1109/tits.2026.3679738,Lifelong Learner: Discovering Versatile Neural Solvers for Vehicle Routing Problems
+alhosani2026ml,W7202347287,10.1145/3795101.3815564,"ML-Enhanced ALNS for the CVRP: Operator Design, Neural Selection, and Learned Acceptance"
+krishnan2026ml,W7237340335,10.1016/j.mlwa.2026.101067,ML-HSICN: Hierarchical reinforcement learning for adaptive swarm intelligence in Vehicle Routing Problems with Time Windows
+chen2026mode,W7167943494,10.1145/3795095.3805099,MODE: Manifold Operator Decoding Embeddings for Neural Neighborhood Search for Vehicle Routing Problems
+herreramarin2026memory,W7125673967,10.2139/ssrn.6083297,Memory-Aware and Risk-Sensitive Vehicle Routing under Persistent Travel-Time Disruptions: Reinforcement Learning for CVaR-Guided Large Neighbourhood Search
+kassimi2026meshtraveler,W7248800478,10.68212/3005-365x.1068,MeshTraveler: TSP-Guided Attention for Robust 3D Medical Mesh Analysis
+jaouhari2026metaheuristic,W7214304696,10.1016/j.jtte.2025.06.005,Metaheuristic and reinforcement learning techniques for solving the vehicle routing problem: A literature review
+zhou2026miloop,W7215697826,10.48550/arxiv.2610.01685,MiLoop: Selective Memory Propagation for Neural Combinatorial Optimization
+luttmann2026multi,W4415269871,10.48550/arxiv.2510.12273,Multi-Action Self-Improvement for Neural Combinatorial Optimization
+guerriero2026multi,W7154984156,10.2139/ssrn.6617700,Multi-Agent Deep Reinforcement Learning for Dynamic Depot Returns in Close Enough Multi-Vehicle Routing
+kosolsombat2026multi,W7167102813,10.14569/ijacsa.2026.0170665,Multi-Relation Knowledge Graph-Guided Transformer with Objective-Aware Route Selection for Vehicle Routing Problems with Time Windows
+liu2026multi,W7117990509,10.1007/978-3-032-09192-5_9,Multi-action Sampling with Deep Reinforcement Learning for Traveling Salesman Problem
+guo2026multiobjective,W7118505257,10.1117/12.3096447,Multiobjective vehicle routing optimization via deep reinforcement learning for coordinated energy efficiency and emission control in urban road networks
+saeed2026n,W7165158337,10.48550/arxiv.2606.18514,N(CO)$^2$: Neural Combinatorial Optimization with Chance Constraints to Solve Stochastic Orienteering
+dihan2026nco4cvrp,W7155069615,10.48550/arxiv.2604.16581,NCO4CVRP: Neural Combinatorial Optimization for the Capacitated Vehicle Routing Problem
+du2026ncogap,W7155360476,10.1109/tits.2026.3682207,NCOGAP: Neural Combinatorial Optimization for Solving Large-Scale Airport Gate Assignment Problems
+chin2026neural,W7160918531,10.48550/arxiv.2605.09301,"Neural Cluster First, Route Second: Capacitated Vehicle Routing via Differentiable Optimal Transport"
+wu2026neural,W4399356083,10.1109/tnnls.2026.3713193,Neural Combinatorial Optimization Algorithms for Solving Vehicle Routing Problems: A Comprehensive Survey With Perspectives
+chaoyang2026neural,W7221333607,10.19678/j.issn.1000-3428.0252115,Neural Combinatorial Optimization Model Based on Bidirectional Construction Strategy
+yang2026neural,W7161146925,10.1109/icaace69793.2026.11508660,Neural Combinatorial Optimization for Real-World Vehicle Routing Problems with Limited Vehicles
+jia2026neural,W7225756427,10.17023/6yrg-sh18,Neural Combinatorial Optimization for Routing
+rydin2026neural,W7220219296,,Neural Decomposition Strategies for Multigraph Vehicle Routing Problems
+ye2026neural,W7168258195,10.1007/978-981-92-3444-8_46,Neural TSP Solver with Translation-Invariant and Clustering-Aware Mechanisms
+ruiz2026neural,W7169488051,,Neural combinatorial optimization with applications to large-scale transport systems
+reddy2026neuro,W7202170464,10.5281/zenodo.21887671,Neuro-Symbolic Fleet Dispatching: Integrating Spatial Graph Neural Networks with Deep Reinforcement Learning for Millisecond Vehicle Routing
+ohigashi2026offline,W7141735919,10.48550/arxiv.2603.25241,Offline Decision Transformers for Neural Combinatorial Optimization: Surpassing Heuristics on the Traveling Salesman Problem
+le2026sparse,W7225194335,10.48550/arxiv.2611.01069,On Sparse Graph Limits for Neural Combinatorial Optimization
+yu2026optimization,W7250395587,10.3778/j.issn.1673-9418.2601046,Optimization of Traveling Salesman Problem with Drone Based on Deep Reinforcement Learning and Test-Time Augmentation
+anon2026optimized,W7148626841,10.22678/jic.2026.24.03.029,Optimized Autonomous Drone Routing Design for the Traveling Salesman Problem Using Deep Reinforcement Learning
+zhou2026pni,W7167495192,10.1109/mita69365.2026.11582278,PNI-ACO: Pheromone-Aware Neural Improvement for Ant Colony Optimization on the Traveling Salesman Problem
+zhang2026pae,W7223252025,10.26599/tst.2026.9010042,PaE:Adeep reinforcement learning-based two-level online solution for uncertain moving-target traveling salesman problems
+jiayi2026particle,W7164001802,10.1007/978-981-95-8318-8_10,Particle Swarm Optimization Algorithm for TSP Based on Dynamic Multi-head Attention Aggregation
+deineko2026pointer,W7214181244,10.1177/03611981261485234,Pointer Amplifier for Vehicle Routing Problem: Solving Time-Constrained Vehicle Routing Problems with Finite Fleet Using End-to-End Neural Combinatorial Optimization
+liu2026prediction,W7161271810,10.1016/j.energy.2026.141362,Prediction-aided hierarchical and safe reinforcement learning for cold-chain electric vehicle routing
+wei2026preference,W7222936924,10.1109/ijcnn69854.2026.11728722,Preference-Conditioned Dynamic Attention Model for Multi-objective Capacitated Arc Routing Problem
+andres2026quantum,W7127883940,10.48550/arxiv.2602.05920,Quantum Reinforcement Learning with Transformers for the Capacitated Vehicle Routing Problem
+son2026rrnco,W4415288733,10.48550/arxiv.2503.16159,RRNCO: Towards Real-World Routing with Neural Combinatorial Optimization
+cheng2026reslot,W7225259188,10.1109/access.2026.3750432,ReSlot-CM: A Relative Slot Attention Model With LSTM-Based Context Modeling for the Capacitated Vehicle Routing Problem With Time Windows
+dernedde2026recurrent,W4414761923,10.1007/978-3-032-37670-1_4,Recurrent State Encoders for Efficient Neural Combinatorial Optimization
+xue2026reinforcement,W7166573322,10.1109/tits.2026.3705776,Reinforcement Learning Approach for Traveling Salesman Problem With Drones in Dynamic Environment
+chen2026reinforcement,W7206160149,10.48550/arxiv.2609.00859,Reinforcement Learning Enhanced LLM Agents for Complex Vehicle Routing Problems
+aman2026reinforcement,W7163684639,10.1016/j.trpro.2026.04.083,Reinforcement Learning based Quantum Approximate Optimization Algorithm for Vehicle Routing Problem.
+amar2026reinforcement,W7214757257,10.1007/978-3-032-32045-2_29,Reinforcement Learning for Energy-Aware Vehicle Routing in Renewable-Powered Microgrid Systems
+cherrered2026reinforcement,W7134099323,,Reinforcement Learning-Enhanced Operator Selection in Adaptive Large Neighborhood Search: Application to CVRP and VRPTW
+yang2026reinforcement,W7161122970,10.1109/icaace69793.2026.11509030,Reinforcement Learning-based Optimization for Cold Chain Electric Vehicle Routing
+greenberg2026reinforcement,W7213448573,10.1038/s44488-026-00019-7,Reinforcement learning for initializing genetic algorithms in vehicle routing
+aslan2026relative,W7214724548,10.46254/an16.20260092,Relative Performance-Based Reinforcement Learning for Large-Scale Dynamic and Stochastic Electric Vehicle Routing
+cheng2026relief,W7169794306,10.1109/tits.2026.3711714,Relief Vehicle Routing Considering Driver State Evolution in Harsh Environments: A Maximum Likelihood Deep Reinforcement Learning Approach
+wang2026research,W7221062830,10.54097/zvk8g320,Research on Intelligent Optimization Algorithm for Multi-Objective Vehicle Routing Based on Deep Reinforcement Learning
+xu2026rethinking,W7131396888,10.48550/arxiv.2602.20730,Rethinking Efficiency in Neural Combinatorial Optimization: Batched Preference Optimization with Mamba
+hua2026rethinking,W7161005072,10.48550/arxiv.2605.11910,Rethinking Positional Encoding for Neural Vehicle Routing
+wang2026revisiting,W7239364819,10.48550/arxiv.2611.31090,Revisiting Learning to Delegate: LLM Discovered Heuristics for Large-Scale Vehicle Routing
+albalkhi2026route,W7128484234,10.1109/access.2026.3663141,Route Optimization Reimagined: Multi-Modal Large Language Models for Next-Generation Vehicle Routing
+basharzad2026seaformer,W7125898327,10.48550/arxiv.2601.19395,SEAFormer: A Spatial Proximity and Edge-Aware Transformer for Real-World Vehicle Routing Problems
+liu2026sepd,W7165000821,10.2139/ssrn.6960408,SEPD: A Single-Encoder Parallel-Decoder Neural Solver with Both Cross-Distribution and Cross-Scale Generalization for Vehicle Routing Problems
+rongsheng2026space,W7162392641,10.48550/arxiv.2605.24484,SPACE: Unifying Symmetric and Asymmetric Routing Problems for Generalist Neural Solver
+li2026sspo,W7203478853,10.48550/arxiv.2608.12443,SSPO: Structure-Aware Similarity-Weighted Preference Optimization for Neural Combinatorial Optimization
+zhang2026st,W7239895721,10.48550/arxiv.2611.32602,ST-GNN-AAAS: Spatio-Temporal Graph Neural Networks for Anytime Automatic Algorithm Selection in the Traveling Salesman Problem
+bae2026sampling,W7203482598,10.48550/arxiv.2608.13087,Sampling Luck Masquerades as Allocation Gain: Auditing Test-Time Budget Allocation for Neural Combinatorial Optimization
+pellizzoni2026scone,W7237172010,10.48550/arxiv.2611.25273,Scone: Symmetry-aware Neural Combinatorial Optimization for Graph Coloring
+huang2026small,W7127445062,10.48550/arxiv.2602.00580,"Small Shifts, Large Gains: Unlocking Traditional TSP Heuristic Guided-Sampling via Unsupervised Neural Instance Modification"
+mrmsuresh2026smart,W7162190857,10.5281/zenodo.20356569,Smart Vehicle Routing on Damaged Routes with Deep Learning
+prasad2026solving,W7118019388,10.1007/978-981-95-0603-3_5,Solving Vehicle Routing Problem Using Reinforcement Learning
+yin2026solving,W7214924422,10.21872/annual2025_6518,Solving large-scale traveling salesman problems based on large language model
+zhao2026solving,W7147148148,10.1038/s41598-026-45824-3,Solving multi-depot closed-path multiple traveling salesman problem using k-means++ hierarchical clustering and neural combinatorial networks
+ge2026solving,W7164052258,10.1007/978-981-95-8318-8_20,Solving the Traveling Salesman Problem Using Graph Attention and Reinforcement Learning
+yang2026solving,W7166696694,10.1016/j.asoc.2026.115866,Solving the capacitated vehicle routing problem via a collaborative adaptive fusion transformer
+osman2026solving,W7168045019,10.1016/j.sasc.2026.200550,Solving the stochastic and dynamic capacitated vehicle routing problem utilizing advisory board reinforcement learning
+jolly2026stabilized,W7172402152,10.48550/arxiv.2608.00296,Stabilized Best-of-$K$ Training for Neural Combinatorial Optimization
+liu2026structformer,W7167892304,10.1109/tits.2026.3709289,StructFormer: A Transformer-Based Multi-Structure Attention Model for Solving Routing Problems
+yu2026study,W7141046397,10.1109/icpege67691.2026.11451526,Study on Solving Dynamic Vehicle Routing Problem Based on Deep Learning for Cost Control
+harkat2026tawjeeh,W7204852289,10.1177/03611981261459438,TAWJEEH: An Integrated Deep Reinforcement Learning and Heuristic Framework for Cellular Vehicle-to-Everything Enabled Real-Time Multidepot Vehicle Routing Optimization in Urban Logistics
+jian2026trcm,W7223114304,10.48550/arxiv.2610.27568,TRCM: Topology-Aware Route-Consistency Modeling for Robust Neural Vehicle Routing
+wang2026task,W7233911403,10.1109/tase.2026.3754093,Task-Adaptive Heterogeneous Attention for Multi-Task Electric Vehicle Routing Problems
+lee2026iterative,W7131367364,10.2139/ssrn.6300941,The Iterative Chainlet Partitioning Algorithm for the Traveling Salesman Problem with Drone and Neural Acceleration
+jong2026meal,W7236176253,10.1287/trsc.2025.0133,The Meal Delivery Routing Problem with Courier Behavior and Graph Neural Networks
+sghaier2026urban,W7163337975,10.1007/s13177-026-00633-w,The Urban Bus Routing Problem: Toward a Hybrid Deep Learning and Adaptive Metaheuristic Approach
+bi2026towards,W7130564185,10.48550/arxiv.2602.16012,Towards Efficient Constraint Handling in Neural Solvers for Routing Problems
+kaur2026traffic,W7224763627,10.1109/click68749.2026.11741869,Traffic-Aware Emergency Vehicle Routing Using Deep Reinforcement Learning
+fernandes2026transfer,W7164402634,10.1007/978-3-032-29000-7_23,Transfer Learning with Graph Neural Networks for Cross-Scale Complexity in Vehicle Routing
+shen2026transformer,W7169665639,10.1007/978-981-92-3381-6_36,Transformer and Hypernetwork Enhanced Multi-agent Reinforcement Learning for Multi-depot Vehicle Routing
+afifi2026two,W7167619398,10.48550/arxiv.2607.04487,"Two Black Boxes, One Solver: Encoder Probing and Decoder Attribution for Neural Multi-Attribute VRP under Hard-Mask and Recourse Decoders"
+souleymane2026two,W7222920752,10.3390/ai7100430,Two-Stage Attention-Based Insertion Policy for the Dynamic Vehicle Routing Problem
+you2026two,W7131268477,10.1287/opre.2023.0615,Two-Stage Learning to Branch in Branch-Price-and-Cut Algorithms for Solving Vehicle Routing Problems Exactly
+abdulelah2026uncertainty,W7167053066,10.1016/j.knosys.2026.116546,Uncertainty-aware deep reinforcement learning for sustainable electric vehicle routing: A hybrid optimization framework
+nguyen2026unihetco,W7135176130,10.48550/arxiv.2603.11456,UniHetCO: A Unified Heterogeneous Representation for Multi-Problem Learning in Unsupervised Neural Combinatorial Optimization
+fang2026unmanned,W7225191729,10.3390/math14213975,Unmanned Aerial Vehicle Delivery Route Planning in Cold Weather Using Neural Combinatorial Optimization and Adaptive Large Neighborhood Search
+aslan2026using,W7212297576,10.14744/sigma.2026.2092,Using large language models for systematic literature reviews: A case study on electric vehicle routing problems
+xiu2026vehicle,W7167053759,10.48550/arxiv.2607.00604,Vehicle Routing Problem Meets Large Language Models: An Overview and Perspectives
+giang2026vehicle,W7172205447,10.1007/978-981-92-2584-2_44,Vehicle Routing Problems via Quantum Graph Attention Network Deep Reinforcement Learning
+maity2026vehicle,W7125402632,10.48550/arxiv.2601.15131,Vehicle Routing with Finite Time Horizon using Deep Reinforcement Learning with Improved Network Embedding
+lu2026vehicle,W7202118761,10.48550/arxiv.2608.06668,Vehicle routing problem using deep reinforcement learning - A case study about truck planning in the industry
+yin2026vitsp,W4415332445,10.48550/arxiv.2509.23465,ViTSP: A Vision Language Models Guided Framework for Solving Large-Scale Traveling Salesman Problems
+ding2026vision,W7250241088,10.1016/j.neunet.2026.110027,Vision-Informed Neural Solvers for Vehicle Routing Optimization
+araya2026what,W7135184909,10.3390/math14060985,What Makes a Transformer Solve the TSP? A Component-Wise Analysis
+christofides1969algorithm,W2029392610,10.1057/jors.1969.75,An Algorithm for the Vehicle-dispatching Problem
+gillett1976multi,W2066271905,10.1016/0305-0483(76)90097-9,Multi-terminal vehicle-dispatch algorithm
+solomon1987algorithms,W2096305430,10.1287/opre.35.2.254,Algorithms for the Vehicle Routing and Scheduling Problems with Time Window Constraints
+reinelt1991tsplib,W2163428398,10.1287/ijoc.3.4.376,TSPLIB—A Traveling Salesman Problem Library
+williams1992simple,W2119717200,10.1007/bf00992696,Simple statistical gradient-following algorithms for connectionist reinforcement learning
+laporte1992vehicle,W2029681015,10.1016/0377-2217(92)90192-c,The vehicle routing problem: An overview of exact and approximate algorithms
+chao1993new,W1987999609,10.1080/01966324.1993.10737363,A New Heuristic for the Multi-Depot Vehicle Routing Problem that Improves upon Best-Known Solutions
+osman1993metastrategy,W2007401074,10.1007/bf02023004,Metastrategy simulated annealing and tabu search algorithms for the vehicle routing problem
+gendreau1994tabu,W1538417416,10.1287/mnsc.40.10.1276,A Tabu Search Heuristic for the Vehicle Routing Problem
+renaud1996tabu,W1970462306,10.1016/0305-0548(95)o0026-p,A tabu search heuristic for the multi-depot vehicle routing problem
+cordeau1997tabu,W1975828823,10.1002/(sici)1097-0037(199709)30:2<105::aid-net5>3.0.co;2-g,A tabu search heuristic for periodic and multi-depot vehicle routing problems
+dorigo1997ant,W2154929945,10.1109/4235.585892,Ant colony system: a cooperative learning approach to the traveling salesman problem
+mladenovic1997variable,W2010334716,10.1016/s0305-0548(97)00031-2,Variable neighborhood search
+sutton1998reinforcement,W4214717370,10.1109/tnn.1998.712192,Reinforcement Learning: An Introduction
+golden1998impact,W2242266352,10.1007/978-1-4615-5755-5_2,"The Impact of Metaheuristics on Solving the Vehicle Routing Problem: Algorithms, Problem Sets, and Computational Results"
+helsgaun2000effective,W2017708378,10.1016/s0377-2217(99)00284-2,An effective implementation of the Lin-Kernighan traveling salesman heuristic
+baker2003genetic,W2081230102,10.1016/s0305-0548(02)00051-5,A genetic algorithm for the vehicle routing problem
+prins2004simple,W2111174053,10.1016/s0305-0548(03)00158-8,A simple and effective evolutionary algorithm for the vehicle routing problem
+bent2006two,W2100664047,10.1016/j.cor.2004.08.001,A two-stage hybrid algorithm for pickup and delivery vehicle routing problems with time windows
+rpke2006adaptive,W2105002757,10.1287/trsc.1050.0135,An Adaptive Large Neighborhood Search Heuristic for the Pickup and Delivery Problem with Time Windows
+crevier2007multi,W2014667413,10.1016/j.ejor.2005.08.015,The multi-depot vehicle routing problem with inter-depot routes
+maaten2008visualizing,W2187089797,,Visualizing data using t-SNE
+ai2009particle,W1973494611,10.1016/j.cor.2008.04.003,A particle swarm optimization for the vehicle routing problem with simultaneous pickup and delivery
+laporte2009fifty,W2168210873,10.1287/trsc.1090.0301,Fifty Years of Vehicle Routing
+nagata2010memetic,W1563024328,10.1007/978-3-642-15844-5_54,A Memetic Algorithm for the Pickup and Delivery Problem with Time Windows Using Selective Route Exchange Crossover
+pan2010survey,W2165698076,10.1109/tkde.2009.191,A Survey on Transfer Learning
+marinakis2010hybrid,W2093709925,10.1016/j.eswa.2009.06.085,A hybrid genetic – Particle Swarm Optimization Algorithm for the vehicle routing problem
+baldacci2012recent,W2018691209,10.1016/j.ejor.2011.07.037,Recent exact algorithms for solving the vehicle routing problem under capacity and time window constraints
+yuan2012visual,W2061572659,10.1109/tip.2012.2205006,Visual Classification With Multitask Joint Sparse Representation
+vidal2013hybrid,W2035874923,10.1016/j.cor.2012.07.018,A hybrid genetic algorithm with adaptive diversity management for a large class of vehicle routing problems with time-windows
+pillac2013review,W2031236641,10.1016/j.ejor.2012.08.015,A review of dynamic vehicle routing problems
+kingma2015adam,W1522301498,10.48550/arxiv.1412.6980,Adam: A method for stochastic optimization
+vinyals2015pointer,W2507756961,10.48550/arxiv.1506.03134,Pointer networks
+braekers2016vehicle,W2262276395,10.1016/j.cie.2015.12.007,The vehicle routing problem: State of the art classification and review
+helsgaun2017extension,W2784910652,,An Extension of the Lin-Kernighan-Helsgaun TSP Solver for Constrained Traveling Salesman and Vehicle Routing Problems
+ruder2017overview,W2624871570,10.48550/arxiv.1706.05098,An overview of multi-task learning in deep neural networks
+vaswani2017attention,W2626778328,10.48550/arxiv.1706.03762,Attention is all you need
+paszke2017automatic,W2899771611,,Automatic differentiation in PyTorch
+ha2017hypernetworks,W4394642966,10.48550/arxiv.1609.09106,Hypernetworks
+bello2017neural,W2560592986,10.48550/arxiv.1611.09940,Neural combinatorial optimization with reinforcement learning
+uchoa2017new,W2509755532,10.1016/j.ejor.2016.08.012,New benchmark instances for the capacitated vehicle routing problem
+cattaruzza2017vehicle,W2088221540,10.1007/s13676-014-0074-0,Vehicle routing problems for city logistics
+perez2018film,W2760103357,10.1609/aaai.v32i1.11671,FiLM: Visual reasoning with a general conditioning layer
+velickovic2018graph,W2766453196,10.17863/cam.48429,Graph Attention Networks
+nazari2018reinforcement,W2787189213,10.48550/arxiv.1802.04240,Reinforcement learning for solving the vehicle routing problem
+silva2019reinforcement,W2940740707,10.1016/j.eswa.2019.04.056,A reinforcement learning-based multi-agent framework applied for solving routing and scheduling problems
+kool2019attention,W2912555327,10.48550/arxiv.1803.08475,"Attention, learn to solve routing problems!"
+loshchilov2019decoupled,W2908510526,10.48550/arxiv.1711.05101,Decoupled weight decay regularization
+li2019integrated,W2808786377,10.1109/tits.2018.2835145,Integrated production inventory routing planning for intelligent food logistics systems
+anon2019language,,,Language models are unsupervised multitask learners
+chen2019learning,W2970706905,10.48550/arxiv.1810.00337,Learning to perform local rewriting for combinatorial optimization
+hessel2019multi,W2891076394,10.1609/aaai.v33i01.33013796,Multi-task deep reinforcement learning with PopArt
+zhang2019root,W2970903692,10.48550/arxiv.1910.07467,Root mean square layer normalization
+dong2019unified,W2945260553,10.48550/arxiv.1905.03197,Unified language model pre-training for natural language understanding and generation
+wang2019vehicle,W2921047495,10.1016/j.trb.2019.03.005,Vehicle routing problem with drones
+pessoa2020generic,W3037819751,10.1007/s10107-020-01523-z,A generic exact solver for vehicle routing and related problems
+hao2020learning,W2996246179,,A learning-based iterative method for solving vehicle routing problems
+ramos2020new,W2991256307,10.1007/s00291-019-00568-7,A new matheuristic approach for the multi-depot vehicle routing problem with inter-depot routes
+wang2020collaborative,W2971370897,10.1016/j.eswa.2019.112910,Collaborative multi-depot logistics network design with time window assignment
+shazeer2020glu,W3006439205,10.48550/arxiv.2002.05202,GLU variants improve transformer
+yu2020gradient,W2997359900,10.48550/arxiv.2001.06782,Gradient surgery for multi-task learning
+costa2020learning,W3014847873,10.48550/arxiv.2004.01608,Learning 2-opt heuristics for the traveling salesman problem via deep reinforcement learning
+hottung2020neural,W3090479233,10.3233/faia200124,Neural large neighborhood search for the capacitated vehicle routing problem
+kwon2020pomo,W3098134815,10.48550/arxiv.2010.16011,POMO: Policy optimization with multiple optima for reinforcement learning
+tang2020progressive,W3087931390,10.1145/3383313.3412236,Progressive layered extraction (PLE): A novel multi-task learning (MTL) model for personalized recommendations
+sadati2021efficient,W3134470481,10.1016/j.cor.2021.105269,An efficient variable neighborhood search with tabu shaking for a class of multi-depot vehicle routing problems
+ilhan2021improved,W3164419039,10.1016/j.swevo.2021.100911,An improved simulated annealing algorithm with crossover operator for capacitated vehicle routing problem
+fu2021generalize,W3177337956,10.1609/aaai.v35i8.16916,Generalize a small pre-trained model to arbitrarily large TSP instances
+kim2021learning,W3208692779,10.48550/arxiv.2110.13987,Learning collaborative policies to solve NP-hard routing problems
+li2021learning,W3182154954,10.48550/arxiv.2107.04139,Learning to delegate for large-scale vehicle routing
+ma2021learning,W3203997865,10.48550/arxiv.2110.02544,Learning to iteratively solve routing problems with dual-aspect collaborative transformer
+bengio2021machine,W2900896126,10.1016/j.ejor.2020.07.063,Machine learning for combinatorial optimization: A methodological tour d'horizon
+kwon2021matrix,W3175764193,10.48550/arxiv.2106.11113,Matrix Encoding Networks for Neural Combinatorial Optimization
+xin2021multi,W3117777470,10.1609/aaai.v35i13.17430,Multi-decoder attention model with embedding glimpse for solving vehicle routing problems
+xin2021neurolkh,W3205832574,10.48550/arxiv.2110.07983,NeuroLKH: Combining deep learning model with Lin-Kernighan-Helsgaun heuristic for solving the traveling salesman problem
+mazyavkina2021reinforcement,W3009304813,10.1016/j.cor.2021.105400,Reinforcement learning for combinatorial optimization: A survey
+zhang2022survey,W3141797743,10.1109/tkde.2021.3070203,A survey on multi-task learning
+benjamin2022graph,W3207032584,10.48550/arxiv.2110.05291,Graph neural network guided local search for the traveling salesperson problem
+vidal2022hybrid,W3113457968,10.1016/j.cor.2021.105643,Hybrid genetic search for the CVRP: Open-source implementation and SWAP* neighborhood
+bi2022learning,W7133243597,10.52202/068431-2264,Learning Generalizable Models for Vehicle Routing Problems via Knowledge Distillation
+wu2022learning,W3146106549,10.1109/tnnls.2021.3068828,Learning improvement heuristics for solving routing problems
+zong2022rbg,W4290927725,10.1145/3534678.3539037,RBG: Hierarchically solving large-scale routing problems in logistic systems via reinforcement learning
+zhang2022review,W3155491549,10.1007/s11831-021-09574-x,"Review of Vehicle Routing Problems: Models, Classification and Solving Algorithms"
+lei2022solve,W3157164925,10.1016/j.neucom.2022.08.005,Solve routing problems with a residual edge-graph attention neural network
+kim2022sym,W7133236905,10.52202/068431-0141,Sym-NCO: Leveraging symmetricity for neural combinatorial optimization
+kalatzantonakis2023reinforcement,W4296181692,10.1016/j.eswa.2022.118812,A reinforcement learning-Variable neighborhood search method for the capacitated Vehicle Routing Problem
+jan2023artificial,W4313479509,10.1016/j.eswa.2022.119456,"Artificial intelligence for industry 4.0: Systematic review of applications, challenges, and opportunities"
+drakulic2023bq,W7133183399,10.52202/075280-3385,BQ-NCO: Bisimulation quotienting for efficient neural combinatorial optimization
+chalumeau2023combinatorial,W7133206368,10.52202/075280-0348,Combinatorial optimization with policy adaptation using latent space search
+li2023deep-2,W4310541177,10.1016/j.cirpj.2022.11.003,Deep reinforcement learning in smart manufacturing: A review and prospects
+rafailov2023direct,W7133208539,10.52202/075280-2338,Direct preference optimization: Your language model is secretly a reward model
+hou2023generalize,W7239715365,,Generalize learned heuristics to solve large-scale vehicle routing problems in real-time
+ma2023learning,W7133197949,10.52202/075280-2157,Learning to search feasible and infeasible regions of routing problems with flexible neural k-opt
+wu2023neural,W4323557146,10.1109/tits.2023.3253552,Neural Airport Ground Handling
+luo2023neural,W7133232400,10.52202/075280-0387,Neural combinatorial optimization with heavy decoder: Toward large scale generalization
+manchanda2023generalization,W4360982800,10.1007/978-3-031-26419-1_26,On the Generalization of Neural Combinatorial Optimization Heuristics
+lyu2023rede,W4385270506,10.1109/icde55515.2023.00230,ReDe: Exploring relay transportation for efficient last-mile delivery
+cheng2023select,W7238575360,,Select and optimize: Learning to solve large-scale TSP instances
+elatar2023vehicle,W4366149309,10.1016/j.procs.2023.03.051,"The vehicle routing problem in the last decade: variants, taxonomy and metaheuristics"
+zhou2023towards,W4379051498,10.48550/arxiv.2305.19587,Towards omni-generalizable neural methods for vehicle routing problems
+grinsztajn2023winner,W7133203874,10.52202/075280-2105,Winner takes it all: Training performant RL populations for combinatorial optimization
+fitzpatrick2024scalable,W4401433491,10.1016/j.cor.2024.106787,A scalable learning approach for the capacitated vehicle routing problem
+zhou2024collaboration,W4415795257,10.52202/079017-3869,Collaboration! Towards robust neural methods for routing problems
+lin2024cross,W4401023860,10.24963/ijcai.2024/769,Cross-Problem Learning for Solving Vehicle Routing Problems
+ye2024glop,W4393160633,10.1609/aaai.v38i18.30009,GLOP: Learning global partition and local construction for solving large-scale routing problems in real-time
+zhou2024mvmoe,W4396653418,10.48550/arxiv.2405.01029,MVMoE: Multi-task vehicle routing solver with mixture-of-experts
+bogyrbayeva2024machine,W4390492561,10.1109/tits.2023.3334976,Machine learning to solve vehicle routing problems: A survey
+liu2024multi,W4401863699,10.1145/3637528.3672040,Multi-task learning for routing problem with cross-problem zero-shot generalization
+li2024multi,W4399881180,10.1109/tits.2024.3413077,Multi-type attention for solving multi-depot vehicle routing problems
+wouda2024pyvrp,W4391315348,10.1287/ijoc.2023.0055,PyVRP: A high-performance VRP solver package
+su2024roformer,W4388979610,10.1016/j.neucom.2023.127063,RoFormer: Enhanced transformer with rotary position embedding
+pirnay2024self,W4393178239,10.48550/arxiv.2403.15180,"Self-Improvement for Neural Combinatorial Optimization: Sample without Replacement, but Improvement"
+corsini2024self,W4415795998,10.52202/079017-3349,Self-labeling the job shop scheduling problem
+zheng2024udc,W4415798901,10.52202/079017-0197,UDC: A unified neural divide-and-conquer framework for large-scale combinatorial optimization problems
+liu2025mixed,W7117392210,,A mixed-curvature based pre-training paradigm for multi-task vehicle routing solver
+liao2025bopo,W4417148804,10.48550/arxiv.2503.07580,BOPO: Neural combinatorial optimization via best-anchored and objective-guided preference optimization
+luo2025boosting,W7236538011,,Boosting neural combinatorial optimization for large-scale vehicle routing problems
+han2025cada,W4405032787,10.48550/arxiv.2412.00346,CaDA: Cross-problem routing solver with constraint-aware dual-attention
+bi2025learning,W4415796220,10.52202/079017-2964,Learning to handle complex constraints for vehicle routing problems
+zheng2025mtl,W4414899328,10.52202/085713-3195,MTL-KD: Multi-task learning via knowledge distillation for generalizable neural vehicle routing solver
+pan2025multi,W7196961461,10.52202/085713-1093,Multi-task vehicle routing solver via mixture of specialized experts under state-decomposable MDP
+pan2025preference,,10.48550/arxiv.2505.08735,Preference optimization for combinatorial optimization problems
+ziwei2025rethinking,W4415083276,10.48550/arxiv.2503.00753,Rethinking light decoder-based solvers for vehicle routing problems
+berto2025routefinder,W4399990986,10.48550/arxiv.2406.15007,RouteFinder: Towards Foundation Models for Vehicle Routing Problems
+goh2025shield,W4417136715,10.48550/arxiv.2506.08424,SHIELD: Multi-task multi-distribution vehicle routing solver with sparsity and hierarchy
+gui2026chain,W7133320052,10.48550/arxiv.2603.01667,Chain-of-context learning: Dynamic constraint understanding for multi-task VRPs
+jiang2026dual,W7134076436,10.1016/j.neucom.2026.133239,Dual-branch distance-aware neural solver for cross-distribution vehicle routing problems
+correa2026filmmed,W7159601453,10.48550/arxiv.2604.28102,FiLMMeD: Feature-wise Linear Modulation for Cross-Problem Multi-Depot Vehicle Routing
+correa2026improving,W7204272047,10.48550/arxiv.2608.24859,Improving Cross-Problem Vehicle Routing with Locally Augmented Preferences and Representation Disentanglement
+meng2026pomtvrs,W7225546107,,PomtVRS: Preference-optimized multi-task vehicle routing solver with preference gating
+wang2026soft,W4411019357,10.1109/tai.2025.3576336,Soft parameter sharing model for cross-problem generalization in vehicle routing problems
+correa2026tunensearch,W7129433741,10.1016/j.cor.2026.107433,TuneNSearch: A hybrid transfer learning and local search approach for solving vehicle routing problems
+martin2016multi,W2290769714,10.1016/j.ejor.2016.02.045,A multi-agent based cooperative approach to scheduling and routing
+kefi2016ant,W2586851511,10.1109/smc.2016.7844999,"Ant supervised by PSO and 2-Opt algorithm, AS-PSO-2Opt, applied to Traveling Salesman Problem"
+milan2017data,W2604308046,10.1609/aaai.v31i1.10750,Data-Driven Approximations to NP-Hard Problems
+dai2017learning,W2607264901,10.48550/arxiv.1704.01665,Learning Combinatorial Optimization Algorithms over Graphs
+khalil2017learning,W2740635283,10.24963/ijcai.2017/92,Learning to Run Heuristics in Tree Search
+kerschke2017leveraging,W2734645630,10.1162/evco_a_00215,Leveraging TSP Solver Complementarity through Machine Learning
+hu2017solving,W2748734647,10.48550/arxiv.1708.05930,Solving a New 3D Bin Packing Problem with Deep Reinforcement Learning Method
+lombardi2018boosting,W2808568644,10.24963/ijcai.2018/772,Boosting Combinatorial Problem Modeling with Machine Learning
+li2018combinatorial,W2891230096,10.48550/arxiv.1810.10659,Combinatorial Optimization with Graph Convolutional Networks and Guided Tree Search
+deudon2018learning,W2805798351,10.1007/978-3-319-93031-2_12,Learning Heuristics for the TSP by Policy Gradient
+kaempfer2018learning,W2795112307,10.48550/arxiv.1803.09621,Learning the Multiple Traveling Salesmen Problem with Permutation Invariant Pooling Networks
+laterre2018ranked,W2809824610,10.48550/arxiv.1807.01672,Ranked Reward: Enabling Self-Play Reinforcement Learning for Combinatorial Optimization
+gutierrezrodriguez2018selecting,W2898032212,10.1016/j.eswa.2018.10.036,Selecting meta-heuristics for solving vehicle routing problems with time windows via meta-learning
+joshi2019efficient,W2948433391,10.48550/arxiv.1906.01227,An Efficient Graph Convolutional Network Technique for the Travelling Salesman Problem
+chen2019can,W2945748664,10.65109/kwhr3408,Can Sophisticated Dispatching Strategy Acquired by Reinforcement Learning?
+qiang2019combinatorial,W2987288550,10.48550/arxiv.1911.04936,Combinatorial Optimization by Graph Pointer Networks and Hierarchical Reinforcement Learning
+vera2019deep,W2991670211,10.1109/la-cci47412.2019.9037042,Deep Reinforcement Learning for Routing a Heterogeneous Fleet of Vehicles
+vlastelica2019differentiation,W2992827186,10.17617/3.yjcq5s,Differentiation of Blackbox Combinatorial Solvers
+gasse2019exact,W2948268323,10.48550/arxiv.1906.01629,Exact Combinatorial Optimization with Graph Convolutional Neural Networks
+francois2019how,W2975306946,10.48550/arxiv.1909.13121,How to Evaluate Machine Learning Approaches for Combinatorial Optimization: Application to the Travelling Salesman Problem
+balaji2019orl,W2991003700,10.48550/arxiv.1911.10641,ORL: Reinforcement Learning Benchmarks for Online Stochastic Optimization Problems
+joshi2019learning,W2980930344,10.48550/arxiv.1910.07210,On Learning Paradigms for the Travelling Salesman Problem
+cai2019reinforcement,W2952608458,10.48550/arxiv.1906.06639,Reinforcement Learning Driven Heuristic Optimization
+lupoaie2019som,W2964590252,10.1109/cec.2019.8790276,SOM-Guided Evolutionary Search for Solving MinMax Multiple-TSP
+sun2019tide,W2942476636,10.1016/j.future.2019.04.014,TIDE: Time-relevant deep reinforcement learning for routing optimization
+song2020general,W3015084943,10.48550/arxiv.2004.00422,A General Large Neighborhood Search Framework for Solving Integer Linear Programs
+xu2020deep,W2997596630,10.1609/aaai.v34i02.5531,Deep Neural Network Approximated Dynamic Programming for Combinatorial Optimization
+li2020deep,W2948175577,10.1109/tcyb.2020.2977661,Deep Reinforcement Learning for Multiobjective Optimization
+chen2020dynamic,W3028001875,10.48550/arxiv.2005.09330,Dynamic Partial Removal: A Neural Network Heuristic for Large Neighborhood Search
+duan2020efficiently,W3080626793,10.1145/3394486.3403356,Efficiently Solving the Practical Vehicle Routing Problem: A Novel Joint Learning Approach
+karalias2020erdos,W3035768633,10.48550/arxiv.2006.10643,Erdos Goes Neural: an Unsupervised Learning Framework for Combinatorial Optimization on Graphs
+barrett2020exploratory,W2998327136,10.1609/aaai.v34i04.5723,Exploratory Combinatorial Optimization with Reinforcement Learning
+sun2020generalization,W3025860244,10.1007/s00291-020-00604-x,Generalization of machine learning for problem reduction: a case study on travelling salesman problems
+gao2020learn,W3008858828,10.48550/arxiv.2002.08539,Learn to Design the Heuristics for Vehicle Routing Problem
+vassileva2020learning,W3027146252,10.1109/access.2020.3004964,Learning Combinatorial Optimization on Graphs: A Survey With Applications to Networking
+ahn2020learning,W3034431327,10.48550/arxiv.2006.09607,Learning What to Defer for Maximum Independent Sets
+drori2020learning,W3033107996,10.1109/icmla51294.2020.00013,Learning to Solve Combinatorial Optimization Problems on Real-World Graphs in Linear Time
+ling2020solving,W3006419636,10.1109/tsmc.2020.2969317,Solving Optimization Problems Through Fully Convolutional Networks: An Application to the Traveling Salesman Problem
+wang2021bi,W3213494343,10.48550/arxiv.2106.04927,A Bi-Level Framework for Learning to Solve Combinatorial Optimization on Graphs
+wang2021game,W3209203141,10.48550/arxiv.2110.15105,A Game-Theoretic Approach for Improving Generalization Ability of TSP Solvers
+ma2021hierarchical,W3212219118,,A Hierarchical Reinforcement Learning Based Optimization Framework for Large-scale Dynamic Pickup and Delivery Problems
+bogyrbayeva2021reinforcement,W3092574910,10.1109/tits.2021.3085217,A Reinforcement Learning Approach for Rebalancing Electric Vehicle Sharing Systems
+zhang2021deep,W3208057219,10.1016/j.ejor.2021.10.032,A deep reinforcement learning based hyper-heuristic for combinatorial optimisation with uncertainties
+bai2021analytics,W3129625903,10.1080/00207543.2021.2013566,Analytics and machine learning in vehicle routing research
+cappart2021combinatorial,W3131262006,10.24963/ijcai.2021/595,Combinatorial Optimization and Reasoning with Graph Neural Networks
+cappart2021combining,W3033044509,10.1609/aaai.v35i5.16484,Combining Reinforcement Learning and Constraint Programming for Combinatorial Optimization
+pan2021deep,W3209989022,10.1109/tetci.2021.3098354,Deep Reinforcement Learning Based Optimization Algorithm for Permutation Flow-Shop Scheduling
+li2021deep-2,W3127048605,10.1109/tcyb.2021.3103811,Deep Reinforcement Learning for Combinatorial Optimization: Covering Salesman Problems
+wang2021deep,W3202775986,10.1016/j.knosys.2021.107526,Deep reinforcement learning for transportation network combinatorial optimization: A survey
+basso2021electric,W3122122318,10.1016/j.trb.2020.12.007,Electric vehicle routing problem with machine learning for energy prediction
+tang2021few,W3132404260,10.1109/tevc.2021.3059661,Few-Shots Parallel Algorithm Portfolio Construction via Co-Evolution
+peng2021graph,W3158196591,10.1007/s41019-021-00155-3,Graph Learning for Combinatorial Optimization: A Survey of State-of-the-Art
+tonshoff2021graph,W3134315323,10.3389/frai.2020.580607,Graph Neural Networks for Maximum Constraint Satisfaction
+li2021heterogeneous,W3133471011,10.1109/tits.2021.3056120,Heterogeneous Attentions for Solving Pickup and Delivery Problem via Deep Reinforcement Learning
+hottung2021learning,W3126277478,,Learning a Latent Search Space for Routing Problems using Variational Autoencoders
+xijun2021learning,W3176724216,10.1109/icde51399.2021.00283,Learning to Optimize Industry-Scale Dynamic Pickup and Delivery Problems
+wang2021learning,W3194071146,10.1016/j.engappai.2021.104422,Learning to traverse over graphs with a Monte Carlo tree search-based self-play framework
+zhang2021learning,W4205930499,10.1287/ijoc.2021.1110,Learning-Based Branch-and-Price Algorithms for the Vehicle Routing Problem with Time Windows and Two-Dimensional Loading Constraints
+zhang2021modrl,W3200355012,10.1109/ijcnn52387.2021.9534083,MODRL/D-EL: Multiobjective Deep Reinforcement Learning with Evolutionary Learning for Multiobjective Optimization
+karimimamaghan2021machine,W3159134414,10.1016/j.ejor.2021.04.032,Machine learning at the service of meta-heuristics for solving combinatorial optimization problems: A state-of-the-art
+morabit2021machine,W3027599221,10.1287/trsc.2021.1045,Machine-Learning–Based Column Selection for Column Generation
+shao2021multi,W3197491224,10.1109/tnnls.2021.3105937,Multi-Objective Neural Evolutionary Algorithm for Combinatorial Optimization Problems
+wu2021reinforcement,W3184846191,10.1109/tai.2021.3087666,Reinforcement Learning Based Truck-and-Drone Coordinated Delivery
+jacobs2021reinforcement,W3192766916,10.24963/ijcai.2021/357,Reinforcement Learning for Route Optimization with Robustness Guarantees
+dorokhova2021routing,W3164598369,10.3389/fdata.2021.586481,Routing of Electric Vehicles With Intermediary Charging Stations: A Reinforcement Learning Approach
+park2021schedulenet,W3166146794,10.48550/arxiv.2106.03051,ScheduleNet: Learn to solve multi-agent scheduling problems with reinforcement learning
+merchan20222021,W4295781069,10.1287/trsc.2022.1173,2021 Amazon Last Mile Routing Research Challenge: Data Set
+chi2022deep,W7133244094,10.52202/068431-0700,A Deep Reinforcement Learning Framework for Column Generation
+li2022overview,W3181294851,10.1109/jas.2022.105677,An Overview and Experimental Study of Learning-Based Optimization Algorithms for the Vehicle Routing Problem
+sun2022annealed,W4288055665,10.48550/arxiv.2207.11542,Annealed Training for Combinatorial Optimization on Graphs
+yi2022automated,W4302561932,10.1109/tevc.2022.3197298,Automated Design of Metaheuristics Using Reinforcement Learning Within a Novel General Search Framework
+schuetz2022combinatorial,W3181036294,10.1038/s42256-022-00468-6,Combinatorial optimization with physics-inspired graph neural networks
+zhang2022constraint,W4220783525,10.5755/j01.itc.51.1.29924,Constraint-aware Policy Optimization to Solve the Vehicle Routing Problem with Time Windows
+qiu2022dimes,W7133224898,10.52202/068431-1851,DIMES: A Differentiable Meta Solver for Combinatorial Optimization Problems
+kool2022deep,W3132134635,10.1007/978-3-031-08011-1_14,Deep Policy Dynamic Programming for Vehicle Routing Problems
+fan2022deep,W4313229347,10.1109/tvt.2022.3232607,Deep Reinforcement Learning for UAV Routing in the Presence of Multiple Charging Stations
+graikos2022diffusion,W7133212955,10.52202/068431-1070,Diffusion Models as Plug-And-Play Priors
+wang2022dynamic,W4285246637,10.3934/mbe.2022452,Dynamic graph Conv-LSTM model with dynamic positional encoding for the large-scale traveling salesman problem
+hottung2022efficient,W3169254347,10.48550/arxiv.2106.05126,Efficient Active Search for Combinatorial Optimization Problems
+ma2022efficient,W4285606784,10.24963/ijcai.2022/662,Efficient Neural Neighborhood Search for Pickup and Delivery Problems
+sankaran2022gamma,W4220862576,10.1109/tnnls.2022.3159671,GAMMA: Graph Attention Model for Multiple Agents to Solve Team Orienteering Problem With Multiple Depots
+senuma2022gear,W4308232852,10.1145/3557917.3567616,GEAR: a graph edge attention routing algorithm solving combinatorial optimization problem with graph edge cost
+simon2022generalization,W3208447378,10.48550/arxiv.2110.10942,Generalization of Neural Combinatorial Solvers Through the Lens of Adversarial Robustness
+sabet2022green,W4296912568,10.1109/access.2022.3208899,Green Vehicle Routing Problem: State of the Art and Future Directions
+accorsi2022guidelines,W3204221696,10.1016/j.orl.2022.01.018,Guidelines for the computational testing of machine learning approaches to vehicle routing problems
+liu2022hybridization,W4283323993,10.1109/tevc.2022.3199045,Hybridization of Evolutionary Algorithm and Deep Reinforcement Learning for Multiobjective Orienteering Optimization
+falkner2022large,W4225406282,10.48550/arxiv.2205.00772,Large Neighborhood Search based on Neural Construction Heuristics
+joshi2022learning,W4293107948,10.1007/s10601-022-09327-y,Learning the travelling salesperson problem requires rethinking generalization
+barrett2022learning,W4320458516,10.48550/arxiv.2205.14105,Learning to Solve Combinatorial Graph Partitioning Problems via Efficient Exploration
+zong2022mapdp,W4283794115,10.1609/aaai.v36i9.21236,MAPDP: Cooperative Multi-Agent Reinforcement Learning to Solve Pickup and Delivery Problems
+morabit2022machine,W4304609420,10.1287/ijoo.2022.0082,Machine-Learning–Based Arc Selection for Constrained Shortest Path Problems in Column Generation
+zhang2022meta,W3157100883,10.1109/tnnls.2022.3148435,Meta-Learning-Based Deep Reinforcement Learning for Multiobjective Optimization Problems
+gao2022multi,W4225013347,10.48550/arxiv.2204.11860,Multi-objective Pointer Network for Combinatorial Optimization
+lin2022pareto,W4221158147,10.48550/arxiv.2203.15386,Pareto Set Learning for Neural Multi-objective Combinatorial Optimization
+qi2022qmoea,W4283080771,10.1016/j.ins.2022.06.056,QMOEA: A Q-learning-based multiobjective evolutionary algorithm for solving time-dependent green vehicle routing problems with time windows
+yuan2022rl,W4206943636,10.1109/tetci.2021.3139802,RL-CSL: A Combinatorial Optimization Method Using Reinforcement Learning and Contrastive Self-Supervised Learning
+gunarathna2022solving,W4225546850,10.48550/arxiv.2201.04895,Solving Dynamic Graph Problems with Multi-Attention Deep Reinforcement Learning
+wang2022solving,W4309777438,10.1016/j.ins.2022.11.073,Solving combinatorial optimization problems over graphs with BERT-Based Deep Reinforcement Learning
+zhang2022transformer,W4289812636,10.1109/tits.2022.3193852,Transformer-Based Reinforcement Learning for Pickup and Delivery Problems With Late Penalties
+wang2022unsupervised,W7133235363,10.52202/068431-2280,Unsupervised Learning for Combinatorial Optimization with Principled Objective Relaxation
+ye2022weight,W4309344924,10.1109/smc53654.2022.9945568,Weight-Specific-Decoder Attention Model to Solve Multiobjective Combinatorial Optimization Problems
+nouicer2023novel,W4387934846,10.1109/access.2023.3327324,A Novel Routing Solution for EV Fleets: A Real-World Case Study Leveraging Double DQNs and Graph-Structured Data to Solve the EVRPTW Problem
+yang2023survey,W3081235889,10.1109/aic57670.2023.10263956,A Survey on Reinforcement Learning for Combinatorial Optimization
+kallestad2023general,W4316654748,10.1016/j.ejor.2023.01.017,A general deep reinforcement learning hyperheuristic framework for solving combinatorial optimization problems
+zhang2023review,W4323047314,10.1049/cim2.12072,A review on learning to solve combinatorial optimisation problems in manufacturing
+kong2023collaborative,W4387010663,10.1109/jiot.2023.3318524,Collaborative Delivery Optimization With Multiple Drones via Constrained Hybrid Pointer Network
+sun2023difusco,W7133207347,10.52202/075280-0164,DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization
+soroka2023deep,W4382990694,10.1134/s1054661823020165,Deep Reinforcement Learning for the Capacitated Pickup and Delivery Problem with Time Windows
+ye2023deepaco,W7133213857,10.52202/075280-1895,DeepACO: Neural-enhanced Ant Systems for Combinatorial Optimization
+wang2023discovering,W4386187744,10.1016/j.jksuci.2023.101723,Discovering Lin-Kernighan-Helsgaun heuristic for routing optimization using self-supervised reinforcement learning
+chen2023efficient,W7133193637,10.52202/075280-2482,Efficient Meta Neural Heuristic for Multi-Objective Combinatorial Optimization
+shang2023green,W4319721345,10.1016/j.engappai.2023.105954,Green location routing problem with flexible multi-compartment for source-separated waste: A Q-learning and multi-strategy-based hyper-heuristic algorithm
+pan2023h,W4382203174,10.1609/aaai.v37i8.26120,H-TSP: Hierarchically Solving the Large-Scale Traveling Salesman Problem
+li2023learning,W4381785805,10.1109/tnnls.2023.3285077,Learning Feature Embedding Refiner for Solving Vehicle Routing Problems
+zhou2023learning,W4322576975,10.1109/tkde.2023.3249799,Learning Large Neighborhood Search for Vehicle Routing in Airport Ground Handling
+chen2023learning,W4389941392,10.1016/j.cie.2023.109851,Learning for multiple purposes: A Q-learning enhanced hybrid metaheuristic for parallel drone scheduling traveling salesman problem
+falkner2023learning,W4360982353,10.1007/978-3-031-26419-1_22,Learning to Control Local Search for Combinatorial Optimization
+zhang2023let,W7133201591,10.52202/075280-0522,Let the Flows Tell: Solving Graph Combinatorial Problems with GFlowNets
+wang2023linsatnet,W4406054802,10.48550/arxiv.2407.13917,LinSATNet: The Positive Linear Satisfiability Neural Networks
+son2023meta,W4379539771,10.48550/arxiv.2306.02688,Meta-SAGE: Scale Meta-Learning Scheduled Adaptation with Guided Exploration for Mitigating Scale Shift on Combinatorial Optimization
+wang2023multiobjective,W4387145966,10.1109/tcyb.2023.3312476,Multiobjective Combinatorial Optimization Using a Single Deep Reinforcement Learning Model
+garmendia2023neural,W4387350612,10.1109/tnnls.2023.3314375,Neural Improvement Heuristics for Graph Combinatorial Optimization Problems
+chen2023neural,W7133183836,10.52202/075280-1702,Neural Multi-Objective Combinatorial Optimization with Diversity Enhancement
+tonshoff2023one,W4385764426,10.24963/ijcai.2023/476,"One Model, Any CSP: Graph Neural Networks as Fast Global Search Heuristics for Constraint Satisfaction"
+chen2023reinforcement,W4284697663,10.1145/3546952,Reinforcement Learning for Practical Express Systems with Mixed Deliveries and Pickups
+sun2023revisiting,W7238642218,,Revisiting Sampling for Combinatorial Optimization
+thyssens2023routing,W4394642631,10.48550/arxiv.2310.04140,Routing Arena: A Benchmark Suite for Neural Routing Solvers
+dornemann2023solving,W4381736198,10.3389/fams.2023.1155356,Solving the capacitated vehicle routing problem with time windows via graph convolutional network assisted tree search and quantum-inspired computing
+li2023t2t,W7133197064,10.52202/075280-2176,T2T: From Distribution Learning in Training to Gradient Search in Testing for Combinatorial Optimization
+wang2023unsupervised,W4315588716,10.48550/arxiv.2301.03116,Unsupervised Learning for Combinatorial Optimization Needs Meta-Learning
+min2023unsupervised,W7133201009,10.52202/075280-2047,Unsupervised Learning for Solving the Travelling Salesman Problem
+johnn2024graph,W4401305296,10.1016/j.cor.2024.106791,A Graph Reinforcement Learning Framework for Neural Adaptive Large Neighbourhood Search
+kim2024neural,W4391145885,10.1287/ijoc.2022.0310,A Neural Separation Algorithm for the Rounded Capacity Inequalities
+adamo2024review,W4399534518,10.1016/j.ejor.2024.06.016,A review of recent advances in time-dependent vehicle routing
+wang2024asp,W4390691462,10.1109/tpami.2024.3352096,ASP: Learn a Universal Neural Solver!
+guo2024efficient,W4392781705,10.48550/arxiv.2403.07028,An Efficient Learning-based Solver Comparable to Metaheuristics for the Capacitated Arc Routing Problem
+liu2024edge,W4392481616,10.1016/j.knosys.2024.111559,An edge-aware graph autoencoder trained on scale-imbalanced data for traveling salesman problems
+jiang2024bridging,W4405467156,10.48550/arxiv.2408.12214,Bridging Large Language Models and Optimization: A Unified Framework for Text-attributed Combinatorial Optimization
+huang2024can,W4393023340,10.48550/arxiv.2403.10795,Can Large Language Models Solve Robot Routing?
+xiang2024centralized,W4391407124,10.1109/tits.2024.3352143,Centralized Deep Reinforcement Learning Method for Dynamic Multi-Vehicle Pickup and Delivery Problem With Crowdshippers
+xiao2024distilling,W4393161006,10.1609/aaai.v38i18.30008,Distilling Autoregressive Models to Obtain High-Performance Non-autoregressive Solvers for Vehicle Routing Problems with Faster Inference Speed
+kong2024efficient,W4402171167,10.1109/tpami.2024.3450850,Efficient Neural Collaborative Search for Pickup and Delivery Problems
+liu2024evolution,W4390647620,10.48550/arxiv.2401.02051,Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model
+li2024fast,W4415797940,10.52202/079017-0950,Fast T2T: Optimization Consistency Speeds Up Diffusion-Based Training-to-Testing Solving for Combinatorial Optimization
+ouyang2024generalization,W4393312686,10.1007/s42979-024-02689-5,Generalization in Deep RL for TSP Problems via Equivariance and Local Search
+ma2024graph,W4390904888,10.1109/tits.2023.3348034,Graph Convolutional Network Based Multi-Objective Meta-Deep Q-Learning for Eco-Routing
+darvariu2024graph,W4394710865,10.48550/arxiv.2404.06492,Graph Reinforcement Learning for Combinatorial Optimization: A Survey and Unifying Perspective
+smit2024graph,W4404839448,10.1016/j.cor.2024.106914,Graph neural networks for job shop scheduling problems: A survey
+shahbazian2024integrating,W4400275756,10.1109/access.2024.3422479,Integrating Machine Learning Into Vehicle Routing Problem: Methods and Applications
+liu2024large,W4401416311,10.1109/cec60901.2024.10611913,Large Language Models as Evolutionary Optimizers
+yang2024large,W4386554921,10.48550/arxiv.2309.03409,Large Language Models as Optimizers
+chen2024looking,W4414249028,10.1145/3719545.3759088,Looking Ahead to Avoid Being Late: Solving Hard-Constrained Traveling Salesman Problem
+garmendia2024marco,W4401023659,10.24963/ijcai.2024/766,MARCO: A Memory-Augmented Reinforcement Framework for Combinatorial Optimization
+reijnen2024online,W4399157111,10.1609/icaps.v34i1.31507,Online Control of Adaptive Large Neighborhood Search Using Deep Reinforcement Learning
+liu2024prompt,W4401024673,10.24963/ijcai.2024/771,Prompt Learning for Generalized Vehicle Routing
+ye2024reevo,W4415797930,10.52202/079017-1381,ReEvo: Large Language Models as Hyper-Heuristics with Reflective Evolution
+li2024solving-3,W4400078626,10.1016/j.eswa.2024.124514,Solving pick-up and delivery problems via deep reinforcement learning based symmetric neural optimization
+meraliyev2025comprehensive,W4416624413,10.3390/math13233782,A Comprehensive Survey of Methods and Challenges of Vehicle Routing Problem with Uncertainties
+zhang2025adversarial,W4415339081,10.48550/arxiv.2503.01931,Adversarial Generative Flow Network for Solving Vehicle Routing Problems
+kalatzantonakis2025offline,W4412701070,10.1016/j.swevo.2025.102058,An offline data-driven process for learning operator selection from metaheuristic search traces
+kim2025ant,W4392781642,10.48550/arxiv.2403.07041,Ant Colony Sampling with GFlowNets for Combinatorial Optimization
+xiao2025dgl,W4414359474,10.24963/ijcai.2025/964,DGL: Dynamic Global-Local Information Aggregation for Scalable VRP Generalization with Self-Improvement Learning
+li2025destroy,W4409364117,10.1609/aaai.v39i17.34018,Destroy and Repair Using Hyper-Graphs for Routing
+zhao2025disco,W4400222632,10.2139/ssrn.5347579,Disco: Efficient Diffusion Solver for Large-Scale Combinatorial Optimization Problems
+wang2025distance,W4412491479,10.1109/tnnls.2025.3588209,Distance-Aware Attention Reshaping for Enhancing Generalization of Neural Solvers
+zhou2025dualopt,W4409361630,10.1609/aaai.v39i25.34926,DualOpt: A Dual Divide-and-Optimize Algorithm for the Large-scale Traveling Salesman Problem
+wu2025efficient,W4412876900,10.1145/3711896.3736923,Efficient Heuristics Generation for Solving Combinatorial Optimization Problems Using Large Language Models
+chenguang2025efficient,W4376311810,10.48550/arxiv.2305.06361,Efficient Training of Multi-task Neural Solver for Combinatorial Optimization
+drakulic2025goal,W4399991036,10.48550/arxiv.2406.15079,GOAL: A Generalist Combinatorial Optimization Agent Learner
+dat2025hsevo,W4409362467,10.1609/aaai.v39i25.34898,HSEvo: Elevating Automatic Heuristic Design with Diversity-Driven Harmony Search and Genetic Algorithm Using LLMs
+huang2025how,W4411337658,10.1109/mcii64973.2025.11032980,How Multimodal Integration Boost the Performance of LLM for Optimization: Case Study on Capacitated Vehicle Routing Problems
+zhang2025hybrid,W4414972324,10.52202/085713-0567,Hybrid-Balance GFlowNet for Solving Vehicle Routing Problems
+jiang2025large,W4415251266,10.52202/085713-5495,Large Language Models as End-to-end Combinatorial Optimization Solvers
+zhou2025learning,W4412448016,10.1016/j.tre.2025.104278,Learning for routing: A guided review of recent developments and future directions
+chen2025neural,W7117389659,,Neural Multi-Objective Combinatorial Optimization via Graph-Image Multimodal Fusion
+gao2025neural,W4403580387,10.48550/arxiv.2410.09693,Neural Solver Selection for Combinatorial Optimization
+zhang2025neuro,W4411358751,10.1109/tkde.2025.3580640,Neuro-Ins: A Learning-Based One-Shot Node Insertion for Dynamic Routing Problems
+berto2025parco,W7196960491,10.52202/085713-5572,PARCO: Parallel AutoRegressive Models for Multi-Agent Combinatorial Optimization
+fan2025preference,W4417257990,10.52202/085713-0389,Preference-Driven Multi-Objective Combinatorial Optimization with Conditional Computation
+berto2025rl4co,W4412877155,10.1145/3711896.3737433,RL4CO: An Extensive Reinforcement Learning for Combinatorial Optimization Benchmark
+chen2025rethinking,W7117398463,,Rethinking Neural Multi-Objective Combinatorial Optimization via Neat Weight Embedding
+ye2025solving,W4408017108,10.1109/tetci.2025.3540424,Solving Multiobjective Combinatorial Optimization via Learning to Improve Method
+alanzi2025solving,W4411042430,10.1007/s10462-025-11267-x,Solving the traveling salesman problem with machine learning: a review of recent advances and challenges
+pan2025unico,W7236522977,,UniCO: On Unified Combinatorial Optimization via Problem Reduction to Matrix-Encoded General TSP
+zhang2026agentic,W4415955456,10.48550/arxiv.2510.16701,An Agentic Framework with LLMs for Solving Complex Vehicle Routing Problems
+xie2026enhancing,W7131809553,10.48550/arxiv.2602.23092,Enhancing CVRP Solver through LLM-driven Automatic Heuristic Design
+zhou2026instance,W4396788699,10.1109/tits.2026.3674538,Instance-Conditioned Adaptation for Large-Scale Generalization of Neural Routing Solver
+zhou2026learning,W4417299023,10.1145/3770855.3818173,Learning to Reduce Search Space for Generalizable Neural Routing Solver
+yi2026radar,W7133848572,10.48550/arxiv.2603.03388,RADAR: Learning to Route with Asymmetry-aware DistAnce Representations
+liu2026scale,W7138251330,10.1609/aaai.v40i17.38444,Scale-Net: A Hierarchical U-Net Framework for Cross-Scale Generalization in Multi-Task Vehicle Routing
+anon2026survey,W7131644883,10.48550/arxiv.2602.21761,Survey on Neural Routing Solvers
+fang2026ucpo,W7138977009,10.1609/aaai.v40i43.41017,UCPO: A Universal Constrained Combinatorial Optimization Method via Preference Optimization
+zhou2026urs,W4415332396,10.48550/arxiv.2509.23413,URS: A Unified Neural Routing Solver for Cross-Problem Zero-Shot Generalization
+hottung2026vrpagent,W4415318025,10.48550/arxiv.2510.07073,VRPAgent: LLM-Driven Discovery of Heuristic Operators for Vehicle Routing Problems

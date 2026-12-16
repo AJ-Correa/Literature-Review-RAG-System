@@ -3,17 +3,20 @@
     python -m litrag.ingest reviews/neural-vrp          # metadata, abstracts, tags, coverage report
     python -m litrag.ingest reviews/neural-vrp --pdfs   # also download open-access PDFs (local only)
 
-A review is a folder with config.yaml and seeds.csv. Writes papers.parquet (public) and
+A review is a folder with config.yaml and seeds.csv. Writes papers.parquet and
 local/papers.parquet (adds abstract, notes and pdf_path) into it.
 """
 import argparse
 import hashlib
+import html
 import json
 import re
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
+from urllib.parse import urljoin
 
 import pandas as pd
 import requests
@@ -38,7 +41,7 @@ def fetch(method, url, pause=0.15, **kw):
         time.sleep(pause)
         try:
             r = requests.request(method, url, headers=HEADERS, timeout=90, **kw)
-        except requests.ConnectionError:
+        except (requests.ConnectionError, requests.Timeout):
             time.sleep(5 * (attempt + 1))
             continue
         if r.status_code == 429 or r.status_code >= 500:
@@ -117,6 +120,9 @@ def to_row(work):
         "cited_by_count": work.get("cited_by_count") or 0,
         # export.arxiv.org is the host arXiv asks scripts to use
         "pdf_url": f"https://export.arxiv.org/pdf/{ax}" if ax else oa.get("pdf_url") or "",
+        # other free copies, tried in this order when pdf_url fails; landing pages often name their PDF
+        "other_urls": [u for key in ("pdf_url", "landing_page_url") for loc in work.get("locations") or []
+                       if loc.get("is_oa") and (u := loc.get(key))],
     }
 
 
@@ -198,34 +204,57 @@ def resolve_seeds(seeds):
     return rows
 
 
-def search_literature(cfg, seed_rows):
-    known_ids = {r["openalex_id"] for r in seed_rows} - {""}
-    groups, dropped = {}, []
-    for q in cfg["queries"]:
-        for w in openalex(f"{' '.join(q.split())},from_publication_date:{cfg['from_year']}-01-01"):
-            text = f"{w['title']} {abstract_text(w.get('abstract_inverted_index'))}"
-            not_paper = w["type"] not in cfg["types"] or re.match(cfg["not_a_paper"], w["title"], re.I)
-            if not_paper or not all(re.search(p, text, re.I) for p in cfg["must_match"]):
-                dropped.append(w["title"])
-            elif w["id"].rsplit("/", 1)[-1] not in known_ids and not any(same_title(w["title"], r["title"]) for r in seed_rows):
-                groups.setdefault(title_key(w["title"]), []).append(w)
-    print(f"  search: {len(groups)} new papers, {len(dropped)} off-topic hits dropped")
-    return [to_row(best(g)) | {"source": "search"} for g in groups.values()]
+def new_papers(works, cfg, rows, source):
+    """Rows for the works that are on topic and not in `rows` yet."""
+    known_ids = {r["openalex_id"] for r in rows} - {""}
+    groups, dropped = {}, 0
+    for w in works:
+        id_ = w["id"].rsplit("/", 1)[-1]
+        text = f"{w['title']} {abstract_text(w.get('abstract_inverted_index'))}"
+        not_paper = w["type"] not in cfg["types"] or re.match(cfg["not_a_paper"], w["title"], re.I)
+        if not_paper or id_ in cfg.get("exclude", []) or not all(re.search(p, text, re.I) for p in cfg["must_match"]):
+            dropped += 1
+        elif id_ not in known_ids and not any(same_title(w["title"], r["title"]) for r in rows):
+            groups.setdefault(title_key(w["title"]), []).append(w)
+    print(f"  {source}: {len(groups)} new papers, {dropped} off-topic hits dropped")
+    return [to_row(best(g)) | {"source": source} for g in groups.values()]
+
+
+def search_literature(cfg, rows):
+    works = [w for q in cfg["queries"]
+             for w in openalex(f"{' '.join(q.split())},from_publication_date:{cfg['from_year']}-01-01")]
+    return new_papers(works, cfg, rows, "search")
+
+
+def works_by_id(ids, fields):
+    for i in range(0, len(ids), 100):
+        yield from json.loads(fetch("GET", OPENALEX, pause=1.1, params={
+            "filter": "openalex:" + "|".join(ids[i:i + 100]), "select": fields, "per-page": 100}))["results"]
+
+
+def follow_references(cfg, rows):
+    """Papers that at least `cited_by_at_least` papers of the base cite: finds what a title search misses."""
+    ids = sorted({r["openalex_id"] for r in rows} - {""})
+    cited = Counter(ref.rsplit("/", 1)[-1] for w in works_by_id(ids, "id,referenced_works") for ref in set(w["referenced_works"]))
+    often = sorted(i for i, n in cited.items() if n >= cfg["cited_by_at_least"] and i not in ids)
+    works = [w for w in works_by_id(often, FIELDS) if w.get("title") and (w["publication_year"] or 0) >= cfg["from_year"]]
+    return new_papers(works, cfg, rows, "references")
 
 
 def fill_abstracts(rows):
     """Abstracts from Semantic Scholar by DOI, then abstracts and free PDFs from arXiv by title."""
-    missing = [r for r in rows if not r["abstract"] and r["doi"]]
+    missing = [r for r in rows if r["doi"] and not (r["abstract"] and r["pdf_url"])]
     for i in range(0, len(missing), 400):
         chunk = missing[i:i + 400]
         try:
             text = fetch("POST", "https://api.semanticscholar.org/graph/v1/paper/batch", pause=3,
-                         params={"fields": "abstract"}, json={"ids": [f"DOI:{r['doi']}" for r in chunk]})
+                         params={"fields": "abstract,openAccessPdf"}, json={"ids": [f"DOI:{r['doi']}" for r in chunk]})
         except (RuntimeError, requests.HTTPError) as e:
             print(f"  Semantic Scholar skipped: {e}")
             break
         for r, hit in zip(chunk, json.loads(text)):
-            r["abstract"] = clean((hit or {}).get("abstract"))
+            r["abstract"] = r["abstract"] or clean((hit or {}).get("abstract"))
+            r["pdf_url"] = r["pdf_url"] or ((hit or {}).get("openAccessPdf") or {}).get("url") or ""
     missing = [r for r in rows if not (r["abstract"] and r["pdf_url"])]
     hits = arxiv_search([r["title"] for r in missing])
     for r in missing:
@@ -237,8 +266,9 @@ def fill_abstracts(rows):
 
 # ---------- table ----------
 
-def add_ids(df):
-    """Readable, stable ids such as kool2019attention; these are what answers cite."""
+def add_ids(df, old=None):
+    """Readable ids such as kool2019attention; these are what answers cite and what local files are named after.
+    Papers in `old` (every paper that ever had an id) keep theirs, also when they left the base and come back."""
     stop = {"a", "an", "the", "on", "of", "for", "to", "and", "in", "with"}
 
     def make(r):
@@ -247,9 +277,24 @@ def add_ids(df):
         return f"{last or 'anon'}{r.year}{words[0] if words else ''}"
 
     df = df.sort_values(["source", "year", "title"], ascending=[True, True, True]).reset_index(drop=True)
-    ids = df.apply(make, axis=1)
-    n = ids.groupby(ids).cumcount()
-    df.insert(0, "id", ids + n.map(lambda k: f"-{k + 1}" if k else ""))
+    ids = [None] * len(df)
+    if old is not None:
+        for key in (lambda r: r.openalex_id, lambda r: r.doi, lambda r: title_key(r.title)):
+            known = {key(r): r.id for r in old.itertuples() if key(r)}
+            for i, r in enumerate(df.itertuples()):
+                if ids[i] is None and known.get(key(r)) not in ids:
+                    ids[i] = known[key(r)]
+        taken = set(old.id)
+    else:
+        taken = set()
+    for i, r in enumerate(df.itertuples()):
+        if ids[i] is None:
+            base, n = make(r), 1
+            while (new := f"{base}-{n}" if n > 1 else base) in taken:
+                n += 1
+            ids[i] = new
+            taken.add(new)
+    df.insert(0, "id", ids)
     return df
 
 
@@ -264,21 +309,34 @@ def add_tags(df, tags):
     return df
 
 
+def get_pdf(url):
+    """The PDF behind a link, or behind the landing page it leads to. None when there is none."""
+    for _ in range(2):
+        time.sleep(3 if "arxiv.org" in url else 1)
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=60)
+        except requests.RequestException:
+            return None
+        if resp.ok and resp.content.startswith(b"%PDF"):
+            return resp.content
+        tag = re.search(r"<meta[^>]+citation_pdf_url[^>]*>", resp.text) if resp.ok and "html" in resp.headers.get("Content-Type", "") else None
+        link = re.search(r"""content=["']([^"']+)""", tag[0]) if tag else None
+        if not link:
+            return None
+        url = urljoin(resp.url, html.unescape(link[1]))
+
+
 def download_pdfs(df, review):
     folder = review / "local" / "pdfs"
     folder.mkdir(parents=True, exist_ok=True)
     failed = 0
-    todo = [r for r in df.itertuples() if r.pdf_url and not (folder / f"{r.id}.pdf").exists()]
-    for i, r in enumerate(todo, 1):
-        time.sleep(3 if "arxiv.org" in r.pdf_url else 1)
-        try:
-            resp = requests.get(r.pdf_url, headers=HEADERS, timeout=60)
-            ok = resp.ok and resp.content.startswith(b"%PDF")
-        except requests.RequestException:
-            ok = False
-        if ok:
-            (folder / f"{r.id}.pdf").write_bytes(resp.content)
-        failed += not ok
+    todo = [(r.id, urls) for r in df.itertuples() if not (folder / f"{r.id}.pdf").exists()
+            and (urls := list(dict.fromkeys(u for u in [r.pdf_url, *r.other_urls] if u)))]
+    for i, (id_, urls) in enumerate(todo, 1):
+        content = next(filter(None, map(get_pdf, urls[:5])), None)
+        if content:
+            (folder / f"{id_}.pdf").write_bytes(content)
+        failed += not content
         if i % 50 == 0:
             print(f"  pdfs {i}/{len(todo)}, {failed} failed", flush=True)
     print(f"  pdfs: {len(todo) - failed} downloaded, {failed} failed")
@@ -298,8 +356,9 @@ def add_local(df, review):
 
 
 def coverage(df, tags):
-    groups = {"seed papers": df[df.source == "seed"], "found by search": df[df.source == "search"], "all": df}
-    out = ["| field | " + " | ".join(f"{k} ({len(g)})" for k, g in groups.items()) + " |", "|---" * 4 + "|"]
+    groups = {"seed papers": df[df.source == "seed"], "found by search": df[df.source == "search"],
+              "found in references": df[df.source == "references"], "all": df}
+    out = ["| field | " + " | ".join(f"{k} ({len(g)})" for k, g in groups.items()) + " |", "|---" * (len(groups) + 1) + "|"]
     for f in ["abstract", *tags, "doi", "notes", "pdf_path"]:
         cells = [f"{(n := int((g[f].str.len() > 0).sum()))} ({100 * n / max(len(g), 1):.0f}%)" for g in groups.values()]
         out.append(f"| {f} | " + " | ".join(cells) + " |")
@@ -317,11 +376,19 @@ def main():
     rows = resolve_seeds(seeds)
     if cfg.get("search"):
         rows += search_literature(cfg["search"], rows)
+        if cfg["search"].get("cited_by_at_least"):
+            rows += follow_references(cfg["search"], rows)
     fill_abstracts(rows)
-    df = add_tags(add_ids(pd.DataFrame(rows)), cfg["tags"])
+    ids = args.review / "ids.csv"
+    old = pd.read_csv(ids, dtype=str, keep_default_na=False) if ids.exists() else None
+    for row in rows:
+        row.setdefault("other_urls", [])
+    df = add_ids(pd.DataFrame(rows), old)
+    pd.concat([old, df[["id", "openalex_id", "doi", "title"]]]).drop_duplicates("id").to_csv(ids, index=False, lineterminator="\n")
     if args.pdfs:
         download_pdfs(df, args.review)
-    df = add_local(df, args.review)
+    df = df.drop(columns="other_urls")
+    df = add_tags(add_local(df, args.review), cfg["tags"])
 
     (args.review / "local").mkdir(parents=True, exist_ok=True)
     df.to_parquet(args.review / "local" / "papers.parquet", index=False)

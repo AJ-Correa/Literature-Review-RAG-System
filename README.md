@@ -2,7 +2,7 @@
 
 Build a searchable base of papers for your own literature review, from a list of papers you already have and a search of the open literature. The goal is an assistant that answers questions about those papers, cites the source of every claim, and refuses when the base has no answer.
 
-**Status:** collecting papers and splitting them into chunks works. Search, answers, evaluation and the API are not built yet.
+**Status:** collecting papers, splitting them into chunks and searching them works. Written answers, evaluation and the API are not built yet.
 
 ## Use it for your own review
 
@@ -17,6 +17,8 @@ You need Python 3.11. No API keys are needed.
    .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
    pip install -r requirements.txt -e .
    ```
+
+   An NVIDIA GPU makes indexing faster but is not required. To use it on Windows, first run `pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126`.
 
 2. **Create your review:** copy `reviews/template` to `reviews/my-topic`.
 
@@ -33,15 +35,20 @@ You need Python 3.11. No API keys are needed.
    | Setting | What it does |
    |---|---|
    | `search.queries` | Finds more papers, in [OpenAlex](https://docs.openalex.org) filter syntax. Delete the `search` block to use only your own list. |
+   | `search.cited_by_at_least` | Also adds papers that this many papers of your base cite, if they pass `must_match`. Finds landmark papers that a title search misses. |
    | `search.must_match` | Patterns that every search result must contain, to drop off-topic papers |
+   | `search.exclude` | OpenAlex ids of off-topic or duplicate papers to leave out |
    | `tags` | Your own columns (method, population, dataset...), filled by patterns over title and abstract |
    | `chunks`, `embedding_model` | How text is split. The default model reads English only. |
+   | `retrieval` | Search by meaning (`dense`), by words (`bm25`) or both (`hybrid`), and how many chunks to return |
 
 5. **Run it**
 
    ```
    python -m litrag.ingest reviews/my-topic --pdfs    # metadata, abstracts, tags, open-access PDFs
    python -m litrag.chunk reviews/my-topic            # split everything into chunks
+   python -m litrag.search reviews/my-topic           # build the search index
+   python -m litrag.search reviews/my-topic "How do papers handle large instances?"
    ```
 
    The ingest prints a coverage table. Check it before going on: if few papers have abstracts or tags, improve the queries or patterns and run it again. Finished calls are cached in `.cache/`, so repeating a run is cheap. OpenAlex allows a small number of free searches per day.
@@ -59,37 +66,40 @@ You need Python 3.11. No API keys are needed.
 | File | Content | In git? |
 |---|---|---|
 | `papers.parquet` | One row per paper: id, title, authors, year, venue, DOI, link, citations and your tags | yes |
+| `ids.csv` | Every paper id ever given, so that ids never change. Keep it. | yes |
 | `coverage.md` | The coverage table | yes |
 | `local/papers.parquet` | The same table plus abstracts, notes and PDF paths | no |
 | `local/chunks.parquet` | The chunks, each with its paper, section and page | no |
+| `local/chunks.faiss` | The search index | no |
 
 **Copyright:** abstracts, PDFs, full text and notes stay in `local/`, which git ignores. Keep it that way: open access does not always mean you may republish.
 
 ## Results on the example review
 
-`reviews/neural-vrp` covers neural methods for vehicle routing: 132 seed papers, plus 872 found by search since 2015.
+`reviews/neural-vrp` covers neural methods for vehicle routing: 132 seed papers, 856 found by a title search since 2015, and 194 found because at least three papers of the base cite them.
 
-| field | seed papers (132) | found by search (872) | all (1004) |
-|---|---|---|---|
-| abstract | 121 (92%) | 690 (79%) | 811 (81%) |
-| problem | 98 (74%) | 754 (86%) | 852 (85%) |
-| method | 104 (79%) | 758 (87%) | 862 (86%) |
-| benchmark | 5 (4%) | 56 (6%) | 61 (6%) |
-| doi | 122 (92%) | 817 (94%) | 939 (94%) |
-| notes | 0 (0%) | 0 (0%) | 0 (0%) |
-| pdf_path | 80 (61%) | 326 (37%) | 406 (40%) |
+| field | seed papers (132) | found by search (856) | found in references (194) | all (1182) |
+|---|---|---|---|---|
+| abstract | 121 (92%) | 678 (79%) | 188 (97%) | 987 (84%) |
+| problem | 98 (74%) | 748 (87%) | 132 (68%) | 978 (83%) |
+| method | 104 (79%) | 732 (86%) | 160 (82%) | 996 (84%) |
+| doi | 122 (92%) | 805 (94%) | 188 (97%) | 1115 (94%) |
+| notes | 0 (0%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| pdf_path | 80 (61%) | 344 (40%) | 150 (77%) | 574 (49%) |
 
-- **Abstracts:** 18 of the 811 were added by hand, so a fresh run gives about 793.
-- **PDFs:** 77 of the 483 open-access links failed, many of them at publishers that refuse scripts.
-- **Chunks:** 17,496, from 818 papers, 402 of them with full text. The other 186 papers have only a title and metadata, and are left out.
+- **References find what titles miss.** The title search alone missed S2V-DQN, DIFUSCO, DIMES, DeepACO and RL4CO. Following references found them.
+- **Full text:** usable for 569 of the 1,182 papers. Another 428 have only an abstract. The other 185 have only a title and metadata, and cannot be searched. Most papers without full text are behind a paywall.
+- **Abstracts:** 18 of the 987 were added by hand, so a fresh run gives fewer.
+- **Tags:** on 50 random papers, 88% of the tags given were right and 91% of the tags that should be there were found. An AI assistant (Claude) did the labelling from titles and abstracts, and no person has checked it yet. The patterns were tuned on a different 100 papers. `Exact`, `Neural improvement` and `multi-task VRP` did badly (none right in this sample, with 1 to 3 cases each), so do not rely on them.
 
 Retrieval and answer quality have not been measured yet. Those results will go here, including what did not work.
 
 ## Known limits
 
-- Tags come from patterns, and their accuracy has not been measured.
-- A title search misses papers that do not name the topic in the title, and lets in a few off-topic ones.
-- PDFs that are scanned, garbled or not in English are detected and skipped (4 of 406 in the example).
+- Tags come from patterns over title and abstract, so they miss what only the full text says.
+- Questions about details inside a paper can only work for papers with full text.
+- A few off-topic papers remain, and recent papers that few others cite yet can be missing.
+- PDFs that are scanned, garbled or not in English are detected and skipped (5 of 574 in the example).
 - Sections are found by pattern. Papers with unnumbered headings get coarse section names, some appendices are lost, and a few reference entries remain in the chunks.
 
 ## Tests
