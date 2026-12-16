@@ -2,6 +2,9 @@
 
 about: your topic in one line  # helps the model understand your questions
 
+# When you ask for a number and the question matches no pattern of a line, the system asks you about it.
+ask_about: {}           # for example {"age group (children, adults)": 'child|adult|year.old'}
+
 # Literature search that extends seeds.csv. Delete the whole block to use only your seed papers.
 search:
   from_year: 2015

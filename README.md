@@ -62,6 +62,11 @@ You need Python 3.11, and [Ollama](https://ollama.com) to write the answers on y
    python -m litrag.search reviews/my-topic "What learning rate does POMO use?"    # only the passages, no LLM
    ```
 
+   - **About one paper:** name the method or paper, and the answer comes from its text in seconds.
+   - **About many papers** ("How do papers handle..."): it reads the `llm.survey_papers` most relevant papers one by one and keeps only findings with an exact quote.
+   - **For a number over many papers** ("What is the average gap of..."): it looks at twice as many papers, reads each number a second time without knowing what was claimed, and lists the results with their mean, median and range. The calculation is done in code, not by the model. This took 5 to 8 minutes on a laptop GPU (RTX 4060, 8 GB).
+   - **If a question about a number is too open**, it asks you back, for example which problem type and instance size. Answer, or type "in general". You set these details in `ask_about` in `config.yaml`.
+
    Name the method or paper you mean ("POMO", a full title, "Kool et al. 2019"), and its own text is searched first.
 
 7. **Add what is missing** (optional), in `reviews/my-topic/local/`, with files named by the paper's `id` in `papers.parquet`. Then run step 5 again.
@@ -108,7 +113,8 @@ Retrieval and answer quality have not been measured yet. Those results will go h
 ## Known limits
 
 - **A source is not yet a proof.** The code rejects answers that cite something that was not retrieved, but it does not check that the passage says what the answer claims. In a first try, one wrong learning rate came with real but unrelated sources. Open the cited page before you use an answer.
-- "Which papers..." questions list at most the 12 passages that were retrieved, not every paper on the topic.
+- Questions over many papers read only the most relevant ones, so papers can be missing.
+- **Numbers from tables are often missed.** PDF tables lose their layout, so many results fail the check and are left out. In one try on multi-task models at n=50, 6 numbers from 4 of 14 fitting papers survived. All 6 were right. Papers without a confirmed number are listed so you can look yourself.
 - Tags come from patterns over title and abstract, so they miss what only the full text says.
 - Questions about details inside a paper can only work for papers with full text.
 - A few off-topic papers remain, and recent papers that few others cite yet can be missing.

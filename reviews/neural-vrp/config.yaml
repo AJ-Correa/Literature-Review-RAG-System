@@ -1,5 +1,10 @@
 about: neural and reinforcement learning methods for vehicle routing problems (VRP, TSP) and combinatorial optimization  # helps the model understand your questions
 
+# When you ask for a number and the question matches no pattern of a line, the system asks you about it.
+ask_about:
+  problem type (TSP, CVRP, multi-task VRP, ...): 'TSP|VRP|routing|sales(man|person)|JSSP|job.?shop|knapsack|orienteering|pick.?up'
+  instance size (n=50, n=100, ...): '\bn ?= ?\d|(TSP|VRP)-?\d|\d+ ?-?(node|customer|cit)|(small|medium|large).(scale|size|instance)|(small|medium|large|all) (instance )?sizes?'
+
 # Literature search that extends seeds.csv (OpenAlex filter syntax, one request series per entry).
 search:
   from_year: 2015
