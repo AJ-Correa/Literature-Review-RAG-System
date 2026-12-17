@@ -192,9 +192,10 @@ def values(text):
     return found
 
 
-def in_table(written, text):
-    """True if the number only stands in lines with many numbers. PDF text loses the columns of a table."""
-    return all(len(values(line)) >= 4 for line in text.split("\n") if written in line)
+def in_table(written, hit):
+    """True if the number only stands in lines with many numbers of PDF text, which loses the columns of a table."""
+    text = hit.text
+    return not hit.section.startswith("Table") and all(len(values(line)) >= 4 for line in text.split("\n") if written in line)
 
 
 def doubts(question, sentences, hits, searcher, cfg, llm):
@@ -210,7 +211,7 @@ def doubts(question, sentences, hits, searcher, cfg, llm):
                 continue
             reasons, misleading = [], []
             has = [c for c in range(1, len(hits) + 1) if value in values(hits[c - 1].text)]
-            has = sorted([c for c in has if c in cited] or has, key=lambda c: in_table(values(hits[c - 1].text)[value], hits[c - 1].text))
+            has = sorted([c for c in has if c in cited] or has, key=lambda c: in_table(values(hits[c - 1].text)[value], hits[c - 1]))
             for c in has:  # sentences before tables
                 hit, there = hits[c - 1], values(hits[c - 1].text)
                 title = titles[hit.paper_id]
@@ -221,7 +222,7 @@ def doubts(question, sentences, hits, searcher, cfg, llm):
                     owner = set(searcher.named(m["method"])) or {hit.paper_id}
                     if not (asked and asked.isdisjoint(owner)) and json.loads(
                             llm(cfg, ANSWERS.format(question=question, title=title, **m), ANSWERS_SCHEMA))["fits"]:
-                        if in_table(there[value], hit.text):
+                        if in_table(there[value], hit):
                             tables.append(written)
                         if c not in cited:
                             cited.append(c)

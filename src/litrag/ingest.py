@@ -342,6 +342,24 @@ def download_pdfs(df, review):
     print(f"  pdfs: {len(todo) - failed} downloaded, {failed} failed")
 
 
+def download_tables(df, review):
+    """The HTML that arXiv makes of a paper, for its tables. An empty file marks a paper that has none."""
+    folder = review / "local" / "html"
+    folder.mkdir(parents=True, exist_ok=True)
+    for p in df.itertuples():
+        path, found = folder / f"{p.id}.html", re.search(r"arxiv\.org/pdf/(.+?)(v\d+)?(\.pdf)?$", p.pdf_url or "")
+        if path.exists() or not found:
+            continue
+        time.sleep(15)  # what arXiv's robots.txt asks for
+        try:
+            r = requests.get(f"https://export.arxiv.org/html/{found[1]}", headers=HEADERS, timeout=90)
+        except requests.RequestException:
+            continue
+        if r.ok or r.status_code == 404:
+            r.encoding = "utf-8"
+            path.write_text(r.text if r.ok and "ltx_" in r.text else "", encoding="utf8")
+
+
 def add_local(df, review):
     """Files in <review>/local named by paper id: notes/<id>.md, pdfs/<id>.pdf, abstracts/<id>.txt (only used when no open one exists)."""
     def read(folder, name):
@@ -368,7 +386,7 @@ def coverage(df, tags):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("review", type=Path, help="folder with config.yaml and seeds.csv")
-    ap.add_argument("--pdfs", action="store_true", help="download open-access PDFs to <review>/local/pdfs")
+    ap.add_argument("--pdfs", action="store_true", help="download open-access PDFs and arXiv tables to <review>/local")
     args = ap.parse_args()
     cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
 
@@ -387,6 +405,7 @@ def main():
     pd.concat([old, df[["id", "openalex_id", "doi", "title"]]]).drop_duplicates("id").to_csv(ids, index=False, lineterminator="\n")
     if args.pdfs:
         download_pdfs(df, args.review)
+        download_tables(df, args.review)
     df = df.drop(columns="other_urls")
     df = add_tags(add_local(df, args.review), cfg["tags"])
 

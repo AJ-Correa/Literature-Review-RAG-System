@@ -54,3 +54,35 @@
 {"type": "fact", "question": "How many experts does MVMoE use in each layer?", "papers": ["zhou2024mvmoe"], "answer": "4", "has": ["m ?= ?4 experts|4 experts"]}
 {"type": "fact", "question": "What batch size does MVMoE use for training?", "papers": ["zhou2024mvmoe"], "answer": "128", "has": ["batch size", "128"]}
 {"type": "fact", "question": "How many training epochs does CaDA use?", "papers": ["han2025cada"], "answer": "300", "has": ["300"]}
+{"type": "table", "question": "What average gap does POMO-MTL reach across varying capacities on CVRP100?", "papers": ["luo2025rethinking"], "answer": "11.41", "numbers": ["11.41"], "has": ["(?<![\\d.])11\\.41(?!\\d)"]}
+{"type": "table", "question": "What gap does the neural airport ground handling policy reach on AGH100 with sampling?", "papers": ["wu2023neural"], "answer": "0.45", "numbers": ["0.45"], "has": ["(?<![\\d.])0\\.45(?!\\d)"]}
+{"type": "table", "question": "What objective does the neural airport ground handling policy reach on AGH100 with greedy decoding?", "papers": ["wu2023neural"], "answer": "242930.86", "numbers": ["242930.86"], "has": ["(?<![\\d.])242930\\.86(?!\\d)"]}
+{"type": "table", "question": "What gap does 2D-Ptr reach on HCVRP with N=60 and 3 vehicles with sampling?", "papers": ["wu2026efficient"], "answer": "3.81", "numbers": ["3.81"], "has": ["(?<![\\d.])3\\.81(?!\\d)"]}
+{"type": "table", "question": "What gap does AGDN reach on TSP-1000 with the explosion distribution?", "papers": ["shen2026agdn"], "answer": "2.60", "numbers": ["2.60"], "has": ["(?<![\\d.])2\\.60(?!\\d)"]}
+{"type": "table", "question": "What gap does GELD reach on TSP with 10,000 nodes according to the survey of neural combinatorial optimization for vehicle routing?", "papers": ["wu2026neural"], "answer": "2.38", "numbers": ["2.38"], "has": ["(?<![\\d.])2\\.38(?!\\d)"]}
+{"type": "table", "question": "What gap does MTPOMO have on VRPBL with n=100 in the CaDA paper?", "papers": ["han2025cada"], "answer": "6.294", "numbers": ["6.294"], "has": ["(?<![\\d.])6\\.294(?!\\d)"]}
+{"type": "table", "question": "What gap does MVMoE have on VRPBLTW with n=50 in the CaDA paper?", "papers": ["han2025cada"], "answer": "2.097", "numbers": ["2.097"], "has": ["(?<![\\d.])2\\.097(?!\\d)"]}
+{"type": "table", "question": "What gap does SGBS+EAS reach on FFSP100?", "papers": ["wang2024leader"], "answer": "0.545", "numbers": ["0.545"], "has": ["(?<![\\d.])0\\.545(?!\\d)"]}
+{"type": "table", "question": "What gap does LEHD have on the CVRPLib instance X-n856-k95 in the URS paper?", "papers": ["zhou2026urs"], "answer": "4.464", "numbers": ["4.464"], "has": ["(?<![\\d.])4\\.464(?!\\d)"]}
+{"type": "table", "question": "What gap does OR-Tools have on Random2000 in the H-TSP paper?", "papers": ["pan2023h"], "answer": "4.82", "numbers": ["4.82"], "has": ["(?<![\\d.])4\\.82(?!\\d)"]}
+{"type": "table", "question": "What gap does LKH-3 have on Random1000 in the H-TSP paper?", "papers": ["pan2023h"], "answer": "0.17", "numbers": ["0.17"], "has": ["(?<![\\d.])0\\.17(?!\\d)"]}
+{"type": "table", "question": "How good is POMO on X-n153-k22 in the prompt learning paper for generalized vehicle routing?", "papers": ["liu2024prompt"], "answer": "10.2", "numbers": ["10.2"], "has": ["(?<![\\d.])10\\.2(?!\\d)", "X-n153-k22"]}
+{"type": "table", "question": "What relative distance to the anticipative baseline does the ML-CO policy have with a decision time limit of 240 seconds?", "papers": ["baty2024combinatorial"], "answer": "4.87", "numbers": ["4.87"], "has": ["(?<![\\d.])4\\.87(?!\\d)"]}
+{"type": "table", "question": "What gap does DPDP reach on VRP100 with a beam of 100K?", "papers": ["kool2022deep"], "answer": "0.843", "numbers": ["0.843"], "has": ["(?<![\\d.])0\\.843(?!\\d)"]}
+{"type": "table", "question": "What gap does DPDP 10K reach on TSP100?", "papers": ["kool2022deep"], "answer": "0.009", "numbers": ["0.009"], "has": ["(?<![\\d.])0\\.009(?!\\d)"]}
+{"type": "table", "question": "What gap does farthest insertion have on TSP50 in the graph convolutional network paper of Joshi et al. 2019?", "papers": ["joshi2019efficient"], "answer": "5.53", "numbers": ["5.53"], "has": ["(?<![\\d.])5\\.53(?!\\d)"]}
+{"type": "table", "question": "What gap does Fast T2T with gradient search reach on the TSPLIB instance d657?", "papers": ["li2024fast"], "answer": "0.64", "numbers": ["0.64"], "has": ["(?<![\\d.])0\\.64(?!\\d)", "d657"]}
+{"type": "table", "question": "What augmented optimality gap does Sym-NCO reach on USA13509 with 50,000 samples?", "papers": ["goh2024hierarchical"], "answer": "1.2691", "numbers": ["1.2691"], "has": ["(?<![\\d.])1\\.2691(?!\\d)"]}
+{"type": "table", "question": "What gap does LEHD reach on TSP1000 with greedy decoding?", "papers": ["luo2023neural"], "answer": "3.168", "numbers": ["3.168"], "has": ["(?<![\\d.])3\\.168(?!\\d)"]}
+{"type": "table", "question": "What gap does Sym-NCO reach on CVRP100 with greedy decoding?", "papers": ["kim2022sym"], "answer": "2.88", "numbers": ["2.88"], "has": ["(?<![\\d.])2\\.88(?!\\d)"]}
+{"type": "table", "question": "What gap does the Attention Model reach on TSP100 with greedy decoding?", "papers": ["kool2019attention"], "answer": "4.53", "numbers": ["4.53"], "has": ["(?<![\\d.])4\\.53(?!\\d)"]}
+{"type": "none", "question": "What gap does DIFUSCO reach on the job shop scheduling problem with 100 jobs?", "papers": [], "answer": ""}
+{"type": "none", "question": "What learning rate did Deudon et al. use?", "papers": [], "answer": ""}
+{"type": "none", "question": "How many GPUs were used to train GPT-4?", "papers": [], "answer": ""}
+{"type": "none", "question": "What is the capital of France?", "papers": [], "answer": ""}
+{"type": "none", "question": "What is the BLEU score of POMO on machine translation?", "papers": [], "answer": ""}
+{"type": "none", "question": "How many residual blocks does AlphaGo Zero use?", "papers": [], "answer": ""}
+{"type": "none", "question": "What is the salary of the authors of the Attention Model paper?", "papers": [], "answer": ""}
+{"type": "none", "question": "What gap does RouteFinder reach on TSPLIB instances with one million nodes?", "papers": [], "answer": ""}
+{"type": "none", "question": "How many citations will MVMoE have in 2030?", "papers": [], "answer": ""}
+{"type": "none", "question": "Which dropout rate does AlphaFold use?", "papers": [], "answer": ""}

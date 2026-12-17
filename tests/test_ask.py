@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import yaml
@@ -14,7 +15,7 @@ class FakeSearcher:
     texts = ["one", "two", "three"]
 
     def search(self, question):
-        return pd.DataFrame({"paper_id": ["p", "q", "r"], "text": self.texts})
+        return pd.DataFrame({"paper_id": ["p", "q", "r"], "section": "Results", "text": self.texts})
 
     def named(self, text):
         return [id_ for name, id_ in {"POMO": "q", "AM": "p"}.items() if name in text]
@@ -173,4 +174,6 @@ def test_a_prompt_that_is_too_long_is_shortened():
 
 def test_numbers_from_table_rows_are_recognised():
     text = "Method TSP CVRP\nOurs 7.84 0.94% 16.10 2.88%\nOurs reaches a gap of 2.88% on CVRP."
-    assert ask.in_table("0.94", text) and not ask.in_table("2.88", text)
+    def found(number, section):
+        return ask.in_table(number, SimpleNamespace(section=section, text=text))
+    assert found("0.94", "Results") and not found("2.88", "Results") and not found("0.94", "Table 1")  # exact tables are safe

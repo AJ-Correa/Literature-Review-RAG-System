@@ -14,6 +14,8 @@ import pypdfium2
 import yaml
 from tokenizers import Tokenizer
 
+from litrag import tables
+
 NUMBERED = re.compile(r"(\d{1,2}|[IVX]{1,5})((?:\.\d{1,2}){0,2})\.?\s+([A-Z].{2,75})")
 NAMED = re.compile(r"(abstract|introduction|conclusions?|acknowledge?ments?|references|bibliography)\W*", re.I)
 # the NeurIPS paper checklist, and tables of contents ("2 Method . . . . . 4")
@@ -106,8 +108,57 @@ def windows(text, tok, size, overlap):
     return out
 
 
-def chunk_paper(paper, pages, tok, size, overlap):
+def split_row(row, length, room):
+    """A table row in pieces of at most `room` tokens. Each piece repeats the name of the row."""
+    cells = row.split(" | ")
+    names = [c for c in cells[:3] if ": " not in c]
+    rest, pieces, piece = cells[len(names):], [], []
+    for cell in rest:
+        if piece and length(" | ".join([*names, *piece, cell])) > room:
+            pieces.append(" | ".join([*names, *piece]))
+            piece = []
+        piece.append(cell)
+    return [*pieces, " | ".join([*names, *piece])]
+
+
+def table_chunks(paper, found, pages, tok, size):
+    """Chunks of whole table rows, each under the caption of its table. `found` comes from tables.read."""
+    out = []
+    for caption, rows in found:
+        label = re.match(r"(Table|Tab\.?)\s*([\w.]+?)[:.]?(?=\s|$)", caption, re.I)
+        section = f"Table {label[2]}" if label else "Table"
+        page = next((i for i, text in enumerate(pages, 1) if label and re.search(rf"(?im)^(table|tab\.)\s*{re.escape(label[2])}\b", text)), 1)
+        head = f"{paper.title} | {section}\n{' '.join(caption.split()[:70])}"
+        room, part, used = size - len(tok.encode(head).ids), [], 0
+        def count(text):
+            return len(tok.encode(text).ids)
+        rows = [piece for row in rows for piece in (split_row(row, count, room) if count(row) > room else [row])]
+        for row in [*rows, None]:
+            length = count(row) if row else 0
+            if part and (row is None or used + length > room):
+                out.append({"section": section, "page": page, "text": "\n".join([head, *part])})
+                part, used = [], 0
+            if row:
+                part.append(row)
+                used += length
+    return out
+
+
+def drop_table_rows(pages, found):
+    """Remove the lines of the PDF text that are rows of these tables: without columns they only mislead."""
+    known = set(re.findall(r"\d+\.\d+", " ".join(row for _, rows in found for row in rows)))
+
+    def is_row(line):
+        numbers = re.findall(r"\d+\.\d+", line)
+        return len(numbers) >= 3 and sum(n in known for n in numbers) >= 0.8 * len(numbers)
+    return ["\n".join(x for x in page.split("\n") if not is_row(x)) for page in pages]
+
+
+def chunk_paper(paper, pages, tok, size, overlap, html=""):
     """Chunks of one paper. `pages` is the PDF text per page, or [] to use abstract and notes only."""
+    found = tables.read(html) if html and pages else []
+    from_tables = table_chunks(paper, found, pages, tok, size)
+    pages = drop_table_rows(pages, found)
     parts = [("Abstract", paper.abstract, None), ("Notes", paper.notes, None)]
     if pages:
         pages = drop_running_headers(pages)
@@ -129,7 +180,7 @@ def chunk_paper(paper, pages, tok, size, overlap):
             page = bisect_right(where[1], where[0] + a) if where else 0  # 0 = not from the PDF
             out.append({"chunk_id": f"{paper.id}#{len(out)}", "paper_id": paper.id, "section": section,
                         "page": page, "text": f"{paper.title} | {section}\n{text[a:b]}"})
-    return out
+    return out + [{"chunk_id": f"{paper.id}#{len(out) + i}", "paper_id": paper.id, **t} for i, t in enumerate(from_tables)]
 
 
 def main():
@@ -151,11 +202,13 @@ def main():
         if pages and not is_english(" ".join(pages)):
             unreadable.append(p.id)
             pages = []
-        rows += chunk_paper(p, pages, tok, **cfg["chunks"])
+        html = review / "local" / "html" / f"{p.id}.html"
+        rows += chunk_paper(p, pages, tok, **cfg["chunks"], html=html.read_text(encoding="utf8") if html.exists() else "")
     df = pd.DataFrame(rows)
     df.to_parquet(review / "local" / "chunks.parquet", index=False)
     print(f"{len(df)} chunks from {df.paper_id.nunique()} of {len(papers)} papers; "
-          f"{df[df.page > 0].paper_id.nunique()} with full text")
+          f"{df[df.page > 0].paper_id.nunique()} with full text, "
+          f"{df[df.section.str.match('Table')].paper_id.nunique()} with exact tables")
     print(f"PDF text not usable (broken, garbled or not English): {', '.join(unreadable) or 'none'}")
 
 
