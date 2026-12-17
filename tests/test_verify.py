@@ -66,3 +66,17 @@ def test_names_may_be_spelled_out_and_the_question_may_be_repeated():
     verifier.judge = lambda pairs: [(1.0, 0.0)] * len(pairs)
     assert verifier.check("What did Lee et al. (2025) find?", "Lee et al. (2025) found them in 12 caves.", [passage]).label == "verified"
     assert verifier.check("What did Lee et al. find?", "They were found in 13 caves.", [passage]).label == "not verified"
+
+
+def test_every_number_in_the_names_of_a_cell_must_be_stated():
+    table = ("Trials | Table 3\nTable 3. Deaths.\nPatients 100 | Drug A (dose=1000) | Deaths: 4\nPatients 500 | Drug A (dose=1000) | Deaths: 7\n"
+             "Smith et al. [12] | Battles: 31")
+    assert check("Drug A at a dose of 1000 had 4 deaths.", table).label == "not verified"
+    found = verify.Verifier({"verifier": "a model"}).check("How many deaths in 100 patients?", "Drug A at a dose of 1000 had 4 deaths.", [table])
+    assert found.label == "verified"
+    assert check("Smith et al. count 31 battles.", table).label == "verified"  # a reference number is no condition
+
+
+def test_references_and_footnote_marks_are_no_conditions():
+    table = "Wars | Table 2\nTable 2. Battles.\nThe Hundred Years' War (Smith et al. 1998) | France∗2 | Battles in phase 3: 31"
+    assert check("The Hundred Years' War had 31 battles in France in phase3.", table).label == "verified"

@@ -403,12 +403,18 @@ def terms(text):
     return set(re.findall(r"[^\W\d_]+|\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", text.lower())))
 
 
+def initials(text):
+    """AM for "Attention Model": tables shorten names that answers write in full."""
+    words = re.findall(r"[^\W\d_]+", text)
+    return {"".join(w[0] for w in words[i:i + n]).lower() for n in range(2, 9) for i in range(len(words) - n + 1)}
+
+
 def best_cells(question, texts):
     """[(score, index of the text, row, column, value)], best first: how well row and column names match the question.
 
-    Rare words count more. Words of a row name that the question does not have count a little against it: POMO is not POMO-MTL."""
+    Rare words count more, and a short form made of the first letters of words in the question counts as those words. Words of a row name that the question does not have count a little against it: POMO is not POMO-MTL."""
     found = [(i, terms(" ".join(text.split("\n")[:2])), *cell) for i, text in enumerate(texts) for cell in cells(text)]
-    asked, named = terms(question), [terms(f"{row} {column}") for _, _, row, column, _ in found]
+    asked, named = terms(question) | initials(question), [terms(f"{row} {column}") for _, _, row, column, _ in found]  # ACO for "ant colony optimization"
     used = Counter(t for names in named for t in names & asked)
     weight = {t: math.log(1 + len(found) / n) for t, n in used.items()}
     numbers = [t for t in weight if t[0].isdigit()]

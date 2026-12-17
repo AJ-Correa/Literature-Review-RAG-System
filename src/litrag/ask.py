@@ -140,7 +140,7 @@ SUMMARY = """Answer the question from the numbered findings below. Each finding 
 
 Question: {question}"""
 SCHEMA = {"type": "object", "required": ["found", "answer"],
-          "properties": {"found": {"type": "boolean"}, "answer": {"type": "array", "items": {
+          "properties": {"found": {"type": "boolean"}, "answer": {"type": "array", "minItems": 1, "items": {
               "type": "object", "required": ["sentence", "passages"],
               "properties": {"sentence": {"type": "string"},
                              "passages": {"type": "array", "items": {"type": "integer"}, "minItems": 1}}}}}}

@@ -163,3 +163,8 @@ def test_a_header_goes_on_while_its_cells_are_still_split():
             [("France", 1, 1, False)] + [(str(n), 1, 1, False) for n in range(11, 19)]]
     line = tables.lines(wide, {0, 1, 2, 3, 4})[0]
     assert "1990 Dose 10 Share: 14" in line and "2000 Dose 5 Cases: 15" in line
+
+
+def test_a_short_form_of_the_question_words_finds_its_row():
+    table = "Trials | Table 1\nTable 1. Outcomes.\nRCT | Deaths: 4\nObservational study | Deaths: 9"
+    assert tables.best_cells("How many deaths were there in the randomized controlled trial?", [table])[0][4] == "4"

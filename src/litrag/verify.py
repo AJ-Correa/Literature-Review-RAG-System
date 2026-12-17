@@ -10,8 +10,10 @@ import re
 from collections import Counter, namedtuple
 
 from litrag.ask import values
-from litrag.tables import cells, terms
+from litrag.tables import cells, initials, terms
 
+# not conditions: references "[12]" and "(Lee et al. 2023)", and footnote marks "∗2"
+REFERENCE = re.compile(r"\[[\d,;\s–-]+\]|\([^()]*\b(?:1[5-9]|20)\d\d[a-z]?\)|[*∗†‡§]\d+")
 WINDOWS = 2  # stretches of each passage that the model reads
 SURE = 0.95  # chosen on labelled pairs with MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli; another model needs its own value
 Check = namedtuple("Check", "label score passage quote")  # passage counts from 1; 0 when no passage comes near
@@ -53,12 +55,6 @@ def windows(sentence, text, n):
 NEGATION = re.compile(r"\b(not|no|never|neither|nor|none|without|cannot)\b|n't\b|\bw/o\b", re.I)
 
 
-def initials(text):
-    """AM for "Attention Model": tables shorten names that answers write in full."""
-    words = re.findall(r"[^\W\d_]+", text)
-    return {"".join(w[0] for w in words[i:i + n]).lower() for n in range(2, 9) for i in range(len(words) - n + 1)}
-
-
 def spelled(term, names):
     """The spellings of a term that the names of a table use: the same, or cut short as in "obj" and "avg len"."""
     if term in names or len(term) < 3 or not term.isalpha():
@@ -72,11 +68,12 @@ def unit(text):
     return found[1].lower() if found else ""
 
 
-def in_tables(sentence, passages):
+def in_tables(question, sentence, passages):
     """(passage number, quote) of the table cell that states the sentence, or None.
 
     The cell must have the number of the sentence, and no cell with another number may fit its words as well or better.
-    So a wrong row, a wrong column and a left out condition all fail. shortcut: sentences that compare several cells are
+    So a wrong row, a wrong column and a left out condition all fail: every number in the names of the cell must be in the
+    sentence or the question, but references such as [12] need not be. shortcut: sentences that compare several cells are
     never confirmed, upgrade when answers often compare values."""
     found = [(i, row, column, value, terms(f"{row} {column}"), numbers(value))
              for i, text in enumerate(passages, 1) if is_table(text) for row, column, value in cells(text)]
@@ -87,7 +84,7 @@ def in_tables(sentence, passages):
     titles = {i: (lambda t: terms(t) | initials(t))(passages[i - 1].split("\n")[0].rsplit(" | ", 1)[0]) for i in heads}
     in_title = set().union(*titles.values())
     names = set().union(*(cell[4] for cell in found))
-    wanted = {n for t in terms(sentence) | (initials(sentence) - in_title) for n in spelled(t, names)}
+    wanted = {n for t in terms(f"{question} {sentence}") | (initials(sentence) - in_title) for n in spelled(t, names)}  # the answer replies to the question
     weight = weights(wanted, [cell[4] for cell in found])
 
     def fits(cell):
@@ -109,7 +106,10 @@ def in_tables(sentence, passages):
     known = heads[best[0]] | own | in_title
     sizes = {t for t in terms(re.sub(r"(?<![\w.])\d[\d.,]*", " ", sentence)) if t[0].isdigit()}  # 5000 in "Random5000"
     unexplained = [n for n in claimed if n not in has and f"{n:g}" not in known] or sizes - known
-    if unexplained or bool(NEGATION.search(sentence)) != bool(NEGATION.search(f"{row} {column}")) or any(map(rival, found)):
+    said = f"{question} {sentence}"
+    stated = numbers(said) | {float(t) for t in terms(said) if t[0].isdigit()}  # also 100 in "TSP100"
+    conditions = values(re.sub(REFERENCE, " ", f"{row} {column}"))  # "N 100 | s=1000" is about 100 nodes
+    if any(not any(abs(n - s) < 1e-9 for s in stated) for n in conditions) or unexplained or bool(NEGATION.search(sentence)) != bool(NEGATION.search(f"{row} {column}")) or any(map(rival, found)):
         return None
     return best[0], f"{row} | {column}: {value}"
 
@@ -147,7 +147,7 @@ class Verifier:
         """One passage has to support the whole sentence, and none may deny it. The quote is the best place to look, also when the label is "not verified"."""
         if not self.name:
             return Check("not checked", 0.0, 0, "")
-        if cell := in_tables(sentence, passages):
+        if cell := in_tables(question, sentence, passages):
             return Check("verified", 1.0, *cell)
         found, claimed = [], numbers(sentence) - numbers(question)  # "(2025)" or "100 customers" only repeat the question
         for i, text in enumerate(passages, 1):
