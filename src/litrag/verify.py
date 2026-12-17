@@ -23,8 +23,9 @@ def numbers(text):
 
 
 def unknown_names(sentence, text):
-    """Names written with capitals or digits inside, such as ASPREE or GPT-4, that the passage does not have."""
-    return [n for n in re.findall(r"[A-Z][\w-]*[A-Z0-9][\w-]*", sentence) if not terms(n) <= terms(text)]
+    """Names written with capitals or digits inside, such as ASPREE or GPT-4, that the passage has neither as they are nor spelled out."""
+    names = {re.sub(r"(?<=[A-Z])s$", "", n) for n in re.findall(r"(?<![\w-])[A-Z][\w-]*[A-Z0-9][\w-]*", sentence)}  # TSPs is TSP
+    return [n for n in names if not terms(n) <= terms(text) and n.lower() not in initials(text)]
 
 
 def sentences(text):
@@ -55,7 +56,7 @@ NEGATION = re.compile(r"\b(not|no|never|neither|nor|none|without|cannot)\b|n't\b
 def initials(text):
     """AM for "Attention Model": tables shorten names that answers write in full."""
     words = re.findall(r"[^\W\d_]+", text)
-    return {"".join(w[0] for w in words[i:i + n]).lower() for n in (2, 3, 4, 5) for i in range(len(words) - n + 1)}
+    return {"".join(w[0] for w in words[i:i + n]).lower() for n in range(2, 9) for i in range(len(words) - n + 1)}
 
 
 def spelled(term, names):
@@ -148,12 +149,12 @@ class Verifier:
             return Check("not checked", 0.0, 0, "")
         if cell := in_tables(sentence, passages):
             return Check("verified", 1.0, *cell)
-        found = []
+        found, claimed = [], numbers(sentence) - numbers(question)  # "(2025)" or "100 customers" only repeat the question
         for i, text in enumerate(passages, 1):
             if not is_table(text):
                 head, body = text.split("\n", 1)
                 same_names = not unknown_names(sentence, text)  # else it may be about another method
-                found += [(i, same_names and numbers(sentence) <= numbers(f"{head} {w}"), w, f"{head}: {w}") for w in windows(sentence, body, WINDOWS)]
+                found += [(i, same_names and claimed <= numbers(f"{head} {w}"), w, f"{head}: {w}") for w in windows(sentence, body, WINDOWS)]
         possible = [(i, quote, source) for i, ok, quote, source in found if ok]
         if not possible:  # no need to ask the model
             return Check("not verified", 0.0, *(found[0][0], found[0][2]) if found else (0, ""))

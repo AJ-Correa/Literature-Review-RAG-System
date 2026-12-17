@@ -56,3 +56,13 @@ def test_without_a_model_nothing_is_checked():
 
 def test_numbers_keep_their_sign():
     assert verify.numbers("from -3.9% to 2, 1e-4 and (–7)") == {-3.9, 2, 0.0001, -7}
+
+
+def test_names_may_be_spelled_out_and_the_question_may_be_repeated():
+    passage = "Lost Ancient Tablets | Results\nThe Lost Ancient Tablets were found in 12 caves."
+    assert verify.unknown_names("LATs were found in caves.", passage) == []
+    assert verify.unknown_names("The kroD100 tablets and GPT-4 were found.", passage) == ["GPT-4"]
+    verifier = verify.Verifier({"verifier": "a model"})
+    verifier.judge = lambda pairs: [(1.0, 0.0)] * len(pairs)
+    assert verifier.check("What did Lee et al. (2025) find?", "Lee et al. (2025) found them in 12 caves.", [passage]).label == "verified"
+    assert verifier.check("What did Lee et al. find?", "They were found in 13 caves.", [passage]).label == "not verified"
