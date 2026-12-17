@@ -62,7 +62,7 @@ You need Python 3.11, and [Ollama](https://ollama.com) to write the answers on y
    python -m litrag.search reviews/my-topic "What learning rate does POMO use?"    # only the passages, no LLM
    ```
 
-   - **About one paper:** name the method or paper, and the answer comes from its text in seconds.
+   - **About one paper:** name the method or paper, and the answer comes from its text. This took 10 to 100 seconds on the same laptop.
    - **About many papers** ("How do papers handle..."): it reads the `llm.survey_papers` most relevant papers one by one and keeps only findings with an exact quote.
    - **For a number over many papers** ("What is the average gap of..."): it looks at twice as many papers, reads each number a second time without knowing what was claimed, and lists the results with their mean, median and range. The calculation is done in code, not by the model. This took 5 to 8 minutes on a laptop GPU (RTX 4060, 8 GB).
    - **If a question about a number is too open**, it asks you back, for example which problem type and instance size. Answer, or type "in general". You set these details in `ask_about` in `config.yaml`.
@@ -112,7 +112,7 @@ Retrieval and answer quality have not been measured yet. Those results will go h
 
 ## Known limits
 
-- **A source is not yet a proof.** The code rejects answers that cite something that was not retrieved, but it does not check that the passage says what the answer claims. In a first try, one wrong learning rate came with real but unrelated sources. Open the cited page before you use an answer.
+- **A source is not yet a proof.** Every number in an answer about one paper is read again in its passage, without showing the model what was claimed. If it belongs to another method or setting, the system tries again without the misleading passage, then refuses or marks the number "NOT CONFIRMED". This caught wrong numbers for POMO, the Attention Model and Deudon et al. in practice questions, but it misses some: in 18 practice questions (not an evaluation), 2 answers with a wrong table column got through, 1 correct number was marked, and 1 question was refused although its paper has the answer. Numbers found only in a table row therefore get their own warning. Claims without numbers are not checked this way. Open the cited page before you use an answer.
 - Questions over many papers read only the most relevant ones, so papers can be missing.
 - **Numbers from tables are often missed.** PDF tables lose their layout, so many results fail the check and are left out. In one try on multi-task models at n=50, 6 numbers from 4 of 14 fitting papers survived. All 6 were right. Papers without a confirmed number are listed so you can look yourself.
 - Tags come from patterns over title and abstract, so they miss what only the full text says.

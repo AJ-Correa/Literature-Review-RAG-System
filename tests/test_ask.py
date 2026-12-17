@@ -10,8 +10,14 @@ CFG = {"attempts": 2}
 
 
 class FakeSearcher:
+    papers = pd.DataFrame({"id": ["p", "q", "r"], "title": ["P", "Q", "R"]})
+    texts = ["one", "two", "three"]
+
     def search(self, question):
-        return pd.DataFrame({"paper_id": ["p", "q", "r"], "text": ["one", "two", "three"]})
+        return pd.DataFrame({"paper_id": ["p", "q", "r"], "text": self.texts})
+
+    def named(self, text):
+        return [id_ for name, id_ in {"POMO": "q", "AM": "p"}.items() if name in text]
 
 
 def run(*replies, question="?"):
@@ -116,3 +122,55 @@ def test_numbers_are_averaged_in_code_and_dropped_when_not_in_the_right_passage(
 def test_the_measured_word_ignores_the_unit():
     for value, word in {"average optimality gap (%)": "gap", "inference time (milliseconds)": "time", "training time in hours": "time"}.items():
         assert ask.measured({"value": value}) == word
+
+
+def test_values_reads_every_way_of_writing_a_number():
+    assert list(ask.values("LR 10−4, then 3 × 10−4, 1e-3, 0.32% of 1,000 on CVRP100 with 12.5.")) == [1e-4, 3e-4, 1e-3, 0.32, 1000, 12.5]
+
+
+def test_a_number_of_another_method_is_retried_and_then_marked():
+    class Searcher(FakeSearcher):
+        texts = ["AM gap 1.67%", "POMO gap 0.32%", "three"]
+
+    def llm_with(replies):
+        def llm(cfg, prompt, schema=None):
+            if schema is ask.MEANING_SCHEMA:
+                return json.dumps({"method": "AM" if "AM gap" in prompt else "POMO", "metric": "gap", "setting": ""})
+            return json.dumps({"conflict": "", "fits": True}) if schema is ask.ANSWERS_SCHEMA else replies.pop(0)
+        return llm
+    wrong, absent = said(("The gap is 1.67%.", [1])), said(("The gap is 0.5%.", [2]))
+    right = said(("The gap is 0.32%.", [1]))  # passage 1 now, because the misleading one was removed
+    def reply(*replies):
+        return ask.answer("Gap of POMO?", Searcher(), CFG, llm_with(list(replies)))[0]
+    assert reply(wrong, right) == "The gap is 0.32%. [1]"
+    assert reply(said(("The gap is 0.32%.", [3]))) == "The gap is 0.32%. [1][2]"  # the passage that has it is added
+    assert reply(wrong, said(found=False)) == ask.REFUSAL
+    assert "NOT CONFIRMED" in reply(wrong, wrong) and "1.67 is not in the passages" in reply(wrong, wrong)
+    assert "0.5 is not in the passages" in reply(absent, absent)
+
+
+def test_doubtful_numbers_from_other_papers_are_refused():
+    class Searcher(FakeSearcher):
+        texts = ["AM gap 1.67%", "AM gap 1.5%", "POMO"]
+
+        def named(self, text):
+            return [id_ for name, id_ in {"POMO": "r", "AM": "p"}.items() if name in text]
+
+    def llm(cfg, prompt, schema=None):
+        if schema is ask.MEANING_SCHEMA:
+            return json.dumps({"method": "AM", "metric": "gap", "setting": ""})
+        return said(("The gap is 1.67%.", [1])) if "1.67" in prompt else said(("The gap is 1.5%.", [1]))
+    assert ask.answer("Gap of POMO?", Searcher(), CFG, llm) == (f"{ask.REFUSAL} (The numbers found belong to other papers.)", [])
+
+
+def test_a_prompt_that_is_too_long_is_shortened():
+    def llm(cfg, prompt):
+        if "three" in prompt:
+            raise ask.TooLong
+        return said(("A.", [1]))
+    assert ask.answer("?", FakeSearcher(), CFG, llm)[0] == "A. [1]"
+
+
+def test_numbers_from_table_rows_are_recognised():
+    text = "Method TSP CVRP\nOurs 7.84 0.94% 16.10 2.88%\nOurs reaches a gap of 2.88% on CVRP."
+    assert ask.in_table("0.94", text) and not ask.in_table("2.88", text)

@@ -101,6 +101,29 @@ What is the number {number} in this passage? Find its row and column, or its sen
 WHAT_IS_SCHEMA = {"type": "object", "required": ["method", "metric", "instance_size", "covers"], "properties": {
     "method": {"type": "string"}, "metric": {"type": "string"}, "instance_size": {"type": "string"}, "covers": {"enum": ["all", "one"]}}}
 
+MEANING = """Passage from the paper "{title}":
+
+{passage}
+
+What is the number {number} in this passage? Find its row and column, or its sentence. For a table, read its caption and header first.
+- method: the method or model it belongs to. If the passage names none, it is the paper's own method.
+- metric: what it measures or sets.
+- setting: the problem, size, dataset and variant it is for, or "" if the passage does not say."""
+MEANING_SCHEMA = {"type": "object", "required": ["method", "metric", "setting"],
+                  "properties": {k: {"type": "string"} for k in ("method", "metric", "setting")}}
+
+ANSWERS = """Question: {question}
+
+A number was found with this meaning:
+- method: {method}
+- metric: {metric}
+- setting: {setting}
+- paper: {title}
+
+- conflict: what the number is about that differs from the question: another method, another metric, or another problem or size. "" if nothing differs. Extra detail that the question does not mention is no conflict, and neither is an empty setting.
+- fits: true if there is no conflict."""
+ANSWERS_SCHEMA = {"type": "object", "required": ["conflict", "fits"], "properties": {"conflict": {"type": "string"}, "fits": {"type": "boolean"}}}
+
 SUMMARY = """Answer the question from the numbered findings below. Each finding comes from a different paper.
 
 - Write two to six full sentences. Start with what most papers do, then the papers that differ, with their names and values.
@@ -117,12 +140,18 @@ SCHEMA = {"type": "object", "required": ["found", "answer"],
                              "passages": {"type": "array", "items": {"type": "integer"}, "minItems": 1}}}}}}
 
 
+class TooLong(ValueError):
+    """The prompt does not fit the model's context."""
+
+
 def ask_llm(cfg, prompt, schema=SCHEMA):
     r = requests.post(f"{cfg['url']}/api/chat", timeout=600, json={
         "model": cfg["model"], "stream": False, "think": False, "format": schema,
         "truncate": False,  # by default Ollama silently cuts a prompt that is too long
         "messages": [{"role": "user", "content": prompt}],
         "options": {"num_ctx": cfg["context"], "num_predict": cfg["max_answer"], "temperature": 0}})
+    if not r.ok and "context size" in r.text:
+        raise TooLong(r.text)
     if not r.ok:
         raise SystemExit(f"Ollama error: {r.json().get('error', r.text)}")
     return r.json()["message"]["content"]
@@ -151,27 +180,106 @@ def missing_names(question, chunks):
     return [n for n in dict.fromkeys(re.findall(ACRONYM, question)) if n.lower() not in text]
 
 
+NUMBER = re.compile(r"(?<![\w.,-])(?:(\d[\d,]*(?:\.\d+)?)\s*(?:e|[×x*·]\s*10\s*\^?)\s*\{?\s*([-−–]\s*\d+)|10\s*\^?\s*\{?\s*([-−–]\s*\d+)|(\d[\d,]*(?:\.\d+)?)(?![\d-]))", re.I)
+
+
+def values(text):
+    """{value: how it is written} for the numbers in a text. 1e-4, 10−4 and 0.0001 are the same value."""
+    found = {}
+    for m in NUMBER.finditer(text):
+        base, power = float((m[1] or m[4] or "1").replace(",", "").rstrip(".")), m[2] or m[3] or "0"
+        found.setdefault(float(f"{base * 10 ** int(re.sub(r'[−–]', '-', power).replace(' ', '')):.6g}"), m[0])
+    return found
+
+
+def in_table(written, text):
+    """True if the number only stands in lines with many numbers. PDF text loses the columns of a table."""
+    return all(len(values(line)) >= 4 for line in text.split("\n") if written in line)
+
+
+def doubts(question, sentences, hits, searcher, cfg, llm):
+    """({why a number in the answer is not trusted: the passages that mislead}, numbers confirmed only by a table row).
+
+    A number is not trusted when the passages do not have it, or when it means something else there.
+    When only a passage that was not cited confirms it, that passage is added to the sources of the sentence."""
+    in_question, asked, out, tables = {float(n) for n in number_tokens(question)}, set(searcher.named(question)), {}, []
+    titles = searcher.papers.set_index("id").title
+    for sentence, cited in sentences:
+        for value, written in values(sentence).items():
+            if value in in_question or re.fullmatch(r"(19|20)\d\d", written):
+                continue
+            reasons, misleading = [], []
+            has = [c for c in range(1, len(hits) + 1) if value in values(hits[c - 1].text)]
+            has = sorted([c for c in has if c in cited] or has, key=lambda c: in_table(values(hits[c - 1].text)[value], hits[c - 1].text))
+            for c in has:  # sentences before tables
+                hit, there = hits[c - 1], values(hits[c - 1].text)
+                title = titles[hit.paper_id]
+                misleading.append(hit)
+                try:
+                    m = json.loads(llm(cfg, MEANING.format(title=title, passage=hit.text, number=there[value]), MEANING_SCHEMA))
+                    # compared in code: the model overlooks that a number belongs to another method
+                    owner = set(searcher.named(m["method"])) or {hit.paper_id}
+                    if not (asked and asked.isdisjoint(owner)) and json.loads(
+                            llm(cfg, ANSWERS.format(question=question, title=title, **m), ANSWERS_SCHEMA))["fits"]:
+                        if in_table(there[value], hit.text):
+                            tables.append(written)
+                        if c not in cited:
+                            cited.append(c)
+                        break
+                    reasons.append(f"{written} seems to be: {m['metric']}, {m['method']}, {m['setting'] or 'setting not given'}")
+                except (ValueError, KeyError, TypeError):
+                    reasons.append(f"{written} could not be checked")
+            else:
+                out[reasons[0] if reasons else f"{written} is not in the passages"] = misleading
+    return out, list(dict.fromkeys(tables))
+
+
 def answer(question, searcher, cfg, llm=ask_llm):
     """(text, cited chunks). The text is a refusal when no trustworthy answer comes back."""
     hits = list(searcher.search(question).itertuples())
     if missing := missing_names(question, [h.text for h in hits]):
         return f"{REFUSAL} (Found nothing about {', '.join(missing)}.)", []
-    passages = "\n\n".join(f"[{i}] {h.paper_id}, {h.text}" for i, h in enumerate(hits, 1))
-    return write(PROMPT.format(passages=passages, question=question), hits, cfg, llm)
+    tries = cfg["attempts"]
+    while hits:
+        passages = "\n\n".join(f"[{i}] {h.paper_id}, {h.text}" for i, h in enumerate(hits, 1))
+        try:
+            sentences, refusal = write(PROMPT.format(passages=passages, question=question), hits, cfg, llm)
+        except TooLong:  # tables take many tokens; the last passages are the least relevant
+            hits = hits[:-2]
+            continue
+        if not sentences:
+            return refusal, []
+        (unsure, tables), tries = doubts(question, sentences, hits, searcher, cfg, llm), tries - 1
+        text, sources = cite(sentences, hits)
+        asked = searcher.named(question)
+        elsewhere = asked and not any(h.paper_id in asked for h in sources)
+        if elsewhere and unsure and not tries:
+            return f"{REFUSAL} (The numbers found belong to other papers.)", []
+        if tables:
+            text += f"\n\nRead from a table, where columns are easily mixed up, so check the source: {', '.join(tables)}"
+        if elsewhere:
+            text += "\n\nThis comes from other papers, not from the one you asked about."
+        if not unsure:
+            return text, sources
+        if not tries or not any(unsure.values()):  # without a passage to remove, the same prompt gives the same answer
+            return text + "\n\nNOT CONFIRMED, check the source before you use this:" + "".join(f"\n  - {u}" for u in unsure), sources
+        hits = [h for h in hits if not any(h in misleading for misleading in unsure.values())]
+    return REFUSAL, []
 
 
 def write(prompt, hits, cfg, llm):
-    """Ask for sentences with sources until the sources are valid."""
+    """(sentences with their passage numbers, None), or (None, refusal). Asks again until the sources are valid."""
     for _ in range(cfg["attempts"]):
         sentences, why = check(llm(cfg, prompt), len(hits))
         if not why:
-            break
+            return (sentences, None) if sentences else (None, REFUSAL)
         prompt += f"\n\nYour last answer was rejected because {why}. Try again."
-    else:
-        return f"{REFUSAL} (No answer with valid sources after {cfg['attempts']} tries.)", []
-    if not sentences:
-        return REFUSAL, []
-    cited = list(dict.fromkeys(c for _, numbers in sentences for c in numbers))  # renumbered 1, 2, 3 as they appear
+    return None, f"{REFUSAL} (No answer with valid sources after {cfg['attempts']} tries.)"
+
+
+def cite(sentences, hits):
+    """(text, cited chunks), with the sources renumbered 1, 2, 3 as they appear."""
+    cited = list(dict.fromkeys(c for _, numbers in sentences for c in numbers))
     text = "\n".join(sentence + " " + "".join(f"[{cited.index(c) + 1}]" for c in dict.fromkeys(numbers)) for sentence, numbers in sentences)
     return text, [hits[c - 1] for c in cited]
 
@@ -218,7 +326,9 @@ def survey(p, searcher, cfg, llm=ask_llm, progress=lambda text: None):
     if not found:
         return REFUSAL, [], note
     findings = "\n".join(f"[{i}] {papers.year[c.paper_id]}: {f}" for i, (f, c, _) in enumerate(found, 1))
-    text, sources = write(SUMMARY.format(findings=findings, question=p["question"]), [c for _, c, _ in found], cfg, llm)
+    hits = [c for _, c, _ in found]
+    sentences, refusal = write(SUMMARY.format(findings=findings, question=p["question"]), hits, cfg, llm)
+    text, sources = cite(sentences, hits) if sentences else (refusal, [])
     cited = {c.paper_id for c in sources}
     others = [f"  - {f} [{c.paper_id}]" for f, c, _ in found if c.paper_id not in cited]
     if others:
