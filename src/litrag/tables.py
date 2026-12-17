@@ -1,10 +1,12 @@
 """Read tables from the HTML version that arXiv makes of a paper's LaTeX. The text of a PDF loses the columns of its tables."""
+import math
 import re
+from collections import Counter
 from html.parser import HTMLParser
 
 VOID = {"br", "hr", "img", "input", "link", "meta", "col", "source", "wbr", "area", "base", "embed", "track", "param"}
-# a cell with a result: "3.168%", "(2m)", "-", "OOM". Not "TSP100" or "n=50", which are headers
-RESULT = re.compile(r"[\W_]*\d.*|[-–—*]+|OOM|N/?A", re.I | re.S)
+# a cell with a result: "3.168%", "(2m)", "-", "OOM". Not "TSP100" or "n=50", which are headers, or "2D-Ptr" and "2-opt"
+RESULT = re.compile(r"(?![\W_]*\d+[a-z]*-[a-z])[\W_]*\d.*|[-–—*]+|OOM|N/?A", re.I | re.S)
 
 
 class Reader(HTMLParser):
@@ -119,12 +121,21 @@ def lines(rows):
             group, in_head = group if in_head else "", True
             continue
         in_head = False
-        cells = [group] if group else []
+        cells, names, new, start = [group] if group else [], set(), [], 0
         for i, text, _ in filled:
             if re.fullmatch(r"[-–—]+", text):
                 continue
             name = " ".join(dict.fromkeys(h[i][0] for h in heads if i < len(h) and h[i][0]))
-            cell = f"{name}: {text}" if name and RESULT.fullmatch(text) else text
+            if name and RESULT.fullmatch(text):
+                if name in names and new:  # two tables side by side: the second half is a row of its own
+                    out.append(" | ".join(cells[:start]))
+                    cells, names = [*([group] if group else []), *new], set()
+                names.add(name)
+                cell, new = f"{name}: {text}", []
+            else:
+                start = start if new else len(cells)
+                cell = text
+                new.append(text)
             if cell not in cells:
                 cells.append(cell)
         out.append(" | ".join(cells))
@@ -138,3 +149,33 @@ def read(html):
     reader.close()
     found = [(caption, lines(rows)) for caption, rows in reader.tables]
     return [(caption, text) for caption, text in found if re.search(r"\d", "".join(text))]
+
+
+def cells(text):
+    """[(row name, column name, value)] of a table chunk, the reverse of `lines`."""
+    out = []
+    for line in text.split("\n")[2:]:  # after the title and the caption
+        parts = [part.rsplit(": ", 1) for part in line.split(" | ")]
+        row = " | ".join(p[0] for p in parts if len(p) == 1)
+        out += [(row, p[0], p[1]) for p in parts if len(p) == 2]
+    return out
+
+
+def terms(text):
+    """Words and numbers on their own, so that CVRP100, CVRP-100 and "CVRP (N=100)" are alike."""
+    return set(re.findall(r"[a-z]+|\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", text.lower())))
+
+
+def best_cells(question, texts):
+    """[(score, index of the text, row, column, value)], best first: how well row and column names match the question.
+
+    Rare words count more. Words of a row name that the question does not have count a little against it: POMO is not POMO-MTL."""
+    found = [(i, terms(" ".join(text.split("\n")[:2])), *cell) for i, text in enumerate(texts) for cell in cells(text)]
+    asked, named = terms(question), [terms(f"{row} {column}") for _, _, row, column, _ in found]
+    used = Counter(t for names in named for t in names & asked)
+    weight = {t: math.log(1 + len(found) / n) for t, n in used.items()}
+    scored = []
+    for (i, head, row, column, value), names in zip(found, named):
+        score = sum(weight[t] * (1 if t in names else 0.5) for t in weight if t in names or t in head)
+        scored.append((score - 0.1 * len(names - asked), i, row, column, value))
+    return sorted(scored, key=lambda c: -c[0])

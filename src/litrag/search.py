@@ -14,9 +14,10 @@ from pathlib import Path
 import faiss
 import numpy as np
 import pandas as pd
+import torch
 import yaml
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from litrag.ingest import norm, title_key
 
@@ -88,6 +89,8 @@ class Searcher:
         self.chunks = pd.read_parquet(review / "local" / "chunks.parquet")
         self.index = faiss.read_index(str(review / "local" / "chunks.faiss"))
         self.model = SentenceTransformer(cfg["embedding_model"], device="cpu")  # one question is quick; leaves the GPU to the LLM
+        # reads question and chunk together, so it judges better than the two searches; on the GPU when there is one
+        self.reranker = CrossEncoder(self.cfg["reranker"], max_length=512, model_kwargs={"dtype": "float16" if torch.cuda.is_available() else "float32"}) if self.cfg.get("reranker") else None
         self.bm25 = BM25([words(t) for t in self.chunks.text])
         self.papers = pd.read_parquet(review / "local" / "papers.parquet")
         self.names = paper_names(self.papers, self.cfg.get("names") or {})
@@ -134,14 +137,20 @@ class Searcher:
         only = np.flatnonzero((years >= (year_from or 0)) & (years <= (year_to or 9999)))
         return list(self.rank(query, only=only, n=20 * n).paper_id.unique()[:n])
 
+    def rerank(self, query, hits):
+        if not self.reranker or hits.empty:
+            return hits
+        hits = hits.head(self.cfg["candidates"])
+        return hits.iloc[np.argsort(-self.reranker.predict([(query, t) for t in hits.text], batch_size=16), kind="stable")]
+
     def search(self, query, mode=None, top_k=None):
         """The best chunks: first from the papers the question names, then at most `max_per_paper` from each paper."""
         top_k = top_k or self.cfg["top_k"]
-        hits = self.rank(query, mode)
+        hits = self.rerank(query, self.rank(query, mode))
         hits = hits[hits.groupby("paper_id").cumcount() < self.cfg["max_per_paper"]]
         if named := self.named(query):
             share = self.cfg["from_named_papers"]
-            own = self.in_papers(query, named, mode)
+            own = self.rerank(query, self.in_papers(query, named, mode))
             own = own[own.groupby("paper_id").cumcount() < max(1, share // len(named))].head(share)
             hits = pd.concat([own, hits[~hits.chunk_id.isin(own.chunk_id)]])
         return hits.head(top_k)

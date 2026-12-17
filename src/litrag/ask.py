@@ -14,7 +14,9 @@ import requests
 import yaml
 
 from litrag.search import ACRONYM, Searcher
+from litrag.tables import best_cells, terms
 
+FOCUS = 4  # passages for a second look, when the model finds no answer in all of them
 REFUSAL = "The papers in this base do not answer that."
 PROMPT = """You answer questions about research papers, using only the numbered passages below.
 
@@ -120,6 +122,8 @@ A number was found with this meaning:
 - setting: {setting}
 - paper: {title}
 
+- The question may ask for several numbers, for example one per size. This is only one of them, so it may answer just a part.
+- "The paper's own method" is the method in the question if the question does not name a method of another paper.
 - conflict: what the number is about that differs from the question: another method, another metric, or another problem or size. "" if nothing differs. Extra detail that the question does not mention is no conflict, and neither is an empty setting.
 - fits: true if there is no conflict."""
 ANSWERS_SCHEMA = {"type": "object", "required": ["conflict", "fits"], "properties": {"conflict": {"type": "string"}, "fits": {"type": "boolean"}}}
@@ -177,62 +181,102 @@ def check(reply, n_passages):
 def missing_names(question, chunks):
     """Method names in the question that no retrieved chunk mentions. Without this, the model answers about another method."""
     text = " ".join(chunks).lower()
-    return [n for n in dict.fromkeys(re.findall(ACRONYM, question)) if n.lower() not in text]
+    return [n for n in dict.fromkeys(re.findall(ACRONYM, question)) if re.sub(r"(?<=[A-Z])s$", "", n).lower() not in text]  # TSPs is TSP
 
 
-NUMBER = re.compile(r"(?<![\w.,-])(?:(\d[\d,]*(?:\.\d+)?)\s*(?:e|[×x*·]\s*10\s*\^?)\s*\{?\s*([-−–]\s*\d+)|10\s*\^?\s*\{?\s*([-−–]\s*\d+)|(\d[\d,]*(?:\.\d+)?)(?![\d-]))", re.I)
+NUMBER = re.compile(r"(?<![\w.,-])(?:(\d[\d,]*(?:\.\d+)?)\s*(?:e|[×x*·]\s*10\s*\^?)\s*\{?\s*([-−–]\s*\d+)|10\s*\^?\s*\{?\s*([-−–]\s*\d+)|(\d[\d,]*(?:\.\d+)?)(?!\d|-\d))", re.I)
+SUPERSCRIPT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
 
 
 def values(text):
     """{value: how it is written} for the numbers in a text. 1e-4, 10−4 and 0.0001 are the same value."""
     found = {}
-    for m in NUMBER.finditer(text):
+    for m in NUMBER.finditer(text.translate(SUPERSCRIPT)):
         base, power = float((m[1] or m[4] or "1").replace(",", "").rstrip(".")), m[2] or m[3] or "0"
-        found.setdefault(float(f"{base * 10 ** int(re.sub(r'[−–]', '-', power).replace(' ', '')):.6g}"), m[0])
+        found.setdefault(float(f"{base * 10 ** int(re.sub(r'[−–]', '-', power).replace(' ', '')):.12g}"), m[0])
     return found
 
 
 def in_table(written, hit):
     """True if the number only stands in lines with many numbers of PDF text, which loses the columns of a table."""
     text = hit.text
-    return not hit.section.startswith("Table") and all(len(values(line)) >= 4 for line in text.split("\n") if written in line)
+    return not is_exact(hit) and all(len(values(line)) >= 4 for line in text.split("\n") if written in line)
+
+
+def is_exact(hit):
+    return hit.section.startswith("Table")
+
+
+def meanings(question, value, hit):
+    """What a number means in an exact table, from its row and column names: [(matches the question, meaning)], best first.
+    [None] for other passages, where the model has to read it."""
+    if not is_exact(hit):
+        return [None]
+    ranked, head = best_cells(question, [hit.text]), " ".join(hit.text.split("\n")[:2])
+    must = {t for name in re.findall(ACRONYM, question) for t in terms(name)} | {t for t in terms(question) if t[0].isdigit()}
+    found = [(score >= ranked[0][0] and must <= terms(f"{head} {row} {column}"), {"method": row, "metric": column, "setting": head.split("\n")[-1]})
+             for score, _, row, column, text in ranked if value in values(text)]
+    return found[:3] or [None]
+
+
+def table_values(question, hits, asked, n=12):
+    """The table values whose row and column fit the question best, for the prompt: models get lost in wide rows."""
+    tables = [(i, h.text) for i, h in enumerate(hits, 1) if is_exact(h)]
+    best = best_cells(question, [text for _, text in tables])
+    best = sorted(best, key=lambda cell: -cell[0] - (hits[tables[cell[1]][0] - 1].paper_id in asked))[:n]  # the named paper gets 1 point extra
+    return "" if not best else ("\n\nValues from the tables above whose row and column fit the question best:\n"
+                                + "\n".join(f"[{tables[i][0]}] {row} | {column}: {value}" for _, i, row, column, value in best))
 
 
 def doubts(question, sentences, hits, searcher, cfg, llm):
-    """({why a number in the answer is not trusted: the passages that mislead}, numbers confirmed only by a table row).
+    """({why a number in the answer is not trusted: the passages that mislead}, numbers confirmed only by a table row, sentences to trust).
 
     A number is not trusted when the passages do not have it, or when it means something else there.
     When only a passage that was not cited confirms it, that passage is added to the sources of the sentence."""
     in_question, asked, out, tables = {float(n) for n in number_tokens(question)}, set(searcher.named(question)), {}, []
+    trusted, confirmed_any = [], False
     titles = searcher.papers.set_index("id").title
     for sentence, cited in sentences:
+        wrong, good = {}, 0
         for value, written in values(sentence).items():
             if value in in_question or re.fullmatch(r"(19|20)\d\d", written):
                 continue
             reasons, misleading = [], []
             has = [c for c in range(1, len(hits) + 1) if value in values(hits[c - 1].text)]
             has = sorted([c for c in has if c in cited] or has, key=lambda c: in_table(values(hits[c - 1].text)[value], hits[c - 1]))
-            for c in has:  # sentences before tables
+            for c, cell in [(c, cell) for c in has for cell in meanings(question, value, hits[c - 1])]:  # sentences before tables
                 hit, there = hits[c - 1], values(hits[c - 1].text)
                 title = titles[hit.paper_id]
                 misleading.append(hit)
                 try:
-                    m = json.loads(llm(cfg, MEANING.format(title=title, passage=hit.text, number=there[value]), MEANING_SCHEMA))
+                    if cell and cell[0]:  # the names of its row and column match the question
+                        if c not in cited:
+                            cited.append(c)
+                        good += 1
+                        break
+                    m = cell[1] if cell else json.loads(llm(cfg, MEANING.format(title=title, passage=hit.text, number=there[value]), MEANING_SCHEMA))
                     # compared in code: the model overlooks that a number belongs to another method
-                    owner = set(searcher.named(m["method"])) or {hit.paper_id}
+                    owner = set(searcher.named(f"{m['method']} | {m['metric']}" if cell else m["method"])) or {hit.paper_id}
                     if not (asked and asked.isdisjoint(owner)) and json.loads(
                             llm(cfg, ANSWERS.format(question=question, title=title, **m), ANSWERS_SCHEMA))["fits"]:
                         if in_table(there[value], hit):
                             tables.append(written)
                         if c not in cited:
                             cited.append(c)
+                        good += 1
                         break
                     reasons.append(f"{written} seems to be: {m['metric']}, {m['method']}, {m['setting'] or 'setting not given'}")
                 except (ValueError, KeyError, TypeError):
                     reasons.append(f"{written} could not be checked")
             else:
-                out[reasons[0] if reasons else f"{written} is not in the passages"] = misleading
-    return out, list(dict.fromkeys(tables))
+                wrong[reasons[0] if reasons else f"{written} is not in the passages"] = misleading
+        if len(wrong) < good and all(wrong.values()):  # most numbers of the sentence are confirmed, and the passages have the others
+            wrong = {}
+        out |= wrong
+        confirmed_any |= good > 0 and not wrong
+        if not wrong:
+            trusted.append((sentence, cited))
+    return out, list(dict.fromkeys(tables)), trusted if confirmed_any else []
 
 
 def answer(question, searcher, cfg, llm=ask_llm):
@@ -242,16 +286,20 @@ def answer(question, searcher, cfg, llm=ask_llm):
         return f"{REFUSAL} (Found nothing about {', '.join(missing)}.)", []
     tries = cfg["attempts"]
     while hits:
-        passages = "\n\n".join(f"[{i}] {h.paper_id}, {h.text}" for i, h in enumerate(hits, 1))
+        passages = "\n\n".join(f"[{i}] {h.paper_id}, {h.text}" for i, h in enumerate(hits, 1)) + table_values(question, hits, searcher.named(question))
         try:
             sentences, refusal = write(PROMPT.format(passages=passages, question=question), hits, cfg, llm)
         except TooLong:  # tables take many tokens; the last passages are the least relevant
             hits = hits[:-2]
             continue
         if not sentences:
-            return refusal, []
-        (unsure, tables), tries = doubts(question, sentences, hits, searcher, cfg, llm), tries - 1
-        text, sources = cite(sentences, hits)
+            if len(hits) <= FOCUS:
+                return refusal, []
+            hits = hits[:FOCUS]  # many passages can hide the right one from a small model
+            continue
+        (unsure, tables, trusted), tries = doubts(question, sentences, hits, searcher, cfg, llm), tries - 1
+        dropped, unsure = (unsure, {}) if trusted else ({}, unsure)
+        text, sources = cite(trusted if dropped else sentences, hits)
         asked = searcher.named(question)
         elsewhere = asked and not any(h.paper_id in asked for h in sources)
         if elsewhere and unsure and not tries:
@@ -260,6 +308,8 @@ def answer(question, searcher, cfg, llm=ask_llm):
             text += f"\n\nRead from a table, where columns are easily mixed up, so check the source: {', '.join(tables)}"
         if elsewhere:
             text += "\n\nThis comes from other papers, not from the one you asked about."
+        if dropped:
+            text += "\n\nLeft out, because it could not be confirmed:" + "".join(f"\n  - {d}" for d in dropped)
         if not unsure:
             return text, sources
         if not tries or not any(unsure.values()):  # without a passage to remove, the same prompt gives the same answer

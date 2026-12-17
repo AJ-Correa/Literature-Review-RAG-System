@@ -76,7 +76,8 @@ retrieval:
   mode: hybrid          # dense, bm25 or hybrid
   top_k: 12             # chunks returned
   candidates: 50        # chunks each method proposes before they are combined
-  max_per_paper: 2      # so one paper cannot fill the whole answer
+  max_per_paper: 4      # so one paper cannot fill the whole answer
+  reranker: BAAI/bge-reranker-v2-m3  # reorders the candidates by reading them with the question; about 1.5 GB of GPU memory. Delete the line to go without
   from_named_papers: 10 # of top_k, kept for papers the question names ("POMO", a full title, "Kool et al. 2019")
   # Names that a paper's own title and abstract do not give. Others are found automatically.
   names:

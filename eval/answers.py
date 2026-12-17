@@ -2,11 +2,12 @@
 
     python eval/answers.py reviews/neural-vrp eval/practice.jsonl eval/results/practice.jsonl
 
-Numbers are compared in code. Other answers are judged by the LLM against the reference answer, so read them yourself too:
-every answer is saved in the output file. An interrupted run continues where it stopped.
+An answer is right when it has every number in `numbers` and every pattern in `says`. A local LLM as judge was too generous.
+Every answer is saved in the output file. An interrupted run continues where it stopped, and old answers are scored again.
 """
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -17,25 +18,15 @@ from retrieval import interval
 from litrag import ask
 from litrag.search import Searcher
 
-JUDGE = """Question: {question}
-Reference answer: {answer}
-Given answer: {given}
-
-correct: true if the given answer states everything in the reference answer and contradicts none of it. Extra detail is fine."""
-JUDGE_SCHEMA = {"type": "object", "required": ["correct"], "properties": {"correct": {"type": "boolean"}}}
-
-
-def outcome(q, text, llm):
+def outcome(q, text):
     """right, wrong, refused, or marked: a wrong number that the answer itself marks as not confirmed."""
     if text.startswith(ask.REFUSAL):
         return "right" if q["type"] == "none" else "refused"
     said = text.split("\n\n")[0]
     if q["type"] == "none":
         good = False
-    elif q.get("numbers"):
-        good = {float(n) for n in q["numbers"]} <= set(ask.values(said))
     else:
-        good = json.loads(ask.ask_llm(llm, JUDGE.format(**q, given=said), JUDGE_SCHEMA))["correct"]
+        good = {float(n) for n in q.get("numbers", [])} <= set(ask.values(said)) and all(re.search(p, said, re.I) for p in q.get("says", []))
     return "right" if good else "marked" if "NOT CONFIRMED" in text else "wrong"
 
 
@@ -55,10 +46,13 @@ def main():
             start = time.perf_counter()
             text, sources = ask.answer(q["question"], searcher, cfg["llm"])
             row = {"type": q["type"], "question": q["question"], "reference": q["answer"], "answer": text, "seconds": round(time.perf_counter() - start, 1),
-                   "sources": [s.chunk_id for s in sources], "outcome": outcome(q, text, cfg["llm"])}
+                   "sources": [s.chunk_id for s in sources], "outcome": outcome(q, text)}
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
             out.flush()
             done.append(row)
+    by_text = {q["question"]: q for q in questions}
+    done = [d | {"outcome": outcome(by_text[d["question"]], d["answer"])} for d in done if d["question"] in by_text]
+    args.out.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in done), encoding="utf8", newline="\n")
     for kind in dict.fromkeys(d["type"] for d in done):
         rows = [d for d in done if d["type"] == kind]
         right = [d["outcome"] == "right" for d in rows]

@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 from tokenizers import Tokenizer, models, pre_tokenizers
 
-from litrag import chunk, tables
+from litrag import ask, chunk, tables
 
 
 def cells(*texts, tag="td", **attrs):
@@ -51,3 +51,28 @@ def test_exact_tables_replace_the_rows_of_the_pdf_text():
 def test_a_long_row_is_split_and_every_piece_keeps_its_name():
     row = "POMO | CVRP Gap: 1% | OVRP Gap: 2% | VRPB Gap: 3%"
     assert chunk.split_row(row, lambda text: len(text.split()), 9) == ["POMO | CVRP Gap: 1% | OVRP Gap: 2%", "POMO | VRPB Gap: 3%"]
+
+
+def test_side_by_side_tables_become_separate_rows():
+    rows = [[("", 1, 1, True), ("Solver", 1, 1, True), ("Gap", 1, 1, True), ("", 1, 1, True), ("Solver", 1, 1, True), ("Gap", 1, 1, True)],
+            [("VRPBL", 1, 1, False), ("2D-Ptr", 1, 1, False), ("4.4%", 1, 1, False), ("VRPBLTW", 1, 1, False), ("2D-Ptr", 1, 1, False), ("2.1%", 1, 1, False)]]
+    assert tables.lines(rows) == ["VRPBL | 2D-Ptr | Gap: 4.4%", "VRPBLTW | 2D-Ptr | Gap: 2.1%"]
+
+
+CHUNK = """Sym-NCO | Table 1
+Table 1: Results on CVRP.
+RL | POMO | TSP (N=100) Gap: 0.14% | CVRP (N=100) Gap: 0.98%
+RL | POMO-MTL | TSP (N=100) Gap: 0.98% | CVRP (N=100) Gap: 2.50%"""
+
+
+def test_the_cell_whose_row_and_column_fit_the_question_comes_first():
+    assert tables.cells(CHUNK)[1] == ("RL | POMO", "CVRP (N=100) Gap", "0.98%")
+    assert tables.best_cells("What gap does POMO reach on CVRP100?", [CHUNK])[0][2:] == ("RL | POMO", "CVRP (N=100) Gap", "0.98%")
+    assert tables.best_cells("What gap does POMO-MTL reach on TSP100?", [CHUNK])[0][2:] == ("RL | POMO-MTL", "TSP (N=100) Gap", "0.98%")
+
+
+def test_a_table_number_is_checked_by_its_names_without_the_model():
+    hit = SimpleNamespace(section="Table 1", text=CHUNK)
+    assert [ok for ok, _ in ask.meanings("What gap does POMO reach on CVRP100?", 0.98, hit)] == [True, False]
+    assert [ok for ok, _ in ask.meanings("What gap does POMO reach on CVRP50?", 0.98, hit)] == [False, False]  # no such size here
+    assert ask.meanings("?", 0.98, SimpleNamespace(section="Results", text=CHUNK)) == [None]

@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -28,6 +29,7 @@ def searcher():
     s.cfg = {"mode": "hybrid", "top_k": 3, "candidates": 10, "max_per_paper": 2, "from_named_papers": 2}
     s.names = {}
     s.named = lambda question: []
+    s.reranker = None
     s.chunks = pd.DataFrame({"chunk_id": list("abcd"), "paper_id": ["p", "p", "p", "q"], "text": [
         "depot depot depot", "depot depot route", "depot route time", "attention depot model"]})
     s.bm25 = search.BM25([search.words(t) for t in s.chunks.text])
@@ -48,6 +50,14 @@ def test_named_paper_comes_first(searcher):
     searcher.named = lambda question: ["q"]
     for mode in ("dense", "hybrid"):
         assert list(searcher.search("depot", mode=mode).paper_id) == ["q", "p", "p"]
+
+
+def test_reranker_decides_the_order(searcher):
+    class Longest:
+        def predict(self, pairs, batch_size):
+            return np.array([len(text) for _, text in pairs])
+    searcher.reranker = Longest()
+    assert list(searcher.search("depot", mode="dense").chunk_id) == ["d", "a", "b"]
 
 
 def test_papers_are_found_by_name_title_and_author():

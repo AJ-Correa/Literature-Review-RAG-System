@@ -50,6 +50,7 @@ def test_a_method_the_passages_never_mention_is_refused_without_asking_the_model
     text, sources, left = run(said(("A.", [1])), question="What does SISR do?")
     assert "SISR" in text and not sources and left == 1
     assert run(said(("A.", [1])), question="What does ONE do?")[1] == ["p"]
+    assert ask.missing_names("Large TSPs?", ["the TSP"]) == []
 
 
 def test_plan_drops_years_the_question_does_not_have():
@@ -127,6 +128,7 @@ def test_the_measured_word_ignores_the_unit():
 
 def test_values_reads_every_way_of_writing_a_number():
     assert list(ask.values("LR 10−4, then 3 × 10−4, 1e-3, 0.32% of 1,000 on CVRP100 with 12.5.")) == [1e-4, 3e-4, 1e-3, 0.32, 1000, 12.5]
+    assert list(ask.values("3 × 10⁻⁴ on 50-node instances, pages 7-14")) == [3e-4, 50]
 
 
 def test_a_number_of_another_method_is_retried_and_then_marked():
@@ -148,6 +150,8 @@ def test_a_number_of_another_method_is_retried_and_then_marked():
     assert reply(wrong, said(found=False)) == ask.REFUSAL
     assert "NOT CONFIRMED" in reply(wrong, wrong) and "1.67 is not in the passages" in reply(wrong, wrong)
     assert "0.5 is not in the passages" in reply(absent, absent)
+    both = reply(said(("The gap is 0.32%.", [2]), ("The gap is 1.67%.", [1])))
+    assert both.startswith("The gap is 0.32%. [1]\n\nLeft out") and "1.67 seems to be: gap, AM" in both
 
 
 def test_doubtful_numbers_from_other_papers_are_refused():
