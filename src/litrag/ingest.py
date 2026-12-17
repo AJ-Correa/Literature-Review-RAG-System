@@ -1,6 +1,6 @@
 """Build the paper table of one review: seeds.csv + literature search -> OpenAlex metadata -> parquet.
 
-    python -m litrag.ingest reviews/neural-vrp          # metadata, abstracts, tags, coverage report
+    python -m litrag.ingest reviews/neural-vrp          # metadata, abstracts, coverage report
     python -m litrag.ingest reviews/neural-vrp --pdfs   # also download open-access PDFs (local only)
 
 A review is a folder with config.yaml and seeds.csv. Writes papers.parquet and
@@ -298,17 +298,6 @@ def add_ids(df, old=None):
     return df
 
 
-def tag(text, patterns):
-    return [name for name, p in patterns.items() if re.search(p, text, re.I)]
-
-
-def add_tags(df, tags):
-    text = df.title + ". " + df.abstract
-    for field, patterns in tags.items():
-        df[field] = [tag(t, patterns) for t in text]
-    return df
-
-
 def get_pdf(url):
     """The PDF behind a link, or behind the landing page it leads to. None when there is none."""
     for _ in range(2):
@@ -373,11 +362,11 @@ def add_local(df, review):
                      notes=[read("notes", f"{i}.md") for i in df.id], pdf_path=df.id.map(pdf))
 
 
-def coverage(df, tags):
+def coverage(df):
     groups = {"seed papers": df[df.source == "seed"], "found by search": df[df.source == "search"],
               "found in references": df[df.source == "references"], "all": df}
     out = ["| field | " + " | ".join(f"{k} ({len(g)})" for k, g in groups.items()) + " |", "|---" * (len(groups) + 1) + "|"]
-    for f in ["abstract", *tags, "doi", "notes", "pdf_path"]:
+    for f in ["abstract", "doi", "notes", "pdf_path"]:
         cells = [f"{(n := int((g[f].str.len() > 0).sum()))} ({100 * n / max(len(g), 1):.0f}%)" for g in groups.values()]
         out.append(f"| {f} | " + " | ".join(cells) + " |")
     return "\n".join(out)
@@ -407,12 +396,12 @@ def main():
         download_pdfs(df, args.review)
         download_tables(df, args.review)
     df = df.drop(columns="other_urls")
-    df = add_tags(add_local(df, args.review), cfg["tags"])
+    df = add_local(df, args.review)
 
     (args.review / "local").mkdir(parents=True, exist_ok=True)
     df.to_parquet(args.review / "local" / "papers.parquet", index=False)
     df.drop(columns=PRIVATE).to_parquet(args.review / "papers.parquet", index=False)
-    report = coverage(df, cfg["tags"])
+    report = coverage(df)
     (args.review / "coverage.md").write_text(report + "\n", encoding="utf8")
     print(report)
 

@@ -7,6 +7,7 @@ import argparse
 import re
 from bisect import bisect_right
 from collections import Counter
+from itertools import takewhile
 from pathlib import Path
 
 import pandas as pd
@@ -17,7 +18,11 @@ from tokenizers import Tokenizer
 from litrag import tables
 
 NUMBERED = re.compile(r"(\d{1,2}|[IVX]{1,5})((?:\.\d{1,2}){0,2})\.?\s+([A-Z].{2,75})")
-NAMED = re.compile(r"(abstract|introduction|conclusions?|acknowledge?ments?|references|bibliography)\W*", re.I)
+NAMED = re.compile(r"(abstract|introduction|conclusions?|acknowledge?ments?)\W*", re.I)
+REFERENCES = re.compile(r"(?:(?:\d{1,2}|[IVX]{1,5})\.?\s*)?(references|bibliography|literature cited)\W*", re.I)
+ENDS = ("References", "Bibliography", "Literature cited")
+# an equation, an e-mail address or a line of a table of contents, not a heading
+NOT_HEADING = re.compile(r"@|[∑∈∀∃∂∇←∪∩≤≥]|\s=(?:\s|$)|(?:\. ?){4}")
 # the NeurIPS paper checklist, and tables of contents ("2 Method . . . . . 4")
 JUNK = re.compile(r"\[(?:Yes|No|N/?A|TODO)\]|^Guidelines:|answer NA means|(?:\. ?){8}", re.M)
 ROMAN = {r: i for i, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII XIV XV".split(), 1)}
@@ -57,12 +62,17 @@ def sections(text):
     heads, last, sub = [(0, "")], 0, 0
     for m in re.finditer(r"[^\n]+", text):
         line = m[0].strip()
-        if NAMED.fullmatch(line):
+        if ref := REFERENCES.fullmatch(line):
+            heads.append((m.start(), ref[1].capitalize()))
+        elif NAMED.fullmatch(line):
             heads.append((m.start(), line.strip(" .:").capitalize()))
         elif h := NUMBERED.fullmatch(line):
             n = int(h[1]) if h[1].isdigit() else ROMAN.get(h[1], 0)
-            if line[-1] in ",;" or not re.search(r"[A-Za-z]{4}", h[3]):
+            if line[-1] in ",;" or not re.search(r"[A-Za-z]{4}", h[3]) or NOT_HEADING.search(line):
                 continue
+            if not h[2] and h[3].lower().startswith("introduction") and not any(name in ENDS for _, name in heads):
+                # what came before was an address, "1 University of ...", or the table of contents
+                heads, last = [x for x in heads if not x[1] or NAMED.fullmatch(x[1])], n - 1
             if not h[2] and n == last + 1:
                 last, sub = n, 0
             elif h[2] and n == last and int(h[2].split(".")[1]) in (sub, sub + 1):
@@ -70,7 +80,7 @@ def sections(text):
             else:
                 continue
             heads.append((m.start(), line))
-    refs = [i for i, (_, name) in enumerate(heads) if name in ("References", "Bibliography")]
+    refs = [i for i, (_, name) in enumerate(heads) if name in ENDS]
     out = [(name, s, e) for (s, name), (e, _) in zip(heads, heads[1:] + [(len(text), "")])]
     if refs:
         start = heads[refs[-1]][0]
@@ -108,12 +118,24 @@ def windows(text, tok, size, overlap):
     return out
 
 
+def split_cell(cell, length, room):
+    """A long cell of text in pieces that each repeat the name of the column."""
+    name, colon, text = cell.rpartition(": ")
+    words = text.split(" ")
+    if length(cell) <= room or len(words) < 2:
+        return [cell]
+    halves = words[:len(words) // 2], words[len(words) // 2:]
+    return [piece for half in halves for piece in split_cell(name + colon + " ".join(half), length, room)]
+
+
 def split_row(row, length, room):
     """A table row in pieces of at most `room` tokens. Each piece repeats the name of the row."""
     cells = row.split(" | ")
-    names = [c for c in cells[:3] if ": " not in c]
+    names = list(takewhile(lambda cell: ": " not in cell, cells))
+    if length(" | ".join(names)) > room // 2:
+        names = []
     rest, pieces, piece = cells[len(names):], [], []
-    for cell in rest:
+    for cell in (c for cell in rest for c in split_cell(cell, length, room - length(" | ".join([*names, ""])))):
         if piece and length(" | ".join([*names, *piece, cell])) > room:
             pieces.append(" | ".join([*names, *piece]))
             piece = []
@@ -145,12 +167,15 @@ def table_chunks(paper, found, pages, tok, size):
 
 
 def drop_table_rows(pages, found):
-    """Remove the lines of the PDF text that are rows of these tables: without columns they only mislead."""
+    """Remove the lines of the PDF text that are rows of these tables: without columns they only mislead. Sentences stay."""
     known = set(re.findall(r"\d+\.\d+", " ".join(row for _, rows in found for row in rows)))
 
     def is_row(line):
         numbers = re.findall(r"\d+\.\d+", line)
-        return len(numbers) >= 3 and sum(n in known for n in numbers) >= 0.8 * len(numbers)
+        parts = line.split()
+        words = sum(len(p) > 1 and p.strip("().,;:").isalpha() for p in parts)
+        return (len(numbers) >= 3 and sum(n in known for n in numbers) >= 0.8 * len(numbers)
+                and words <= sum(any(c.isdigit() for c in p) for p in parts))
     return ["\n".join(x for x in page.split("\n") if not is_row(x)) for page in pages]
 
 

@@ -4,12 +4,10 @@ from types import SimpleNamespace
 
 import pandas as pd
 import pytest
-import yaml
 
 from litrag import ingest
 
 REVIEW = Path(__file__).parents[1] / "reviews" / "neural-vrp"
-TAGS = yaml.safe_load((REVIEW / "config.yaml").read_text(encoding="utf8"))["tags"]
 
 
 def test_abstract_is_rebuilt_in_word_order():
@@ -30,25 +28,6 @@ def test_abstract_is_rebuilt_in_word_order():
 ])
 def test_same_title(a, b, same):
     assert ingest.same_title(a, b) is same
-
-
-@pytest.mark.parametrize("field, text, expected", [
-    ("problem", "A multi-depot VRP", {"MDVRP", "VRP"}),
-    ("problem", "VRP with time windows (VRPTW)", {"VRPTW", "VRP"}),
-    ("problem", "The vehicle routing problem", {"VRP"}),
-    ("problem", "Flexible job shop", {"JSSP"}),
-    ("problem", "Adam: stochastic optimization", set()),
-    ("method", "A Transformer trained with reinforcement learning", {"RL", "Transformer", "Attention"}),
-    ("method", "A pointer network for routes", {"Pointer network", "Attention"}),
-    ("method", "Routing has received significant attention", set()),
-    ("method", "Unsupervised routing", set()),
-    ("method", "A tabu search heuristic", {"Metaheuristic"}),
-    ("method", "Our solver. It beats exact solvers and genetic algorithms", set()),
-    ("method", "Our solver. We propose a hybrid genetic algorithm", {"Metaheuristic"}),
-])
-def test_tags(field, text, expected):
-    df = ingest.add_tags(pd.DataFrame({"title": [text], "abstract": [""]}), TAGS)
-    assert set(df[field][0]) == expected
 
 
 def test_ids_are_unique_and_readable():

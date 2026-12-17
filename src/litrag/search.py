@@ -8,7 +8,6 @@ import hashlib
 import math
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 import faiss
@@ -46,29 +45,6 @@ def fuse(rankings, k=60):
     return sorted(scores, key=scores.get, reverse=True)
 
 
-ACRONYM = r"[A-Z][\w-]*[A-Z0-9][\w-]*"
-INTRODUCES = r"\b(?:propos|present|introduc|develop|call|nam|term|dub)\w*\b"
-
-
-def paper_names(papers, extra):
-    """{name: paper id} of the methods that papers introduce: "POMO: ..." in the title, "we propose ... (LEHD)" in the abstract."""
-    everything = " ".join(papers.title + ". " + papers.abstract)
-    used_by = Counter(w for t in papers.title + " " + papers.abstract for w in set(re.findall(ACRONYM, t)))
-    in_title, in_abstract = {}, {}
-    for p in papers.itertuples():
-        m = re.match(r"([^:]{3,30}):\s", p.title)
-        if m and len(m[1].split()) <= 3 and re.search(ACRONYM, m[1]):
-            in_title.setdefault(m[1], set()).add(p.id)
-        for pattern in (rf"{INTRODUCES}[^.]{{0,200}}?\(({ACRONYM})\)", rf"{INTRODUCES}\s+(?:the |an? )?({ACRONYM})"):
-            for name in re.findall(pattern, p.abstract):
-                if used_by[name] <= 10:  # more than that is a common term such as PPO or MILP
-                    in_abstract.setdefault(name, set()).add(p.id)
-    names = {n: next(iter(ids)) for found in (in_abstract, in_title) for n, ids in found.items() if len(ids) == 1} | extra
-    # "pomo" also means POMO, but "goal" does not mean GOAL
-    ordinary = set(re.findall(r"\b[a-z][\w-]*", everything))
-    return names | {n.lower(): i for n, i in names.items() if not set(n.lower().split()) <= ordinary and n.lower() not in names}
-
-
 def build(review, cfg):
     chunks = pd.read_parquet(review / "local" / "chunks.parquet")
     model = SentenceTransformer(cfg["embedding_model"])
@@ -93,23 +69,19 @@ class Searcher:
         self.reranker = CrossEncoder(self.cfg["reranker"], max_length=512, model_kwargs={"dtype": "float16" if torch.cuda.is_available() else "float32"}) if self.cfg.get("reranker") else None
         self.bm25 = BM25([words(t) for t in self.chunks.text])
         self.papers = pd.read_parquet(review / "local" / "papers.parquet")
-        self.names = paper_names(self.papers, self.cfg.get("names") or {})
 
-    def without_names(self, question):
-        """Inside a paper its own name is on every page and hides the words that matter."""
-        for n in sorted(self.names, key=len, reverse=True):
-            question = re.sub(rf"(?<![\w-]){re.escape(n)}(?![\w-])", " ", question)
-        return question if words(question) else None
-
-    def named(self, question):
-        """Ids of the papers a question points to: by method name, full title, or "Kool et al. (2019)"."""
-        found = [i for n, i in self.names.items() if re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", question)]
-        asked = title_key(question)
-        found += [p.id for p in self.papers.itertuples() if len(p.title.split()) >= 4 and title_key(p.title) in asked]
-        for name, year in re.findall(r"([^\W\d_][\w-]+) et al\.?,? ?\(?(\d{4})?", question):
-            found += [p.id for p in self.papers.sort_values("cited_by_count", ascending=False).itertuples() if len(p.authors)
-                      and norm(p.authors[0].split()[-1]) == norm(name) and year in ("", str(p.year))][:1]
-        return list(dict.fromkeys(found))
+    def cited(self, question):
+        """Ids of the papers a question points to by full title, or by first author and year, or "Smith et al.". All matches, not a guess."""
+        asked, names = title_key(question), {norm(w) for w in re.findall(r"[^\W\d_][\w-]*", question) if w[0].isupper()}
+        et_al = {norm(w) for w in re.findall(r"([^\W\d_][\w-]*) et al", question)}
+        years = set(re.findall(r"\b\d{4}\b", question))
+        found = []
+        for p in self.papers.itertuples():
+            author = norm(p.authors[0].split()[-1]) if len(p.authors) else None
+            by_author = author in names and (str(p.year) in years or author in et_al and not years)
+            if by_author or len(p.title.split()) >= 4 and title_key(p.title) in asked:
+                found.append(p.id)
+        return found
 
     def dense(self, query, n, only=None):
         vector = self.model.encode([self.cfg["query_prefix"] + query], normalize_embeddings=True)
@@ -128,32 +100,35 @@ class Searcher:
         return self.chunks.iloc[fuse([m(query, n or self.cfg["candidates"], only) for m in methods])]
 
     def in_papers(self, query, ids, mode=None):
-        return self.rank(self.without_names(query) or query, mode, np.flatnonzero(self.chunks.paper_id.isin(ids)))
+        return self.rank(query, mode, np.flatnonzero(self.chunks.paper_id.isin(ids)))
 
     def top_papers(self, query, n, year_from=None, year_to=None):
-        """Ids of the n papers with the most relevant chunks, published in the given years."""
+        """Ids of the n papers whose abstracts fit best, published in the given years."""
         years = self.papers.set_index("id").year
         years = self.chunks.paper_id.map(years)
-        only = np.flatnonzero((years >= (year_from or 0)) & (years <= (year_to or 9999)))
+        only = np.flatnonzero((years >= (year_from or 0)) & (years <= (year_to or 9999)) & (self.chunks.section == "Abstract"))
         return list(self.rank(query, only=only, n=20 * n).paper_id.unique()[:n])
 
     def rerank(self, query, hits):
         if not self.reranker or hits.empty:
             return hits
-        hits = hits.head(self.cfg["candidates"])
-        return hits.iloc[np.argsort(-self.reranker.predict([(query, t) for t in hits.text], batch_size=16), kind="stable")]
+        new = hits if "score" not in hits else hits[hits.score.isna()]  # the others were scored for the same question before
+        hits = hits.assign(score=hits.get("score", pd.Series(index=hits.index, dtype=float)).combine_first(
+            pd.Series(self.reranker.predict([(query, t) for t in new.text], batch_size=16), index=new.index, dtype=float)))
+        return hits.sort_values("score", ascending=False, kind="stable")
 
     def search(self, query, mode=None, top_k=None):
-        """The best chunks: first from the papers the question names, then at most `max_per_paper` from each paper."""
-        top_k = top_k or self.cfg["top_k"]
-        hits = self.rerank(query, self.rank(query, mode))
-        hits = hits[hits.groupby("paper_id").cumcount() < self.cfg["max_per_paper"]]
-        if named := self.named(query):
-            share = self.cfg["from_named_papers"]
-            own = self.rerank(query, self.in_papers(query, named, mode))
-            own = own[own.groupby("paper_id").cumcount() < max(1, share // len(named))].head(share)
-            hits = pd.concat([own, hits[~hits.chunk_id.isin(own.chunk_id)]])
-        return hits.head(top_k)
+        """The best chunks, at most `max_per_paper` of each paper.
+
+        The paper of the best chunk and the papers the question cites are searched again on their own, for passages that
+        only stand out inside their paper."""
+        top_k, n = top_k or self.cfg["top_k"], self.cfg["candidates"]
+        hits = self.rerank(query, self.rank(query, mode).head(n))
+        again = list(dict.fromkeys([*self.cited(query), *hits.paper_id[:1]]))
+        if again:
+            own = pd.concat([self.in_papers(query, [id_], mode).head(max(5, n // len(again))) for id_ in again])
+            hits = self.rerank(query, pd.concat([hits, own[~own.chunk_id.isin(hits.chunk_id)]]))
+        return hits[hits.groupby("paper_id").cumcount() < self.cfg["max_per_paper"]].head(top_k)
 
 
 def main():
@@ -168,8 +143,8 @@ def main():
     if not args.question:
         return build(args.review, cfg)
     searcher = Searcher(args.review, cfg)
-    if named := searcher.named(args.question):
-        print(f"Papers named in the question: {', '.join(named)}")
+    if cited := searcher.cited(args.question):
+        print(f"Papers cited in the question: {', '.join(cited)}")
     for h in searcher.search(args.question, args.mode).itertuples():
         body = " ".join(h.text.split("\n", 1)[1].split())
         print(f"\n[{h.paper_id}] {h.section}{f', p. {h.page}' if h.page else ''}\n  {body if args.full else body[:500]}")

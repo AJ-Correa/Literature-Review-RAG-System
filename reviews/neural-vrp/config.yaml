@@ -1,10 +1,5 @@
 about: neural and reinforcement learning methods for vehicle routing problems (VRP, TSP) and combinatorial optimization  # helps the model understand your questions
 
-# When you ask for a number and the question matches no pattern of a line, the system asks you about it.
-ask_about:
-  problem type (TSP, CVRP, multi-task VRP, ...): 'TSP|VRP|routing|sales(man|person)|JSSP|job.?shop|knapsack|orienteering|pick.?up'
-  instance size (n=50, n=100, ...): '\bn ?= ?\d|(TSP|VRP)-?\d|\d+ ?-?(node|customer|cit)|(small|medium|large).(scale|size|instance)|(small|medium|large|all) (instance )?sizes?'
-
 # Literature search that extends seeds.csv (OpenAlex filter syntax, one request series per entry).
 search:
   from_year: 2015
@@ -30,41 +25,6 @@ search:
     # second version of a paper that is already in
     W2242814429, W2970846040, W7225552814, W4405849121, W4417511354]
 
-# First-pass tags: regexes over title + abstract (case-insensitive). A paper can have several tags.
-tags:
-  problem:
-    TSP: '\bA?TSP\b|travell?ing sales(man|person)'
-    CVRP: '\bCVRP\b|capacitated (vehicle|VRP)'
-    VRPTW: '\w*VRP\w*TW\b|routing problems? with (\w+ )?time.windows?'
-    MDVRP: '\bMD\w*VRP|multi.?depot'
-    PDP: '\bPDP|pick.?up.and.delivery|pick.?up.delivery'
-    EVRP: '\bE-?VRP|electric vehicle'
-    DVRP: '\bDVRP|dynamic ([\w-]+ ){0,4}(vehicle routing|VRP|travell?ing|pick.?up)|online vehicle routing'
-    SVRP: '\bSVRP|stochastic ([\w-]+ ){0,3}(vehicle routing|VRP|travell?ing|rout(e|ing)|requests?|demands?|travel times?|customers?)\b'
-    HVRP: 'heterogeneous (\w+ )?(vehicle|fleet|capacitated)'
-    multi-task VRP: 'multi.?task (\w+ )?(vehicle|VRP|routing)|cross.problem|(unified|foundation)[^.]{0,60}(VRP|rout(e|ing))'
-    JSSP: '\bF?JSS?P\b|job.?shop'
-    VRP: '\bVRPs?\b|vehicle.routing'
-  method:
-    RL: 'reinforcement learning|\bD?RL\b|policy gradient|\bREINFORCE\b|Q.learning|actor.critic'
-    # Attention is the wider tag: every Transformer uses it, pointer networks do too. The long tail skips "received attention".
-    Transformer: 'transformer|attention model|multi.?head|self.attention|\bPOMO\b'
-    Attention: 'transformer|pointer net|\bPOMO\b|(?<!received )(?<!significant )(?<!particular )(?<!much )(?<!more )(?<!less )(?<!growing )(?<!increasing )(?<!limited )(?<!great )(?<!considerable )(?<!little )(?<!substantial )(?<!of )(?<!massive )(?<!getting )(?<!meet )(?<!their )(?<!main )(?<!paid )(?<!research )attention(?!s? (to|due|from|because|in recent)\b)'
-    GNN: 'graph (neural|attention|convolution\w*|transformer)|\bG(NN|CN|AT)s?\b'
-    Pointer network: 'pointer net'
-    RNN: '\bLSTM\b|recurrent neural'
-    Diffusion: 'diffusion'
-    LLM: 'large language model|\bLLMs?\b'
-    Supervised/imitation: '\b(semi.|self.)?supervised|imitation learning|self.improve'
-    Preference optimization: 'preference.optimi|preference.based'
-    Multi-task learning: 'multi.?task|mixture.of.experts|foundation model'
-    Neural improvement: 'improvement heuristic|learn\w* (to )?(improve|search|2.opt)|neural.{0,20}(local|neighbou?rhood) search|iterative(ly)? (solv|refin|improv)'
-    # The next three count only in the title or where the authors say they use it, not as a baseline or background.
-    Local search: '^[^.]*(local search|2-opt|k-opt|neighbou?rhood search|Lin.Kernighan)|\b(we|paper|study|work|approach|method|algorithm|framework)\b[^.]{0,40}\b(propos|develop|present|introduc|design|combin|integrat|embed|hybrid|augment|enhanc|implement|employ|utili[sz]|incorporat|leverag)\w*[^.]{0,120}(local search|2-opt|k-opt|neighbou?rhood search|Lin.Kernighan)'
-    Metaheuristic: '^[^.]*(meta.?heuristic|genetic (algorithm|search)|tabu search|NSGA|swarm|simulated annealing|ant colony|particle swarm|memetic|evolutionary (algorithm|comput|search))|\b(we|paper|study|work|approach|method|algorithm|framework)\b[^.]{0,40}\b(propos|develop|present|introduc|design|combin|integrat|embed|hybrid|augment|enhanc|implement|employ|utili[sz]|incorporat|leverag)\w*[^.]{0,120}(meta.?heuristic|genetic (algorithm|search)|tabu search|NSGA|swarm|simulated annealing|ant colony|particle swarm|memetic|evolutionary (algorithm|comput|search))'
-    Exact: '^[^.]*(exact (algorithm|method|solver|approach)|branch.and.|column generation)|\b(we|paper|study|work|approach|method|algorithm|framework)\b[^.]{0,40}\b(propos|develop|present|introduc|design|combin|integrat|embed|hybrid|augment|enhanc|implement|employ|utili[sz]|incorporat|leverag)\w*[^.]{0,120}(exact (algorithm|method|solver|approach)|branch.and.|column generation)'
-    Survey: '^[^.]*(\bsurvey\b|\breview\b|state of the art classification|taxonomy)|\bthis (paper|article|work|study|review|survey)\b[^.]{0,60}\b(review|survey)'
-
 embedding_model: BAAI/bge-small-en-v1.5  # English only, reads at most 512 tokens
 
 # Tokens of the embedding model; size includes the "title | section" line put on top of each chunk.
@@ -76,15 +36,12 @@ retrieval:
   mode: hybrid          # dense, bm25 or hybrid
   top_k: 12             # chunks returned
   candidates: 50        # chunks each method proposes before they are combined
-  max_per_paper: 4      # so one paper cannot fill the whole answer
+  max_per_paper: 10     # so one paper cannot fill the whole answer
   reranker: BAAI/bge-reranker-v2-m3  # reorders the candidates by reading them with the question; about 1.5 GB of GPU memory. Delete the line to go without
-  from_named_papers: 10 # of top_k, kept for papers the question names ("POMO", a full title, "Kool et al. 2019")
-  # Names that a paper's own title and abstract do not give. Others are found automatically.
-  names:
-    Attention Model: kool2019attention
-    AM: kool2019attention
-    S2V-DQN: dai2017learning
   query_prefix: "Represent this sentence for searching relevant passages: "  # what bge models expect
+
+# Checks every sentence of an answer against its source, on the processor (1.7 GB of memory). Delete the line to go without
+verifier: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
 
 # Writes the answers. Runs on your computer with Ollama: ollama pull qwen3:8b
 llm:

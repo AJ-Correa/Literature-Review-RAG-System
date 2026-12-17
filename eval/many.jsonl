@@ -1,0 +1,10 @@
+{"kind": "many", "question": "Which papers train routing solvers without any labelled solutions, and how do they do it?"}
+{"kind": "many", "question": "How do neural routing solvers handle time windows or other constraints that make solutions infeasible?"}
+{"kind": "many", "question": "What are the main ways in which papers use large language models for routing problems?"}
+{"kind": "many", "question": "Which methods were tested on instances with more than 10,000 nodes?"}
+{"kind": "many", "question": "What is the typical optimality gap that learned solvers report on CVRP100?"}
+{"kind": "many", "question": "How has the choice of reinforcement learning algorithm for routing changed since 2018?"}
+{"kind": "many", "question": "Which baselines do papers on multi-task vehicle routing compare with most often?"}
+{"kind": "many", "question": "Do papers agree on whether learned solvers generalize to other instance distributions?"}
+{"kind": "many", "question": "What are common limitations that authors mention about neural solvers for electric vehicle routing?"}
+{"kind": "many", "question": "How long does it usually take to train a neural solver for the TSP?"}

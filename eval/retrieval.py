@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from scipy.stats import binomtest
 
 from litrag.search import Searcher
 
@@ -26,8 +27,16 @@ def rank(question, hits):
     return None
 
 
+def exact_interval(right, n):
+    """95% Clopper-Pearson interval of a share. A bootstrap would call 20 of 20 "100%-100%"."""
+    ci = binomtest(int(right), n).proportion_ci(method="exact")
+    return ci.low, ci.high
+
+
 def interval(values, n=10_000):
-    """95% bootstrap interval of the mean, over questions."""
+    """95% interval of a mean over questions: exact for yes/no scores, otherwise a bootstrap."""
+    if all(isinstance(v, bool) for v in values):
+        return exact_interval(sum(values), len(values))
     values = np.asarray(values, float)
     means = values[np.random.default_rng(0).integers(len(values), size=(n, len(values)))].mean(1)
     return np.percentile(means, [2.5, 97.5])

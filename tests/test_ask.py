@@ -11,14 +11,14 @@ CFG = {"attempts": 2}
 
 
 class FakeSearcher:
-    papers = pd.DataFrame({"id": ["p", "q", "r"], "title": ["P", "Q", "R"]})
+    papers = pd.DataFrame({"id": ["p", "q", "r"], "title": ["P", "Q", "R"], "year": 2020})
     texts = ["one", "two", "three"]
 
     def search(self, question):
         return pd.DataFrame({"paper_id": ["p", "q", "r"], "section": "Results", "text": self.texts})
 
-    def named(self, text):
-        return [id_ for name, id_ in {"POMO": "q", "AM": "p"}.items() if name in text]
+    def cited(self, text):
+        return []
 
 
 def run(*replies, question="?"):
@@ -44,13 +44,6 @@ def test_answers_with_bad_sources_are_retried_then_refused():
 
 def test_refusal_is_not_retried():
     assert run(said(found=False), said(("A.", [1]))) == (ask.REFUSAL, [], 1)
-
-
-def test_a_method_the_passages_never_mention_is_refused_without_asking_the_model():
-    text, sources, left = run(said(("A.", [1])), question="What does SISR do?")
-    assert "SISR" in text and not sources and left == 1
-    assert run(said(("A.", [1])), question="What does ONE do?")[1] == ["p"]
-    assert ask.missing_names("Large TSPs?", ["the TSP"]) == []
 
 
 def test_plan_drops_years_the_question_does_not_have():
@@ -81,14 +74,6 @@ def test_survey_keeps_only_findings_whose_quote_is_in_the_paper():
     assert "3 papers, 2 had" in note and "a uses n." in note and "b uses n." not in note
 
 
-def test_asks_only_about_details_the_question_leaves_open():
-    details = yaml.safe_load((Path(__file__).parents[1] / "reviews/neural-vrp/config.yaml").read_text(encoding="utf8"))["ask_about"]
-    for question, n in {"Average gaps of diffusion models?": 2, "Gaps on n=50 instances?": 1, "Gaps on CVRP?": 1, "Gaps on TSP100?": 0,
-                        "Gaps on n=50 VRP instances?": 0, "Gaps on large-scale CVRP?": 0, "Average gaps? (in general)": 0,
-                        "Average gap on CVRP with 1000 nodes?": 0}.items():
-        assert len(ask.missing_details(question, details)) == n, question
-
-
 def test_general_or_empty_reply_leaves_the_question_open():
     for reply, expected in {"In general": "Q? (in general)", "": "Q? (in general)", "CVRP, n=100": "Q? (CVRP, n=100)"}.items():
         assert ask.clarify("Q?", ["size"], read=lambda prompt: reply) == expected
@@ -112,7 +97,7 @@ def test_numbers_are_averaged_in_code_and_dropped_when_not_in_the_right_passage(
             return json.dumps({"fits": '"e"' not in prompt})
         if schema is ask.WHAT_IS_SCHEMA:
             method, size = meaning[prompt.split("What is the number ")[1].split("%")[0]]
-            return json.dumps({"method": method, "metric": "Optimality gap", "instance_size": size, "covers": "all"})
+            return json.dumps({"method": method, "metric": "Optimality gap", "conditions": size, "covers": "all"})
         id_ = prompt.split('paper: "')[1][0]
         return json.dumps({"relevant": True, "results": [{"method": id_.upper(), "conditions": "n=50", "numbers": given[id_]}]})
     p = {"question": "Gap at n=50?", "topic": "t", "detail": "d", "value": "average gap (%)", "methods": "solvers", "year_from": None, "year_to": None}
@@ -127,45 +112,57 @@ def test_the_measured_word_ignores_the_unit():
 
 
 def test_values_reads_every_way_of_writing_a_number():
-    assert list(ask.values("LR 10−4, then 3 × 10−4, 1e-3, 0.32% of 1,000 on CVRP100 with 12.5.")) == [1e-4, 3e-4, 1e-3, 0.32, 1000, 12.5]
-    assert list(ask.values("3 × 10⁻⁴ on 50-node instances, pages 7-14")) == [3e-4, 50]
+    for text, expected in {
+            "LR 10−4, then 3 × 10−4, 1e-3, 0.32% of 1,000 on CVRP100 with 12.5.": [1e-4, 3e-4, 1e-3, 0.32, 1000, 12.5],
+            "3 × 10⁻⁴ on 50-node instances, pages 7-14": [3e-4, 50, 7, 14],
+            "-3.90%, OR .85 (0.7–0.9), p 0,05": [-3.9, 0.85, 0.7, 0.9, 0.05],
+            "10–20 patients, 1990-2000, 12\u202f345 people": [10, 20, 1990, 2000, 12345],
+            "TSP-100 and COVID-19": []}.items():
+        assert list(ask.values(text)) == expected, text
 
 
-def test_a_number_of_another_method_is_retried_and_then_marked():
+def answer_with(texts, replies, meaning=lambda passage: "x", fits=lambda prompt: True, question="?", sections="Results"):
     class Searcher(FakeSearcher):
-        texts = ["AM gap 1.67%", "POMO gap 0.32%", "three"]
+        def search(self, question):
+            return pd.DataFrame({"paper_id": ["p", "q", "r"][:len(texts)], "section": sections, "text": texts})
+    replies = list(replies)
 
-    def llm_with(replies):
-        def llm(cfg, prompt, schema=None):
-            if schema is ask.MEANING_SCHEMA:
-                return json.dumps({"method": "AM" if "AM gap" in prompt else "POMO", "metric": "gap", "setting": ""})
-            return json.dumps({"conflict": "", "fits": True}) if schema is ask.ANSWERS_SCHEMA else replies.pop(0)
-        return llm
-    wrong, absent = said(("The gap is 1.67%.", [1])), said(("The gap is 0.5%.", [2]))
-    right = said(("The gap is 0.32%.", [1]))  # passage 1 now, because the misleading one was removed
+    def llm(cfg, prompt, schema=None):
+        if schema is ask.MEANING_SCHEMA:
+            return json.dumps({"method": meaning(prompt), "metric": "gap", "setting": ""})
+        return json.dumps({"conflict": "", "fits": fits(prompt)}) if schema is ask.ANSWERS_SCHEMA else replies.pop(0)
+    return ask.answer(question, Searcher(), CFG, llm)[0]
+
+
+def test_a_number_with_another_meaning_is_retried_then_marked_or_left_out():
     def reply(*replies):
-        return ask.answer("Gap of POMO?", Searcher(), CFG, llm_with(list(replies)))[0]
+        return answer_with(["AM gap 1.67%", "POMO gap 0.32%", "three"], replies, question="Gap of POMO?",
+                           meaning=lambda prompt: "AM" if "AM gap" in prompt else "POMO", fits=lambda prompt: "method: POMO" in prompt)
+    wrong, right = said(("The gap is 1.67%.", [1])), said(("The gap is 0.32%.", [1]))
     assert reply(wrong, right) == "The gap is 0.32%. [1]"
     assert reply(said(("The gap is 0.32%.", [3]))) == "The gap is 0.32%. [1][2]"  # the passage that has it is added
     assert reply(wrong, said(found=False)) == ask.REFUSAL
-    assert "NOT CONFIRMED" in reply(wrong, wrong) and "1.67 is not in the passages" in reply(wrong, wrong)
-    assert "0.5 is not in the passages" in reply(absent, absent)
+    absent = said(("The gap is 0.5%.", [1]))
+    assert "NOT CONFIRMED" in reply(absent) and "0.5 is not in the passages" in reply(absent)
     both = reply(said(("The gap is 0.32%.", [2]), ("The gap is 1.67%.", [1])))
     assert both.startswith("The gap is 0.32%. [1]\n\nLeft out") and "1.67 seems to be: gap, AM" in both
 
 
-def test_doubtful_numbers_from_other_papers_are_refused():
-    class Searcher(FakeSearcher):
-        texts = ["AM gap 1.67%", "AM gap 1.5%", "POMO"]
+def test_numbers_that_look_like_years_are_checked():
+    assert "2000 is not in the passages" in answer_with(["Training took 100 epochs."], [said(("It took 2000 epochs.", [1]))])
+    assert answer_with(["We studied it."], [said(("The 2020 study did it.", [1]))]) == "The 2020 study did it. [1]"  # the year of the paper
 
-        def named(self, text):
-            return [id_ for name, id_ in {"POMO": "r", "AM": "p"}.items() if name in text]
 
-    def llm(cfg, prompt, schema=None):
-        if schema is ask.MEANING_SCHEMA:
-            return json.dumps({"method": "AM", "metric": "gap", "setting": ""})
-        return said(("The gap is 1.67%.", [1])) if "1.67" in prompt else said(("The gap is 1.5%.", [1]))
-    assert ask.answer("Gap of POMO?", Searcher(), CFG, llm) == (f"{ask.REFUSAL} (The numbers found belong to other papers.)", [])
+TABLE = "T | Table 1\nTable 1: Results.\nDrug A | Men Rate: 5% | Women Rate: 7%\nDrug B | Men Rate: 9% | Women Rate: 8%"
+
+
+def test_a_clear_table_value_is_accepted_and_a_vague_question_lists_the_others():
+    clear = answer_with([TABLE], [said(("It is 7%.", [1]))], question="Rate of drug A in women?", sections="Table 1")
+    assert clear == "It is 7%. [1]"
+    vague = answer_with([TABLE], [said(("It is 7%.", [1]))], question="Rate of drug A?", sections="Table 1")
+    assert "fits several values" in vague and "Men Rate: 5% (p)" in vague and "Women Rate: 7% (p)" in vague and "9%" not in vague
+    other = answer_with([TABLE], [said(("It is 9%.", [1]))], question="Rate of drug A in women?", sections="Table 1", fits=lambda prompt: False)
+    assert other == ask.REFUSAL
 
 
 def test_a_prompt_that_is_too_long_is_shortened():
@@ -181,3 +178,16 @@ def test_numbers_from_table_rows_are_recognised():
     def found(number, section):
         return ask.in_table(number, SimpleNamespace(section=section, text=text))
     assert found("0.94", "Results") and not found("2.88", "Results") and not found("0.94", "Table 1")  # exact tables are safe
+
+
+def test_each_sentence_shows_its_evidence_with_the_source_number_of_the_answer():
+    from litrag.verify import Check
+    hits = [SimpleNamespace(text="A | s\nx"), SimpleNamespace(text="B | s\nAspirin helps.")]
+    verifier = SimpleNamespace(check=lambda q, s, passages: Check("verified", 1.0, 1, "Aspirin helps.") if "helps" in s else Check("not verified", 0.1, 1, "x"))
+    text = ask.evidence("?", [("It helps.", [2]), ("It cures.", [1])], hits, verifier)
+    assert '1. supported by [1] "Aspirin helps."' in text and '2. NOT VERIFIED, closest is [2] "x"' in text
+
+
+def test_a_quote_must_have_the_same_numbers():
+    assert ask.plain("a gap of 1.5 %") != ask.plain("a gap of 15%") and ask.plain("-3 to 5") != ask.plain("3 to 5")
+    assert ask.plain("vari- ants, of 2") == ask.plain("variants of 2")

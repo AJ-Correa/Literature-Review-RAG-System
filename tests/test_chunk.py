@@ -34,6 +34,20 @@ def test_sections_skip_lists_acknowledgements_and_references():
     assert not any("Kool" in text[s:e] for _, s, e in chunk.sections(text))
 
 
+def test_addresses_contents_and_equations_are_no_headings_and_numbered_references_end_the_text():
+    text = """1 University of Somewhere, Some City
+2 Institute of History, jane@example.org
+1 Introduction . . . . . . . 3
+1 Introduction
+Trade grew.
+2 The total is x = a + b + more
+2 Sources
+Letters.
+3. References
+Smith, J. A history of trade."""
+    assert names(text) == ["", "1 Introduction", "2 Sources"]
+
+
 def test_appendix_is_not_confused_with_references():
     refs = 'References\nA. Laterre, and T. Barrett, "Title"\nA Survey of routing networks\n'
     assert chunk.appendix_start(refs + "B. Dietrich, and M. Udell\n") is None

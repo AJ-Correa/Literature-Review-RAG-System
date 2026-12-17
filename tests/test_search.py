@@ -26,9 +26,8 @@ def test_fuse_prefers_items_found_by_both():
 @pytest.fixture
 def searcher():
     s = search.Searcher.__new__(search.Searcher)  # without loading the model
-    s.cfg = {"mode": "hybrid", "top_k": 3, "candidates": 10, "max_per_paper": 2, "from_named_papers": 2}
-    s.names = {}
-    s.named = lambda question: []
+    s.cfg = {"mode": "hybrid", "top_k": 3, "candidates": 10, "max_per_paper": 2}
+    s.cited = lambda question: []
     s.reranker = None
     s.chunks = pd.DataFrame({"chunk_id": list("abcd"), "paper_id": ["p", "p", "p", "q"], "text": [
         "depot depot depot", "depot depot route", "depot route time", "attention depot model"]})
@@ -46,10 +45,11 @@ def test_bm25_returns_nothing_when_no_word_matches(searcher):
     assert list(searcher.search("attention", mode="bm25").paper_id) == ["q"]
 
 
-def test_named_paper_comes_first(searcher):
-    searcher.named = lambda question: ["q"]
-    for mode in ("dense", "hybrid"):
-        assert list(searcher.search("depot", mode=mode).paper_id) == ["q", "p", "p"]
+def test_passages_of_a_cited_paper_join_the_candidates(searcher):
+    searcher.cfg |= {"candidates": 1}
+    assert "q" not in list(searcher.search("depot", mode="dense").paper_id)
+    searcher.cited = lambda question: ["q"]
+    assert "q" in list(searcher.search("depot", mode="dense").paper_id)
 
 
 def test_reranker_decides_the_order(searcher):
@@ -60,19 +60,16 @@ def test_reranker_decides_the_order(searcher):
     assert list(searcher.search("depot", mode="dense").chunk_id) == ["d", "a", "b"]
 
 
-def test_papers_are_found_by_name_title_and_author():
+def test_papers_are_found_by_title_and_author():
     s = search.Searcher.__new__(search.Searcher)
     s.papers = pd.DataFrame([
-        ("a", "POMO: Policy Optimization with Multiple Optima", "", 2020, ["Y. Kwon"], 9),
-        ("b", "Heavy decoders generalize very well", "We propose a Light Encoder and Heavy Decoder (LEHD) model.", 2023, ["F. Luo"], 5),
-        ("c", "GOAL: a generalist agent", "Our goal is one model. We train it with PPO.", 2025, ["D. Drakulic"], 1),
-        ("d", "Attention, learn to solve routing problems!", "", 2019, ["Wouter Kool"], 99),
-        ("e", "Deep policy dynamic programming", "", 2022, ["Wouter Kool"], 50),
-    ], columns=["id", "title", "abstract", "year", "authors", "cited_by_count"])
-    s.names = search.paper_names(s.papers, {"Attention Model": "d"})
-    for question, ids in {"How does pomo train?": ["a"], "LEHD or POMO?": ["b", "a"], "What is the goal of routing?": [], "What is GOAL?": ["c"],
-                          "Layers in the Attention Model?": ["d"], "What did Kool et al. do?": ["d"], "Kool et al. (2022)?": ["e"],
-                          "Who wrote Attention, learn to solve routing problems?": ["d"], "POMO-like methods": []}.items():
-        assert sorted(s.named(question)) == sorted(ids), question
-    assert s.without_names("What loss does POMO use?").split() == "What loss does use?".split()
-    assert s.without_names("POMO?") is None
+        ("a", "Aspirin and the risk of stroke", 2020, ["Y. Wang"]),
+        ("b", "Letters of the silk merchants", 2020, ["L. Wang"]),
+        ("c", "Attention, learn to solve routing problems!", 2019, ["Wouter Kool"]),
+        ("d", "Deep policy dynamic programming", 2022, ["Wouter Kool"]),
+        ("e", "A long way", 2021, ["Ann Long"]),
+    ], columns=["id", "title", "year", "authors"])
+    for question, ids in {"What did Wang et al. (2020) find?": ["a", "b"],  # all matches, not a guess
+                          "What did Kool et al. do?": ["c", "d"], "Kool 2022?": ["d"], "Smith and Kool (2019)?": ["c"],
+                          "Who wrote attention, learn to solve routing problems?": ["c"], "How long did it take in 2021?": []}.items():
+        assert s.cited(question) == ids, question
