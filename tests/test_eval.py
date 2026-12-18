@@ -120,3 +120,11 @@ def test_only_percent_and_time_need_their_unit():
     assert answers.score(q, "It trains on 120,000 problem instances. [1]")["outcome"] == "right"
     q = {"type": "fact", "question": "How large is the gap?", "numbers": [5], "unit": "%"}
     assert answers.score(q, "The gap is 5 h. [1]")["outcome"] != "right"
+
+
+def test_errors_places_and_more_digits_are_no_contradiction():
+    q = {"type": "table", "question": "How large is the gap?", "numbers": ["2.99"], "unit": "%"}
+    for text in ("The gap is 2.99% ± 0.4% (Table 8).", "The gap is 2.993%, rounded to 2.99%."):
+        assert answers.score(q, text)["outcome"] == "right"
+    assert answers.score(q, "The gap is 2.99% or 3.1%.")["outcome"] == "conflicting"
+    assert answers.score(q | {"numbers": ["3.8"]}, "The gap is 3.84%.")["outcome"] == "wrong"

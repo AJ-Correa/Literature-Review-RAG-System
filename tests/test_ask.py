@@ -23,6 +23,9 @@ class FakeSearcher:
     def introduced(self, question):
         return {}
 
+    def with_headers(self, hits):
+        return hits
+
 
 def run(*replies, question="?"):
     replies = list(replies)

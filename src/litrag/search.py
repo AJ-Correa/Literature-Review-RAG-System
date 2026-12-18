@@ -116,6 +116,19 @@ class Searcher:
                 found.append(p.id)
         return found
 
+    def with_headers(self, hits):
+        """Passages of mostly numbers are tables from PDF text. They get the passage before them, which often has their column names."""
+        def text(hit):
+            words = hit.text.split("\n", 1)[-1].split()
+            if hit.section.startswith("Table") or 4 * sum(any(c.isdigit() for c in w) for w in words) < len(words):
+                return hit.text
+            before = self.chunks[(self.chunks.paper_id == hit.paper_id) & (self.chunks.index == hit.Index - 1) & (self.chunks.page > 0)]
+            if before.empty or before.section.iloc[0] != hit.section:
+                return hit.text
+            head, body = hit.text.split("\n", 1)
+            return f"{head}\n{before.text.iloc[0].split(chr(10), 1)[1]}\n{body}"
+        return hits.assign(text=[text(h) for h in hits.itertuples()])
+
     def introduced(self, question):
         """{name in the question: ids of the papers that other papers cite for it}, the longest names only."""
         asked, found = re.findall(r"[\w+-]+", question.lower()), {}

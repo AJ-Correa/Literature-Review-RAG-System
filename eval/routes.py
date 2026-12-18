@@ -1,4 +1,4 @@
-"""Two choices the system makes before it answers: one paper or many, and whether to ask what is meant.
+"""Two choices the system makes before it answers: one paper or many, and whether to say that a question fits several values.
 
     python eval/routes.py reviews/neural-vrp --many eval/many.jsonl --vague eval/vague.jsonl --clear eval/dev.jsonl
 
@@ -35,7 +35,7 @@ def main():
         questions = [json.loads(x)["question"] for x in getattr(args, kind).read_text(encoding="utf8").splitlines() if x]
         plans = [(ask.plan(q, [], cfg["about"], cfg["llm"]) or {"kind": "one"})["kind"] for q in questions]
         routes[kind] = [p == ("many" if kind == "many" else "one") for p in plans]
-        asks[kind] = [bool(ask.alternatives(q, list(searcher.search(q).itertuples()))) for q in questions] if kind != "many" else []
+        asks[kind] = ["fits several values" in ask.answer(q, searcher, cfg["llm"])[0] for q in questions] if kind != "many" else []
         for q, right, asked in zip(questions, routes[kind], asks[kind] or routes[kind]):
             if not right or kind != "many" and asked != (kind == "vague"):
                 print(f"  {kind}: {'wrong route' if not right else 'asks back' if asked else 'does not ask'}: {q}")

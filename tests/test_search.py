@@ -92,3 +92,11 @@ def test_the_table_with_the_best_cell_keeps_a_place(searcher):
     searcher.cfg |= {"top_k": 2, "max_per_paper": 2}
     assert "c" in list(searcher.search("How many deaths with aspirin in 7,000 patients?", mode="dense").chunk_id)
     assert "c" not in list(searcher.search("Who led the project?", mode="dense").chunk_id)
+
+
+def test_a_piece_of_a_pdf_table_gets_the_text_before_it():
+    s = object.__new__(search.Searcher)
+    s.chunks = pd.DataFrame({"paper_id": ["p", "p", "q"], "page": 3, "section": "Results",
+                             "text": ["P | Results\nDrug Deaths Days", "P | Results\nA 4 30\nB 7 12", "Q | Results\n5 6 7"]})
+    texts = list(s.with_headers(s.chunks).text)
+    assert texts == ["P | Results\nDrug Deaths Days", "P | Results\nDrug Deaths Days\nA 4 30\nB 7 12", "Q | Results\n5 6 7"]

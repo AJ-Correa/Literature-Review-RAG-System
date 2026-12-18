@@ -104,10 +104,10 @@ def in_tables(question, sentence, passages):
 
     _, row, column, value, own, has = best
     known = heads[best[0]] | own | in_title
-    sizes = {t for t in terms(re.sub(r"(?<![\w.])\d[\d.,]*", " ", sentence)) if t[0].isdigit()}  # 5000 in "Random5000"
+    sizes = {t for t in terms(re.sub(r"(?<![\w.])\d[\d.,]*", " ", sentence)) if t[0].isdecimal()}  # 5000 in "Random5000"
     unexplained = [n for n in claimed if n not in has and f"{n:g}" not in known] or sizes - known
     said = f"{question} {sentence}"
-    stated = numbers(said) | {float(t) for t in terms(said) if t[0].isdigit()}  # also 100 in "TSP100"
+    stated = numbers(said) | {float(t) for t in terms(said) if t.isdecimal()}  # also 100 in "TSP100"
     conditions = values(re.sub(REFERENCE, " ", f"{row} {column}"))  # "N 100 | s=1000" is about 100 nodes
     if any(not any(abs(n - s) < 1e-9 for s in stated) for n in conditions) or unexplained or bool(NEGATION.search(sentence)) != bool(NEGATION.search(f"{row} {column}")) or any(map(rival, found)):
         return None

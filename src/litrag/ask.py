@@ -292,7 +292,7 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
 
     When nothing in an answer can be confirmed, the model looks again at the best passages only: many passages can hide the
     right one. The answer with the larger confirmed share is kept."""
-    hits = hits or list(searcher.search(question).itertuples())
+    hits = hits or list(searcher.with_headers(searcher.search(question)).itertuples())
     others, best, refusal = alternatives(question, hits), None, REFUSAL
     names = "".join(f'\n\nOther papers cite {" and ".join(ids)} for "{name}".' for name, ids in searcher.introduced(question).items() if {h.paper_id for h in hits} & {*ids})
     size = len(hits)
@@ -326,7 +326,9 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
         text += "\n\nThese values come from different papers, which can differ in their tests:" + "".join(f"\n  - {v}" for v in several)
     if absent:
         text += "\n\nNOT CONFIRMED, check the source before you use this:" + "".join(f"\n  - {n} is not in the passages" for n in absent)
-    if others:
+    given = set(values(question))
+    said = {v for s, _ in sentences for v in values(s)} - given
+    if any(said & set(values(o.rsplit(" (", 1)[0].rsplit(": ", 1)[-1])) for o in others):  # the answer is only one of them
         text += "\n\nYour question fits several values in the tables, so check which one you mean:" + "".join(f"\n  - {o}" for o in others)
     return text, sources
 

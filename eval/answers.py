@@ -77,16 +77,21 @@ def score_numbers(q, said):
     wanted, (kind, factor) = [float(str(n).replace("−", "-").replace(",", "")) for n in q["numbers"]], normal_unit(q.get("unit"))
     if kind not in ("%", "time"):  # "120,000 problem instances" also counts the instances
         kind, factor = "", 1
+    said = re.sub(r"(?i)±\s*\d[\d.]*\s*%?|\b(?:tables?|fig(?:ure)?s?\.?|sections?)\s+[A-Z]?\.?\d+(?:\.\d+)*", " ", said)  # errors and places
+    places = [len(str(n).partition(".")[2]) for n in q["numbers"]]
+
+    def match(value, want, digits):  # 2.993 is 2.99 with more digits
+        return same(value, want) or digits >= 2 and same(round(value, digits), want)
     asked = [v for v, _, _ in said_numbers(q["question"])] + [float(n) for n in re.findall(r"\d+(?:\.\d+)?", q["question"].replace(",", ""))]
     allowed = asked + [float(n) for n in q.get("also", [])]
     right, bare, others, right_units = set(), set(), [], set()
     for value, unit, written in said_numbers(said):
         its_kind, its_factor = normal_unit(unit)
         if kind and its_kind == kind:
-            hits = [w for w in wanted if same(value * its_factor, w * factor)]
+            hits = [w for w, d in zip(wanted, places) if same(value * its_factor, w * factor) or its_factor == factor and match(value, w, d)]
             right |= set(hits)
         else:
-            hits = [w for w in wanted if same(value, w)] if not kind or not its_kind else []
+            hits = [w for w, d in zip(wanted, places) if match(value, w, d)] if not kind or not its_kind else []
             (bare if kind else right).update(hits)
         if hits:
             right_units.add(its_kind)

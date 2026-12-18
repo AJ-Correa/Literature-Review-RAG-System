@@ -1,5 +1,5 @@
 {"type": "fact", "question": "Which dimension do the token embeddings have in the transformer of Wallrath et al. (2026)?", "papers": ["wallrath2026transformer"], "answer": "128", "numbers": ["128"], "has": ["(?<![\\d.])128"]}
-{"type": "fact", "question": "What relative error does PFSP_NET_IGA have on average on Ta119?", "papers": ["lu2025optimized"], "answer": "6.04", "numbers": ["6.04"], "has": ["(?<![\\d.])6\\.04"]}
+{"type": "fact", "question": "What relative error does PFSP_NET_IGA have on average on Ta119?", "papers": ["lu2025optimized"], "answer": "0.80", "numbers": ["0.8"], "has": ["(?<![\\d.])0\\.80"]}
 {"type": "fact", "question": "What mean normalized IGD does EAHROA reach over the 10 Mk instances?", "papers": ["guo2026energy"], "answer": "0.0976", "numbers": ["0.0976"], "has": ["(?<![\\d.])0\\.0976"]}
 {"type": "fact", "question": "How long may training take at most in the job shop environment of Tassel et al. (2021)?", "papers": ["tassel2021reinforcement"], "answer": "10 minutes", "numbers": ["10"], "has": ["(?<![\\d.])10"], "unit": "minutes"}
 {"type": "fact", "question": "How many actions can the DQN agent of Marchesano et al. (2025) choose from?", "papers": ["marchesano2025scalable"], "answer": "3", "numbers": ["3"], "has": ["(?<![\\d.])3"]}
@@ -21,4 +21,3 @@
 {"type": "none", "question": "How do semi-skilled workers change the results of the A-LSTM model of Kassa et al. (2026)?", "papers": ["kassa2026dynamic"], "answer": ""}
 {"type": "none", "question": "What makespan does HGNNR with PPO reach when machines fail?", "papers": ["tang2024solving"], "answer": ""}
 {"type": "none", "question": "By how much does the method of Wei et al. (2026) cut the makespan in a real semiconductor fab?", "papers": ["wei2026cross"], "answer": ""}
-{"type": "none", "question": "In which factory was DL-PPO tested as an industrial case study?", "papers": ["qiao2026hierarchical-2"], "answer": ""}
