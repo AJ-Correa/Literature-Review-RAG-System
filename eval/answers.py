@@ -179,8 +179,10 @@ def main():
     ap.add_argument("questions", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--rescore", action="store_true", help="score the saved answers, whatever version made them, and change nothing")
+    ap.add_argument("--llm", choices=["local", "claude"], help="default: the one in config.yaml")
     args = ap.parse_args()
     cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
+    cfg["llm"]["use"] = args.llm or cfg["llm"]["use"]
     questions = [json.loads(x) for x in args.questions.read_text(encoding="utf8").splitlines() if x]
     if bad := [q["question"] for q in questions if q.get("type") != "none" and not q.get("numbers") and not q.get("says")]:
         raise SystemExit(f"{len(bad)} questions have nothing to score, such as: {bad[0]}")

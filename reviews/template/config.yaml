@@ -36,11 +36,17 @@ retrieval:
 # Checks every sentence of an answer against its source, on the processor (1.7 GB of memory). Delete the line to go without
 verifier: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
 
-# Writes the answers. Runs on your computer with Ollama: ollama pull qwen3:8b
+# Writes the answers. local: free, on your computer, with Ollama (ollama pull qwen3:8b). claude: better, through the Claude Code
+# that you installed and signed in to; it counts towards your plan or API key, and sends the passages it reads to Anthropic
 llm:
-  url: http://localhost:11434
-  model: qwen3:8b
-  context: 8192         # tokens; must hold all passages and the answer. 8192 fits a GPU with 8 GB
-  max_answer: 800       # tokens
+  use: local
+  local:
+    url: http://localhost:11434
+    model: qwen3:8b
+    context: 8192       # tokens; must hold all passages and the answer. 8192 fits a GPU with 8 GB
+    max_answer: 800     # tokens
+  claude:
+    model: claude-haiku-5-5
+    effort: medium      # low, medium, high: how long it thinks
   attempts: 2           # tries before refusing, when an answer cites something that was not retrieved
   survey_papers: 40     # papers read one by one for questions about many papers; more takes longer

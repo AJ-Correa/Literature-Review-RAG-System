@@ -24,6 +24,7 @@ PROMPT = """You answer questions about research papers, using only the numbered 
 
 - Write the answer as one to six full sentences that a reader understands without seeing the passages. Give exact values when the passages have them.
 - With each sentence, list the numbers of the passages that state it.
+- Give only what the question asks for. Leave out other values, other methods and background.
 - If the question asks which papers do something, write one sentence per paper, starting with its authors or what it calls its own work, and leave out papers that only mention it.
 - A passage tells what its own paper does, unless it says otherwise. Do not mix up papers.
 - If the passages do not answer the question, set "found" to false. Never use outside knowledge and never guess.
@@ -151,6 +152,33 @@ class TooLong(ValueError):
 
 
 def ask_llm(cfg, prompt, schema=SCHEMA):
+    return {"local": ask_local, "claude": ask_claude}[cfg["use"]](cfg | cfg[cfg["use"]], prompt, schema)
+
+
+def ask_claude(cfg, prompt, schema):
+    """Asks Claude through the Claude Code that is installed and signed in on this computer. No tools, no settings, nothing kept."""
+    import asyncio
+
+    from claude_agent_sdk import ClaudeAgentOptions, ClaudeSDKError, ResultMessage, query
+
+    async def run():
+        options = ClaudeAgentOptions(
+            model=cfg["model"], effort=cfg["effort"], output_format={"type": "json_schema", "schema": schema}, tools=[], setting_sources=[],
+            strict_mcp_config=True, system_prompt="Answer exactly as the user message asks.", extra_args={"no-session-persistence": None})
+        async for message in query(prompt=prompt, options=options):
+            if isinstance(message, ResultMessage):
+                result = message
+        return result
+    try:
+        result = asyncio.run(run())
+    except ClaudeSDKError as e:
+        raise SystemExit(f"Claude error: {e}. Is Claude Code signed in, and is your plan's limit reached?")
+    if result.is_error and result.subtype == "success":  # a limit or a lost connection, not a bad answer
+        raise SystemExit(f"Claude error: {result.result}")
+    return json.dumps(result.structured_output, ensure_ascii=False) if result.structured_output is not None else ""
+
+
+def ask_local(cfg, prompt, schema):
     r = requests.post(f"{cfg['url']}/api/chat", timeout=600, json={
         "model": cfg["model"], "stream": False, "think": False, "format": schema,
         "truncate": False,  # by default Ollama silently cuts a prompt that is too long
@@ -257,48 +285,56 @@ def alternatives(question, hits):
 def doubts(question, sentences, hits, searcher, cfg, llm):
     """[(sentence, cited, {why a number in it is not trusted: the passages that mislead}, numbers that need a look at the source)].
 
-    A number is not trusted when the passages do not have it, or when it means something else there.
-    When only a passage that was not cited confirms it, that passage is added to the sources of the sentence."""
+    Every number must be in the passages, and one number of each sentence must answer the question. The others may be extra
+    detail, such as the year of a study. When only a passage that was not cited has a number, it is added to the sources."""
     in_question, papers = set(values(question)), searcher.papers.set_index("id")
     ranked = ranked_cells(question, hits)
-    fitting = {(i, v) for _, i, _, _, value in leaders(question, hits, ranked) for v in values(value)}
+    fitting = {(i, abs(v)) for _, i, _, _, value in leaders(question, hits, ranked) for v in values(value)}
+
+    def answers(value, c):
+        """(whether the number answers the question in passage c, what it seems to be instead)."""
+        hit, there = hits[c - 1], among(value, values(hits[c - 1].text))
+        if (c, abs(value)) in fitting:  # the names of its row and column fit the question best
+            return True, None
+        # in an exact table the names tell what a number is, elsewhere the model has to read it
+        known = [{"method": row, "metric": column, "setting": hit.text.split("\n")[1]} for _, i, row, column, text in ranked
+                 if i == c and among(value, values(text))][:3]
+        try:
+            for m in known or [json.loads(llm(cfg, MEANING.format(title=papers.title[hit.paper_id], passage=hit.text, number=there), MEANING_SCHEMA))]:
+                if json.loads(llm(cfg, ANSWERS.format(question=question, title=papers.title[hit.paper_id], **m), ANSWERS_SCHEMA))["fits"]:
+                    return True, None
+            return False, f"seems to be: {m['metric']}, {m['method']}, {m['setting'] or 'setting not given'}"
+        except (ValueError, KeyError, TypeError):
+            return False, "could not be checked"
     out = []
     for sentence, cited in sentences:
-        wrong, look = {}, []
+        wrong, look, places = {}, [], {}
         for value, written in values(sentence).items():
             if value in in_question or value in {float(papers.year[hits[c - 1].paper_id]) for c in cited}:
                 continue
-            reasons, misleading = [], []
             has = [c for c in range(1, len(hits) + 1) if among(value, values(hits[c - 1].text))]
-            has = sorted([c for c in has if c in cited] or has, key=lambda c: in_table(among(value, values(hits[c - 1].text)), hits[c - 1]))
-            for c in has:  # sentences before tables
-                hit, there = hits[c - 1], among(value, values(hits[c - 1].text))
-                misleading.append(hit)
-                if (c, value) in fitting or (c, -value) in fitting:  # the names of its row and column fit the question best
-                    if c not in cited:
-                        cited.append(c)
+            if not has:
+                wrong[f"{written} is not in the passages"] = []
+            # sentences before tables
+            places[value, written] = sorted([c for c in has if c in cited] or has, key=lambda c: in_table(among(value, values(hits[c - 1].text)), hits[c - 1]))
+        reasons = {}
+        for (value, written), has in sorted(places.items(), key=lambda p: not any((c, abs(p[0][0])) in fitting for c in p[1])):  # the likely ones first
+            for c in has:
+                right, why = answers(value, c)
+                if right:
+                    cited += [c] * (c not in cited)
+                    if in_table(among(value, values(hits[c - 1].text)), hits[c - 1]) and (c, abs(value)) not in fitting:
+                        look.append(written)
                     break
-                # in an exact table the names tell what a number is, elsewhere the model has to read it
-                known = [{"method": row, "metric": column, "setting": hit.text.split("\n")[1]} for _, i, row, column, text in ranked
-                         if i == c and among(value, values(text))][:3]
-                try:
-                    for m in known or [json.loads(llm(cfg, MEANING.format(title=papers.title[hit.paper_id], passage=hit.text, number=there), MEANING_SCHEMA))]:
-                        if json.loads(llm(cfg, ANSWERS.format(question=question, title=papers.title[hit.paper_id], **m), ANSWERS_SCHEMA))["fits"]:
-                            break
-                        reasons.append(f"{written} seems to be: {m['metric']}, {m['method']}, {m['setting'] or 'setting not given'}")
-                    else:
-                        continue
-                except (ValueError, KeyError, TypeError):
-                    reasons.append(f"{written} could not be checked")
-                    continue
-                if known or in_table(there, hit):
-                    look.append(written)
-                if c not in cited:
-                    cited.append(c)
-                break
+                reasons.setdefault(f"{written} {why}", []).append(hits[c - 1])
             else:
-                wrong[reasons[0] if reasons else f"{written} is not in the passages"] = misleading
-        out.append((sentence, cited, wrong, look))
+                continue
+            reasons = {}
+            cited += [has[0] for has in places.values() if has and not set(has) & {*cited}]
+            break
+        if reasons and not wrong:
+            wrong = {next(iter(reasons)): [h for misleading in reasons.values() for h in misleading]}
+        out.append((sentence, list(dict.fromkeys(cited)), wrong, look))
     return out
 
 
@@ -579,8 +615,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("review", type=Path, help="folder with a search index")
     ap.add_argument("question", nargs="?", help="leave out to ask several questions in a row")
+    ap.add_argument("--llm", choices=["local", "claude"], help="default: the one in config.yaml")
     args = ap.parse_args()
     cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
+    cfg["llm"]["use"] = args.llm or cfg["llm"]["use"]
     sys.stdout.reconfigure(errors="replace")  # paper text has symbols a Windows terminal cannot print
     from litrag.verify import Verifier  # here, because verify.py needs this file
     searcher, verifier = Searcher(args.review, cfg), Verifier(cfg)

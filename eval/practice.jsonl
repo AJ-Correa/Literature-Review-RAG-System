@@ -52,7 +52,7 @@
 {"type": "fact", "question": "What learning rate does RouteFinder use?", "papers": ["berto2025routefinder"], "answer": "3e-4", "has": ["(?i)learning rate", "3(e| ?× ?10)[-−]4"], "numbers": ["0.0003"]}
 {"type": "fact", "question": "How many decoder layers does LEHD have?", "papers": ["luo2023neural"], "answer": "6", "has": ["(6|six) attention layers"], "says": ["6|six"]}
 {"type": "fact", "question": "How many experts does MVMoE use in each layer?", "papers": ["zhou2024mvmoe"], "answer": "4", "has": ["m ?= ?4 experts|4 experts"], "says": ["4|four"]}
-{"type": "fact", "question": "What batch size does MVMoE use for training?", "papers": ["zhou2024mvmoe"], "answer": "128", "has": ["batch size", "128"], "numbers": ["128"]}
+{"type": "fact", "question": "What batch size does MVMoE use for training?", "papers": ["zhou2024mvmoe"], "answer": "128", "has": ["batch size", "128"], "numbers": ["128"], "also": [64]}
 {"type": "fact", "question": "How many training epochs does CaDA use?", "papers": ["han2025cada"], "answer": "300", "has": ["300"], "numbers": ["300"]}
 {"type": "table", "question": "What average gap does POMO-MTL reach across varying capacities on CVRP100?", "papers": ["luo2025rethinking"], "answer": "11.41", "numbers": ["11.41"], "has": ["(?<![\\d.])11\\.41(?!\\d)"]}
 {"type": "table", "question": "In the ablation study of neural airport ground handling, what gap does the full method reach on AGH100 with sampling?", "papers": ["wu2023neural"], "answer": "0.45", "numbers": ["0.45"], "has": ["(?<![\\d.])0\\.45(?!\\d)"]}

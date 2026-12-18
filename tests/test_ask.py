@@ -201,3 +201,13 @@ def test_other_values_from_other_papers_are_named():
     assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [2])], hits) == ["4 (lee2019)", "9 (kim2021)"]
     assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [1])], hits) == []
     assert ask.from_papers("?", [("Aspirin had 4 deaths.", [1]), ("The trial ran for 9 years in two countries.", [2])], hits) == []
+
+
+def test_extra_detail_from_the_source_does_not_spoil_an_answer():
+    texts = ["Drug A cured 61 of 80 patients (Lee, 1998)."]
+    fits = lambda prompt: "cured 61" in prompt
+    meaning = lambda prompt: "cured 61" if "number 61" in prompt else "patients"
+    sentence = "In the study of 1998, drug A cured 61 of 80 patients."
+    assert answer_with(texts, [said((sentence, [1]))], meaning=meaning, fits=fits, question="How many did drug A cure?") == f"{sentence} [1]"
+    made_up = "Drug A cured 61 of 90 patients."
+    assert "90 is not in the passages" in answer_with(texts, [said((made_up, [1]))], meaning=meaning, fits=fits, question="How many did drug A cure?")
