@@ -407,7 +407,8 @@ def cells(text):
 
 
 def terms(text):
-    """Words and numbers on their own, so that CVRP100, CVRP-100 and "CVRP (N=100)" are alike."""
+    """Words and numbers on their own, so that CVRP100, CVRP-100 and "CVRP (N=100)" are alike, and so are 7k and 7,000."""
+    text = re.sub(r"(?<![\w.])(\d+)k\b", r"\g<1>000", text, flags=re.I)
     return set(re.findall(r"[^\W\d_]+|\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", text.lower())))
 
 
