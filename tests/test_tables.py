@@ -178,3 +178,10 @@ def test_a_group_name_need_not_reach_the_last_column():
             [("Aspirin", 1, 1, False)] + [(n, 1, 1, False) for n in ("50", "9", "18%", "8")]]
     women, men = tables.lines(rows, {0, 1, 2, 3, 4})
     assert women.startswith("Women | Aspirin | Cases: 40") and men.startswith("Men | Aspirin | Cases: 50")
+
+
+def test_words_in_place_of_results_are_values():
+    cell = lambda text, span=1: (text, span, 1, False)
+    rows = [[cell("Trial"), cell("Deaths"), cell("Days")], [cell("A"), cell("4"), cell("30")],
+            [cell("B"), cell("not reported"), cell("not reported")], [cell("C"), cell("not reported", 2)]]
+    assert tables.lines(rows, {1})[1:] == ["B | Deaths: not reported | Days: not reported", "C | Deaths: not reported | Days: not reported"]

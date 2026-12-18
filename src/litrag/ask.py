@@ -565,7 +565,7 @@ def survey_numbers(p, searcher, cfg, llm=ask_llm, progress=lambda text: None):
     for i, (method, numbers, conditions, chunk) in enumerate(rows, 1):
         how = f"calculated from {len(numbers)} numbers in the paper" if len(numbers) > 1 else "stated in the paper"
         text += f"\n  {mean(numbers):8.3f}  {method}, {chunk.paper_id} [{i}] - {conditions} ({how})"
-    return text, [r[3] for r in rows], ("The papers differ in problems, test data and reference solvers, so the mean is only a rough guide.\n" if len(rows) > 1 else "") + note
+    return text, [r[3] for r in rows], ("The papers differ in what and how they measure, so the mean is only a rough guide.\n" if len(rows) > 1 else "") + note
 
 
 def clarify(question, options, read=input):
