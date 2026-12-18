@@ -5,8 +5,8 @@ from collections import Counter
 from html.parser import HTMLParser
 
 VOID = {"br", "hr", "img", "input", "link", "meta", "col", "source", "wbr", "area", "base", "embed", "track", "param"}
-# a cell with a result: "3.168%", "(2m)", "-", "OOM". Not "TSP100" or "n=50", which are headers, or "2D-Ptr" and "2-opt"
-RESULT = re.compile(r"(?![\W_]*\d+[a-z]*-[a-z])[\W_]*\d.*|[-–—*]+|OOM|N/?A", re.I | re.S)
+# a cell with a result: "3.168%", "(2m)", "-", "N/A". Not "TSP100" or "n=50", which are headers, or "2D-Ptr" and "2-opt"
+RESULT = re.compile(r"(?![\W_]*\d+[a-z]*-[a-z])[\W_]*\d.*|[-–—*]+|N/?A", re.I | re.S)
 DASH = re.compile(r"[-–—−*]+")
 DECIMAL = re.compile(r"(?<!\S)[^\w\s]*\d+\.\d")  # a result after a word: "HR 0.85 (0.7-0.9)"
 # an undefined LaTeX command leaves its name (read as "\"), its [options] and the size of a block, "2-1"
@@ -291,8 +291,16 @@ def lines(rows, ruled=()):
 
 def label_columns(names, body):
     """The columns that name a row: the first one, the text next to it, and the same again in a second table at its side."""
-    texts = [[row[i][0] for row in body if i < len(row) and row[i][0] and not DASH.fullmatch(row[i][0])] for i in range(len(names))]
-    values = [2 * sum(bool(RESULT.fullmatch(t) or DECIMAL.search(t)) for t in column) >= len(column) for column in texts]
+    cells = [[(i, row) for row in body if i < len(row) and row[i][0] and not DASH.fullmatch(row[i][0])] for i in range(len(names))]
+    texts = [[row[i][0] for i, row in column] for column in cells]
+
+    def result(text):
+        return bool(RESULT.fullmatch(text) or DECIMAL.search(text))
+
+    def gap(i, row):  # the same words in neighbouring cells or over several of them, in place of numbers: "not reported"
+        return i and re.search(r"\w", row[i][0]) and any(0 < k < len(row) and row[k][0] == row[i][0] for k in (i - 1, i + 1))
+    values = [any(map(result, column)) and 2 * sum(bool(result(row[i][0]) or gap(i, row)) for i, row in cell) >= len(column)
+              for column, cell in zip(texts, cells)]
     first = next((i for i, column in enumerate(texts) if column), 0)
     if len(body) == 1 and values[first] and names[first]:
         return set()
@@ -399,7 +407,8 @@ def cells(text):
 
 
 def terms(text):
-    """Words and numbers on their own, so that CVRP100, CVRP-100 and "CVRP (N=100)" are alike."""
+    """Words and numbers on their own, so that CVRP100, CVRP-100 and "CVRP (N=100)" are alike, and so are 7k and 7,000."""
+    text = re.sub(r"(?<![\w.])(\d+)k\b", r"\g<1>000", text, flags=re.I)
     return set(re.findall(r"[^\W\d_]+|\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", text.lower())))
 
 

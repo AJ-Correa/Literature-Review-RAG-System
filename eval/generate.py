@@ -249,8 +249,10 @@ def main():
     ap.add_argument("--tables", type=int, default=35)
     ap.add_argument("--none", type=int, default=25)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--llm", choices=["local", "claude"], help="better not the one that answers the questions later")
     args = ap.parse_args()
     cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
+    cfg["llm"]["use"] = args.llm or cfg["llm"]["use"]
     chunks, papers = (pd.read_parquet(args.review / "local" / f"{name}.parquet") for name in ("chunks", "papers"))
     used = {p for f in args.exclude for line in f.read_text(encoding="utf8").splitlines() if line for p in json.loads(line)["papers"]}
     full_text = sorted(set(chunks.paper_id[chunks.page > 1]) - used)

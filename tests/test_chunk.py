@@ -78,9 +78,15 @@ def test_chunks_respect_size_overlap_and_cover_the_text():
     assert len({c["chunk_id"] for c in out}) == len(out)
 
 
-def test_checklists_and_tables_of_contents_are_dropped():
+def test_tables_of_contents_are_dropped():
     tok = Tokenizer(models.WordLevel({"[UNK]": 0}, unk_token="[UNK]"))
     tok.pre_tokenizer = pre_tokenizers.Whitespace()
-    for text, kept in (("Answer: [Yes]\nGuidelines:\nAnswer: [No]", 0), ("1 A . . . . . . . . . 2\n" * 3, 0), ("A route of cost [12].", 1)):
+    for text, kept in (("1 A . . . . . . . . . 2\n" * 3, 0), ("A route of cost [12].", 1)):
         paper = SimpleNamespace(id="x", title="T", abstract=text, notes="")
         assert len(chunk.chunk_paper(paper, [], tok, size=200, overlap=5)) == kept
+
+
+def test_lines_shared_by_many_papers_are_a_template():
+    note = "The publisher remains neutral with regard to claims in maps."
+    papers = [[f"Own finding number {n} of this long study.\n{note}"] for n in range(5)]
+    assert chunk.template_lines(papers) == {note} and chunk.template_lines(papers[:4]) == set()

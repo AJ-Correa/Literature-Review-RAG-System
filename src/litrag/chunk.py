@@ -23,8 +23,7 @@ REFERENCES = re.compile(r"(?:(?:\d{1,2}|[IVX]{1,5})\.?\s*)?(references|bibliogra
 ENDS = ("References", "Bibliography", "Literature cited")
 # an equation, an e-mail address or a line of a table of contents, not a heading
 NOT_HEADING = re.compile(r"@|[∑∈∀∃∂∇←∪∩≤≥]|\s=(?:\s|$)|(?:\. ?){4}")
-# the NeurIPS paper checklist, and tables of contents ("2 Method . . . . . 4")
-JUNK = re.compile(r"\[(?:Yes|No|N/?A|TODO)\]|^Guidelines:|answer NA means|(?:\. ?){8}", re.M)
+JUNK = re.compile(r"(?:\. ?){8}")  # a table of contents: "2 Method . . . . . 4"
 ROMAN = {r: i for i, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII XIV XV".split(), 1)}
 
 
@@ -48,6 +47,11 @@ def drop_running_headers(pages):
     seen = Counter(k for lines in split for k in {key(lines[i]) for i in edges(lines)})
     return ["\n".join(x for i, x in enumerate(lines) if i not in edges(lines) or (key(x) and seen[key(x)] < 3))
             for lines in split]
+
+
+def template_lines(papers):
+    """Lines that stand word for word in five or more papers: the form of a conference or a note of the publisher, not their own text."""
+    return {line for line, n in Counter(x for pages in papers for x in {x.strip() for p in pages for x in p.split("\n")} if len(x) >= 30).items() if n >= 5}
 
 
 def is_english(text):
@@ -216,17 +220,20 @@ def main():
     tok = Tokenizer.from_pretrained(cfg["embedding_model"])
     tok.no_truncation()
     tok.no_padding()
-    rows, unreadable = [], []
+    texts, unreadable = {}, []
     papers = pd.read_parquet(review / "local" / "papers.parquet")
     for p in papers.itertuples():
         try:
-            pages = pdf_pages(review / p.pdf_path) if p.pdf_path else []
+            texts[p.id] = pdf_pages(review / p.pdf_path) if p.pdf_path else []
         except pypdfium2.PdfiumError:
             unreadable.append(p.id)
-            pages = []
-        if pages and not is_english(" ".join(pages)):
+            texts[p.id] = []
+        if texts[p.id] and not is_english(" ".join(texts[p.id])):
             unreadable.append(p.id)
-            pages = []
+            texts[p.id] = []
+    rows, template = [], template_lines(texts.values())
+    for p in papers.itertuples():
+        pages = ["\n".join(x for x in page.split("\n") if x.strip() not in template) for page in texts[p.id]]
         html = review / "local" / "html" / f"{p.id}.html"
         rows += chunk_paper(p, pages, tok, **cfg["chunks"], html=html.read_text(encoding="utf8") if html.exists() else "")
     df = pd.DataFrame(rows)

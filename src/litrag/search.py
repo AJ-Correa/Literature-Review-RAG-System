@@ -20,6 +20,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from litrag.ingest import norm, title_key
+from litrag.tables import best_cells
 
 
 def words(text):
@@ -162,14 +163,19 @@ class Searcher:
         """The best chunks, at most `max_per_paper` of each paper.
 
         The paper of the best chunk and the papers the question cites or names are searched again on their own, for passages that
-        only stand out inside their paper."""
+        only stand out inside their paper. Up to two places are kept for their tables with the best fitting cell: a reranker prefers sentences."""
         top_k, n = top_k or self.cfg["top_k"], self.cfg["candidates"]
         hits = self.rerank(query, self.rank(query, mode).head(n))
-        again = list(dict.fromkeys([*self.cited(query), *(i for ids in self.introduced(query).values() for i in ids), *hits.paper_id[:1]]))
+        again = list(dict.fromkeys([*self.cited(query), *(i for ids in self.introduced(query).values() for i in ids), *hits.paper_id[:1], *self.top_papers(query, 1)]))
         if again:
             own = pd.concat([self.in_papers(query, [id_], mode).head(max(5, n // len(again))) for id_ in again])
             hits = self.rerank(query, pd.concat([hits, own[~own.chunk_id.isin(hits.chunk_id)]]))
-        return hits[hits.groupby("paper_id").cumcount() < self.cfg["max_per_paper"]].head(top_k)
+        found = hits[hits.groupby("paper_id").cumcount() < self.cfg["max_per_paper"]].head(top_k)
+        tables = self.chunks[self.chunks.paper_id.isin(again) & self.chunks.section.str.startswith("Table") & (self.chunks.page > 0)]
+        best = list(dict.fromkeys(i for score, i, *_ in best_cells(query, list(tables.text)) if score > 0))[:2]
+        tables = tables.iloc[best]
+        tables = tables[~tables.chunk_id.isin(found.chunk_id)]
+        return pd.concat([found.head(top_k - len(tables)), tables])
 
 
 def main():

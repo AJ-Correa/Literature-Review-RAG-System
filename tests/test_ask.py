@@ -120,35 +120,36 @@ def test_values_reads_every_way_of_writing_a_number():
             "3 × 10⁻⁴ on 50-node instances, pages 7-14": [3e-4, 50, 7, 14],
             "-3.90%, OR .85 (0.7–0.9), p 0,05": [-3.9, 0.85, 0.7, 0.9, 0.05],
             "10–20 patients, 1990-2000, 12\u202f345 people": [10, 20, 1990, 2000, 12345],
-            "TSP-100 and COVID-19": []}.items():
+            "TSP-100 and COVID-19": [], "32\nE016 and 4 × 10−4, 2e-3": [32, 0.0004, 0.002]}.items():
         assert list(ask.values(text)) == expected, text
 
 
-def answer_with(texts, replies, meaning=lambda passage: "x", fits=lambda prompt: True, question="?", sections="Results"):
+def answer_with(texts, replies, question="?", sections="Results", verifier=None):
     class Searcher(FakeSearcher):
         def search(self, question):
-            return pd.DataFrame({"paper_id": ["p", "q", "r"][:len(texts)], "section": sections, "text": texts})
+            return pd.DataFrame({"paper_id": (["p", "q", "r"] * 2)[:len(texts)], "section": sections, "text": texts})
     replies = list(replies)
-
-    def llm(cfg, prompt, schema=None):
-        if schema is ask.MEANING_SCHEMA:
-            return json.dumps({"method": meaning(prompt), "metric": "gap", "setting": ""})
-        return json.dumps({"conflict": "", "fits": fits(prompt)}) if schema is ask.ANSWERS_SCHEMA else replies.pop(0)
-    return ask.answer(question, Searcher(), CFG, llm)[0]
+    return ask.answer(question, Searcher(), CFG, lambda cfg, prompt: replies.pop(0), verifier=verifier)[0]
 
 
-def test_a_number_with_another_meaning_is_retried_then_marked_or_left_out():
-    def reply(*replies):
-        return answer_with(["AM gap 1.67%", "POMO gap 0.32%", "three"], replies, question="Gap of POMO?",
-                           meaning=lambda prompt: "AM" if "AM gap" in prompt else "POMO", fits=lambda prompt: "method: POMO" in prompt)
-    wrong, right = said(("The gap is 1.67%.", [1])), said(("The gap is 0.32%.", [1]))
-    assert reply(wrong, right) == "The gap is 0.32%. [1]"
-    assert reply(said(("The gap is 0.32%.", [3]))) == "The gap is 0.32%. [1][2]"  # the passage that has it is added
-    assert reply(wrong, said(found=False)) == ask.REFUSAL
-    absent = said(("The gap is 0.5%.", [1]))
-    assert "NOT CONFIRMED" in reply(absent) and "0.5 is not in the passages" in reply(absent)
-    both = reply(said(("The gap is 0.32%.", [2]), ("The gap is 1.67%.", [1])))
-    assert both.startswith("The gap is 0.32%. [1]\n\nLeft out") and "1.67 seems to be: gap, AM" in both
+def test_a_number_must_be_in_the_passages():
+    texts = ["Drug A cured 61 of 80 patients (Lee, 1998).", "two", "three"]
+    assert answer_with(texts, [said(("In 1998, drug A cured 61 of 80.", [1]))]) == "In 1998, drug A cured 61 of 80. [1]"
+    assert answer_with(texts, [said(("Drug A cured 61.", [3]))]) == "Drug A cured 61. [1][2]"  # the passage that has it is added
+    assert "90 is not in the passages" in answer_with(texts, [said(("Drug A cured 61 of 90.", [1]))])
+
+
+def test_an_answer_that_nothing_confirms_gets_a_second_look():
+    class Judge:
+        def check(self, question, sentence, passages):
+            from litrag.verify import Check
+            return Check("verified" if "good" in sentence else "not verified", 1.0, 1, "x")
+    texts = ["A | s\nx"] * 6
+    bad, good = said(("A bad one.", [5])), said(("A good one.", [1]))
+    assert answer_with(texts, [bad, good], verifier=Judge()).startswith("A good one. [1]")
+    kept = answer_with(texts, [bad, said(found=False)], verifier=Judge())
+    assert kept.startswith("A bad one. [1]") and "NOT VERIFIED" in kept  # marked, not deleted
+    assert answer_with(texts, [good], verifier=Judge()).startswith("A good one. [1]")  # no second look
 
 
 def test_numbers_that_look_like_years_are_checked():
@@ -164,8 +165,6 @@ def test_a_clear_table_value_is_accepted_and_a_vague_question_lists_the_others()
     assert clear == "It is 7%. [1]"
     vague = answer_with([TABLE], [said(("It is 7%.", [1]))], question="Rate of drug A?", sections="Table 1")
     assert "fits several values" in vague and "Men Rate: 5% (p)" in vague and "Women Rate: 7% (p)" in vague and "9%" not in vague
-    other = answer_with([TABLE], [said(("It is 9%.", [1]))], question="Rate of drug A in women?", sections="Table 1", fits=lambda prompt: False)
-    assert other == ask.REFUSAL
 
 
 def test_a_prompt_that_is_too_long_is_shortened():
@@ -176,18 +175,10 @@ def test_a_prompt_that_is_too_long_is_shortened():
     assert ask.answer("?", FakeSearcher(), CFG, llm)[0] == "A. [1]"
 
 
-def test_numbers_from_table_rows_are_recognised():
-    text = "Method TSP CVRP\nOurs 7.84 0.94% 16.10 2.88%\nOurs reaches a gap of 2.88% on CVRP."
-    def found(number, section):
-        return ask.in_table(number, SimpleNamespace(section=section, text=text))
-    assert found("0.94", "Results") and not found("2.88", "Results") and not found("0.94", "Table 1")  # exact tables are safe
-
-
 def test_each_sentence_shows_its_evidence_with_the_source_number_of_the_answer():
     from litrag.verify import Check
-    hits = [SimpleNamespace(text="A | s\nx"), SimpleNamespace(text="B | s\nAspirin helps.")]
-    verifier = SimpleNamespace(check=lambda q, s, passages: Check("verified", 1.0, 1, "Aspirin helps.") if "helps" in s else Check("not verified", 0.1, 1, "x"))
-    text = ask.evidence("?", [("It helps.", [2]), ("It cures.", [1])], hits, verifier)
+    checks = [Check("verified", 1.0, 1, "Aspirin helps."), Check("not verified", 0.1, 1, "x")]
+    text = ask.evidence([("It helps.", [2]), ("It cures.", [1])], checks)
     assert '1. supported by [1] "Aspirin helps."' in text and '2. NOT VERIFIED, closest is [2] "x"' in text
 
 
@@ -201,13 +192,3 @@ def test_other_values_from_other_papers_are_named():
     assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [2])], hits) == ["4 (lee2019)", "9 (kim2021)"]
     assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [1])], hits) == []
     assert ask.from_papers("?", [("Aspirin had 4 deaths.", [1]), ("The trial ran for 9 years in two countries.", [2])], hits) == []
-
-
-def test_extra_detail_from_the_source_does_not_spoil_an_answer():
-    texts = ["Drug A cured 61 of 80 patients (Lee, 1998)."]
-    fits = lambda prompt: "cured 61" in prompt
-    meaning = lambda prompt: "cured 61" if "number 61" in prompt else "patients"
-    sentence = "In the study of 1998, drug A cured 61 of 80 patients."
-    assert answer_with(texts, [said((sentence, [1]))], meaning=meaning, fits=fits, question="How many did drug A cure?") == f"{sentence} [1]"
-    made_up = "Drug A cured 61 of 90 patients."
-    assert "90 is not in the passages" in answer_with(texts, [said((made_up, [1]))], meaning=meaning, fits=fits, question="How many did drug A cure?")

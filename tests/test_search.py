@@ -28,9 +28,10 @@ def searcher():
     s = search.Searcher.__new__(search.Searcher)  # without loading the model
     s.cfg = {"mode": "hybrid", "top_k": 3, "candidates": 10, "max_per_paper": 2}
     s.cited, s.names = lambda question: [], {}
+    s.top_papers = lambda question, n: []
     s.reranker = None
     s.chunks = pd.DataFrame({"chunk_id": list("abcd"), "paper_id": ["p", "p", "p", "q"], "text": [
-        "depot depot depot", "depot depot route", "depot route time", "attention depot model"]})
+        "depot depot depot", "depot depot route", "depot route time", "attention depot model"], "section": "Results", "page": 1})
     s.bm25 = search.BM25([search.words(t) for t in s.chunks.text])
     s.dense = lambda query, n, only=None: [0, 1, 2, 3] if only is None else list(only)
     return s
@@ -84,3 +85,10 @@ def test_papers_tell_which_paper_a_name_belongs_to():
     s.names = search.names_of_papers(pd.DataFrame({"paper_id": list("abcdef"), "text": texts}), papers)
     assert s.introduced("What is a normal Apgar score?") == {"apgar score": ["old"]}
     assert s.introduced("Which method is best?") == {}  # two papers are cited for "method", and neither often enough
+
+
+def test_the_table_with_the_best_cell_keeps_a_place(searcher):
+    searcher.chunks.loc[2, ["section", "text"]] = ["Table 1", "P | Table 1\nTable 1. Cases.\nAspirin | 7k patients Deaths: 4"]
+    searcher.cfg |= {"top_k": 2, "max_per_paper": 2}
+    assert "c" in list(searcher.search("How many deaths with aspirin in 7,000 patients?", mode="dense").chunk_id)
+    assert "c" not in list(searcher.search("Who led the project?", mode="dense").chunk_id)
