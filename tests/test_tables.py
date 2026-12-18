@@ -168,3 +168,13 @@ def test_a_header_goes_on_while_its_cells_are_still_split():
 def test_a_short_form_of_the_question_words_finds_its_row():
     table = "Trials | Table 1\nTable 1. Outcomes.\nRCT | Deaths: 4\nObservational study | Deaths: 9"
     assert tables.best_cells("How many deaths were there in the randomized controlled trial?", [table])[0][4] == "4"
+
+
+def test_a_group_name_need_not_reach_the_last_column():
+    rows = [[("Group", 1, 1, False), ("Cases", 1, 1, False), ("Deaths", 1, 1, False), ("Share", 1, 1, False), ("Note", 1, 1, False)],
+            [("", 1, 1, False), ("Women", 3, 1, False), ("", 1, 1, False)],
+            [("Aspirin", 1, 1, False)] + [(n, 1, 1, False) for n in ("40", "4", "10%", "7")],
+            [("", 1, 1, False), ("Men", 3, 1, False), ("", 1, 1, False)],
+            [("Aspirin", 1, 1, False)] + [(n, 1, 1, False) for n in ("50", "9", "18%", "8")]]
+    women, men = tables.lines(rows, {0, 1, 2, 3, 4})
+    assert women.startswith("Women | Aspirin | Cases: 40") and men.startswith("Men | Aspirin | Cases: 50")

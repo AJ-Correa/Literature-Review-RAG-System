@@ -8,6 +8,7 @@ import hashlib
 import math
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import faiss
@@ -29,6 +30,36 @@ class BM25(BM25Okapi):
     def _calc_idf(self, nd):
         # the library's formula goes negative for words in over half of the chunks, and its fix ranks "the" above "vehicle"
         self.idf = {w: math.log(1 + (self.corpus_size - n + 0.5) / (n + 0.5)) for w, n in nd.items()}
+
+
+CITATION = re.compile(r"[(\[] ?([^\W\d_][\w'’-]+)[^()\[\];]{0,40}?\(?((?:19|20)\d\d)")  # "(Smith et al., 2020"
+
+
+def names_of_papers(chunks, papers):
+    """{name: paper ids}, learned from how the papers cite each other: "the Apgar score (Apgar, 1953)".
+
+    A name needs three citing papers, and most of them must mean the same work, so "model" or "method" names nothing.
+    shortcut: reads only citations by author and year, upgrade when a review has mostly numbered ones, "[12]"."""
+    written, used = defaultdict(list), defaultdict(lambda: defaultdict(set))
+    for p in papers.itertuples():
+        if len(p.authors):
+            written[norm(p.authors[0].split()[-1]), str(p.year)].append(p.id)
+    for id_, text in zip(chunks.paper_id, chunks.text):
+        text = " ".join(text.split())
+        for m in CITATION.finditer(text):
+            if not (ids := written.get((norm(m[1]), m[2]))):
+                continue
+            before = text[max(0, m.start() - 80):m.start()]
+            short = re.search(r"\(([\w+-]+)\) ?$", before)  # "the Attention Model (AM) (Kool et al., 2019)"
+            last = re.split(r"[^\w+ -]", before[:short.start()] if short else before)[-1].lower().split()
+            for name in {" ".join(last[-k:]) for k in range(1, 5)} | ({short[1].lower()} if short else set()):
+                used[name][tuple(ids)].add(id_)
+    names = {}
+    for name, works in used.items():
+        ids, by = max(works.items(), key=lambda w: len(w[1]))
+        if name and len(by) >= 3 and len(by) > sum(map(len, works.values())) / 2:
+            names[name] = [i for i in ids if name in papers.title[papers.id == i].iloc[0].lower()] or list(ids)  # one author, several papers
+    return names
 
 
 def stamp(review, cfg):
@@ -69,6 +100,7 @@ class Searcher:
         self.reranker = CrossEncoder(self.cfg["reranker"], max_length=512, model_kwargs={"dtype": "float16" if torch.cuda.is_available() else "float32"}) if self.cfg.get("reranker") else None
         self.bm25 = BM25([words(t) for t in self.chunks.text])
         self.papers = pd.read_parquet(review / "local" / "papers.parquet")
+        self.names = names_of_papers(self.chunks, self.papers)
 
     def cited(self, question):
         """Ids of the papers a question points to by full title, or by first author and year, or "Smith et al.". All matches, not a guess."""
@@ -81,6 +113,15 @@ class Searcher:
             by_author = author in names and (str(p.year) in years or author in et_al and not years)
             if by_author or len(p.title.split()) >= 4 and title_key(p.title) in asked:
                 found.append(p.id)
+        return found
+
+    def introduced(self, question):
+        """{name in the question: ids of the papers that other papers cite for it}, the longest names only."""
+        asked, found = re.findall(r"[\w+-]+", question.lower()), {}
+        for k in range(4, 0, -1):
+            for name in (" ".join(asked[i:i + k]) for i in range(len(asked) - k + 1)):
+                if len(self.names.get(name, [])) in (1, 2, 3) and not any(f" {name} " in f" {longer} " for longer in found):
+                    found[name] = self.names[name]
         return found
 
     def dense(self, query, n, only=None):
@@ -120,11 +161,11 @@ class Searcher:
     def search(self, query, mode=None, top_k=None):
         """The best chunks, at most `max_per_paper` of each paper.
 
-        The paper of the best chunk and the papers the question cites are searched again on their own, for passages that
+        The paper of the best chunk and the papers the question cites or names are searched again on their own, for passages that
         only stand out inside their paper."""
         top_k, n = top_k or self.cfg["top_k"], self.cfg["candidates"]
         hits = self.rerank(query, self.rank(query, mode).head(n))
-        again = list(dict.fromkeys([*self.cited(query), *hits.paper_id[:1]]))
+        again = list(dict.fromkeys([*self.cited(query), *(i for ids in self.introduced(query).values() for i in ids), *hits.paper_id[:1]]))
         if again:
             own = pd.concat([self.in_papers(query, [id_], mode).head(max(5, n // len(again))) for id_ in again])
             hits = self.rerank(query, pd.concat([hits, own[~own.chunk_id.isin(hits.chunk_id)]]))

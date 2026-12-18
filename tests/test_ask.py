@@ -20,6 +20,9 @@ class FakeSearcher:
     def cited(self, text):
         return []
 
+    def introduced(self, question):
+        return {}
+
 
 def run(*replies, question="?"):
     replies = list(replies)
@@ -191,3 +194,10 @@ def test_each_sentence_shows_its_evidence_with_the_source_number_of_the_answer()
 def test_a_quote_must_have_the_same_numbers():
     assert ask.plain("a gap of 1.5 %") != ask.plain("a gap of 15%") and ask.plain("-3 to 5") != ask.plain("3 to 5")
     assert ask.plain("vari- ants, of 2") == ask.plain("variants of 2")
+
+
+def test_other_values_from_other_papers_are_named():
+    hits = [SimpleNamespace(paper_id="lee2019"), SimpleNamespace(paper_id="kim2021")]
+    assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [2])], hits) == ["4 (lee2019)", "9 (kim2021)"]
+    assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [1])], hits) == []
+    assert ask.from_papers("?", [("Aspirin had 4 deaths.", [1]), ("The trial ran for 9 years in two countries.", [2])], hits) == []

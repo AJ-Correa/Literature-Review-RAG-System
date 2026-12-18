@@ -147,7 +147,7 @@ class Verifier:
         """One passage has to support the whole sentence, and none may deny it. The quote is the best place to look, also when the label is "not verified"."""
         if not self.name:
             return Check("not checked", 0.0, 0, "")
-        if cell := in_tables(question, sentence, passages):
+        if (cell := in_tables(question, sentence, passages)) and not unknown_names(sentence, passages[cell[0] - 1]):
             return Check("verified", 1.0, *cell)
         found, claimed = [], numbers(sentence) - numbers(question)  # "(2025)" or "100 customers" only repeat the question
         for i, text in enumerate(passages, 1):

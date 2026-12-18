@@ -315,12 +315,24 @@ def evidence(question, sentences, hits, verifier):
     return f"\n\nCheck of each sentence against its source:{text}"
 
 
+def from_papers(question, sentences, hits):
+    """["value (paper)"] when sentences that say the same give other numbers, each from another paper."""
+    given, out = set(values(question)), []
+    said = [({t for t in terms(s) if not t[0].isdigit()}, set(values(s)) - given, {hits[c - 1].paper_id for c in cited}, s) for s, cited in sentences]
+    for i, (words, numbers, papers, sentence) in enumerate(said):
+        if any(numbers and other and numbers != other and not papers & others and 2 * len(words & w) > len(words | w)
+               for k, (w, other, others, _) in enumerate(said) if k != i):
+            out.append(f"{', '.join(v for n, v in values(sentence).items() if n in numbers)} ({', '.join(sorted(papers))})")
+    return out
+
+
 def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
     """(text, cited chunks). The text is a refusal when no trustworthy answer comes back."""
     hits = hits or list(searcher.search(question).itertuples())
     tries, others = cfg["attempts"], alternatives(question, hits)
+    names = "".join(f'\n\nOther papers cite {" and ".join(ids)} for "{name}".' for name, ids in searcher.introduced(question).items() if {h.paper_id for h in hits} & {*ids})
     while hits:
-        passages = "\n\n".join(f"[{i}] {h.paper_id}, {h.text}" for i, h in enumerate(hits, 1)) + table_values(ranked_cells(question, hits))
+        passages = "\n\n".join(f"[{i}] {h.paper_id}, {h.text}" for i, h in enumerate(hits, 1)) + table_values(ranked_cells(question, hits)) + names
         try:
             sentences, refusal = write(PROMPT.format(passages=passages, question=question), hits, cfg, llm)
         except TooLong:  # tables take many tokens; the last passages are the least relevant
@@ -341,6 +353,8 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
         text, sources = cite(keep, hits)
         if verifier:
             text += evidence(question, keep, hits, verifier)
+        if several := from_papers(question, keep, hits):
+            text += "\n\nThese values come from different papers, which can differ in their tests:" + "".join(f"\n  - {v}" for v in several)
         if look := list(dict.fromkeys(n for _, _, wrong, numbers in checked for n in numbers if not wrong)):
             text += f"\n\nRead from a table, where columns are easily mixed up, so check the source: {', '.join(look)}"
         if unsure:

@@ -27,7 +27,7 @@ def test_fuse_prefers_items_found_by_both():
 def searcher():
     s = search.Searcher.__new__(search.Searcher)  # without loading the model
     s.cfg = {"mode": "hybrid", "top_k": 3, "candidates": 10, "max_per_paper": 2}
-    s.cited = lambda question: []
+    s.cited, s.names = lambda question: [], {}
     s.reranker = None
     s.chunks = pd.DataFrame({"chunk_id": list("abcd"), "paper_id": ["p", "p", "p", "q"], "text": [
         "depot depot depot", "depot depot route", "depot route time", "attention depot model"]})
@@ -73,3 +73,14 @@ def test_papers_are_found_by_title_and_author():
                           "What did Kool et al. do?": ["c", "d"], "Kool 2022?": ["d"], "Smith and Kool (2019)?": ["c"],
                           "Who wrote attention, learn to solve routing problems?": ["c"], "How long did it take in 2021?": []}.items():
         assert s.cited(question) == ids, question
+
+
+def test_papers_tell_which_paper_a_name_belongs_to():
+    papers = pd.DataFrame([("old", "A proposal for a new method", 1953, ["Virginia Apgar"]), ("x", "Other work", 1999, ["Ann Lee"])],
+                          columns=["id", "title", "year", "authors"])
+    texts = ["We use the Apgar score (Apgar, 1953) here.", "the Newborn Scale (NS) (Apgar, 1953)", "by the Apgar score [Apgar 1953]",
+             "The Apgar score (Apgar,\n1953) is a method (Lee, 1999).", "our method (Apgar, 1953)", "a method (Lee, 1999)"]
+    s = search.Searcher.__new__(search.Searcher)
+    s.names = search.names_of_papers(pd.DataFrame({"paper_id": list("abcdef"), "text": texts}), papers)
+    assert s.introduced("What is a normal Apgar score?") == {"apgar score": ["old"]}
+    assert s.introduced("Which method is best?") == {}  # two papers are cited for "method", and neither often enough

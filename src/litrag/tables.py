@@ -154,7 +154,7 @@ def is_title(row):
         return False
     if filled[0] == 0:
         return len(filled) > 1 or len(row) > 2
-    return 1 < len(filled) and filled[-1] == len(row) - 1 and is_text(row)
+    return 1 < len(filled) and (filled[-1] == len(row) - 1 or 2 * len(filled) > len(row)) and is_text(row)
 
 
 def title(rows, i, ruled):

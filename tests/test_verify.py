@@ -80,3 +80,9 @@ def test_every_number_in_the_names_of_a_cell_must_be_stated():
 def test_references_and_footnote_marks_are_no_conditions():
     table = "Wars | Table 2\nTable 2. Battles.\nThe Hundred Years' War (Smith et al. 1998) | France∗2 | Battles in phase 3: 31"
     assert check("The Hundred Years' War had 31 battles in France in phase3.", table).label == "verified"
+
+
+def test_a_table_must_have_the_names_of_the_sentence():
+    table = "Trials | Table 4\nTable 4. Results.\nDrug A | Score: 31\nDrug B | Score: 44"
+    assert check("Drug A has a score of 31.", table).label == "verified"
+    assert check("Drug A has a HAMD score of 31.", table).label == "not verified"
