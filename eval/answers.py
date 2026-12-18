@@ -1,4 +1,4 @@
-"""Answer every question with the whole system and score the answers. Needs Ollama.
+"""Answer every question with the whole system and score the answers.
 
     python eval/answers.py reviews/neural-vrp eval/dev.jsonl eval/results/dev.jsonl
     python eval/answers.py reviews/neural-vrp eval/dev.jsonl eval/results/dev.jsonl --rescore    # only score the saved answers

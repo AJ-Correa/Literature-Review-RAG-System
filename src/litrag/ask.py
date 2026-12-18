@@ -19,6 +19,7 @@ from litrag.tables import best_cells, terms
 
 UNVERIFIED = "NOT VERIFIED"
 FOCUS = 4  # passages for a second look, when the model finds no answer in all of them
+SEVERAL = "Your question fits several values in the tables"
 REFUSAL = "The papers in this base do not answer that."
 PROMPT = """You answer questions about research papers, using only the numbered passages below.
 
@@ -329,7 +330,7 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
     given = set(values(question))
     said = {v for s, _ in sentences for v in values(s)} - given
     if any(said & set(values(o.rsplit(" (", 1)[0].rsplit(": ", 1)[-1])) for o in others):  # the answer is only one of them
-        text += "\n\nYour question fits several values in the tables, so check which one you mean:" + "".join(f"\n  - {o}" for o in others)
+        text += f"\n\n{SEVERAL}, so check which one you mean:" + "".join(f"\n  - {o}" for o in others)
     return text, sources
 
 
@@ -499,9 +500,10 @@ def survey_numbers(p, searcher, cfg, llm=ask_llm, progress=lambda text: None):
     return text, [r[3] for r in rows], ("The papers differ in what and how they measure, so the mean is only a rough guide.\n" if len(rows) > 1 else "") + note
 
 
-def clarify(question, options, read=input):
+def clarify(question, options=(), read=input):
     """Ask which of several values is meant. Returns the fuller question; "in general" or an empty reply leaves it open on purpose."""
-    print("\nYour question fits several values:" + "".join(f"\n  - {o}" for o in options))
+    if options:
+        print("\nYour question fits several values:" + "".join(f"\n  - {o}" for o in options))
     reply = read('Which do you mean? Describe it in a few words, or "in general": ').strip()
     return f"{question} (in general)" if not reply or "general" in reply.lower() else f"{question} ({reply})"
 
@@ -512,7 +514,8 @@ def show(question, searcher, cfg, history=(), verifier=None):
     about = cfg.get("about", "any field")
     p = plan(question, list(history), about, llm)
     asked = p["question"] if p and history else question
-    if sys.stdin.isatty() and (options := alternatives(asked, list(searcher.search(asked).itertuples()))):
+    numbers_of_many = p and p["kind"] == "many" and p["value"].strip()  # takes minutes, so ask before. Otherwise answer first
+    if numbers_of_many and sys.stdin.isatty() and (options := alternatives(asked, list(searcher.search(asked).itertuples()))):
         question = clarify(asked, options)
         p = plan(question, list(history), about, llm) or p
     survey_it = p and p["kind"] == "many"
@@ -539,6 +542,8 @@ def show(question, searcher, cfg, history=(), verifier=None):
     for id_ in searcher.cited(question):
         if id_ not in full_text:
             print(f"  Note: the full text of \"{papers.title[id_]}\" is not in the base, so details may be missing.")
+    if SEVERAL in text and sys.stdin.isatty() and not (fuller := clarify(question)).endswith("(in general)"):
+        return show(fuller, searcher, cfg, history, verifier)
     return question
 
 

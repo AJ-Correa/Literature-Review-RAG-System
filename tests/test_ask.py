@@ -195,3 +195,16 @@ def test_other_values_from_other_papers_are_named():
     assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [2])], hits) == ["4 (lee2019)", "9 (kim2021)"]
     assert ask.from_papers("How many died?", [("Aspirin had 4 deaths.", [1]), ("Aspirin had 9 deaths.", [1])], hits) == []
     assert ask.from_papers("?", [("Aspirin had 4 deaths.", [1]), ("The trial ran for 9 years in two countries.", [2])], hits) == []
+
+
+def test_the_answer_comes_before_the_question_which_value_is_meant(monkeypatch, capsys):
+    plan = {"question": "Rate?", "kind": "one", "value": "", "topic": "x", "detail": "x"}
+    asked = []
+    monkeypatch.setattr(ask, "plan", lambda *a: dict(plan))
+    monkeypatch.setattr(ask, "answer", lambda question, *a, **k: (asked.append(question) or ("7%" if "women" in question else f"5%\n\n{ask.SEVERAL}"), []))
+    monkeypatch.setattr(ask.sys, "stdin", SimpleNamespace(isatty=lambda: True))
+    monkeypatch.setattr(ask.clarify, "__defaults__", ((), lambda prompt: "in women"))
+    searcher = FakeSearcher()
+    searcher.chunks = pd.DataFrame({"paper_id": ["p"], "page": [1]})
+    assert ask.show("Rate?", searcher, {"llm": {}}) == "Rate? (in women)"
+    assert asked == ["Rate?", "Rate? (in women)"] and capsys.readouterr().out.index("5%") >= 0
