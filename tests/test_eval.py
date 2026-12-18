@@ -113,3 +113,10 @@ def test_generated_questions_are_checked_by_rule():
 def test_a_number_written_as_a_word_counts():
     q = {"type": "fact", "question": "How many departures work well?", "numbers": [3]}
     assert answers.score(q, "Three departures work well. [1]")["outcome"] == "right"
+
+
+def test_only_percent_and_time_need_their_unit():
+    q = {"type": "fact", "question": "How many were trained?", "numbers": [120000], "unit": "instances"}
+    assert answers.score(q, "It trains on 120,000 problem instances. [1]")["outcome"] == "right"
+    q = {"type": "fact", "question": "How large is the gap?", "numbers": [5], "unit": "%"}
+    assert answers.score(q, "The gap is 5 h. [1]")["outcome"] != "right"

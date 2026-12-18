@@ -75,6 +75,8 @@ def same(a, b):
 def score_numbers(q, said):
     """(how many of `numbers` the answer gives, how many of those lack the unit, the competing values)."""
     wanted, (kind, factor) = [float(str(n).replace("−", "-").replace(",", "")) for n in q["numbers"]], normal_unit(q.get("unit"))
+    if kind not in ("%", "time"):  # "120,000 problem instances" also counts the instances
+        kind, factor = "", 1
     asked = [v for v, _, _ in said_numbers(q["question"])] + [float(n) for n in re.findall(r"\d+(?:\.\d+)?", q["question"].replace(",", ""))]
     allowed = asked + [float(n) for n in q.get("also", [])]
     right, bare, others, right_units = set(), set(), [], set()

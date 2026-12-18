@@ -1,0 +1,931 @@
+id,openalex_id,doi,title
+wang2018knowledge,W2792765706,10.1109/tsmc.2017.2788879,A Knowledge-Based Cooperative Algorithm for Energy-Efficient Scheduling of Distributed Flow-Shop
+xue2018reinforcement,W2798885736,10.1109/icit.2018.8352413,A reinforcement learning method for multi-AGV scheduling in manufacturing
+jiang2018improved,W2887730949,10.1080/00207543.2018.1504251,An improved multi-objective evolutionary algorithm based on decomposition for energy-efficient permutation flow shop scheduling problem with sequence-dependent setup time
+komaki2018flow,W2905418984,10.1080/00207543.2018.1550269,Flow shop scheduling problems with assembly operations: a review and new trends
+fonsecareyna2018q,W3153356127,,"Q-LEARNING ALGORITHM PERFORMANCE FOR M-MACHINE, N-JOBS FLOW SHOP SCHEDULING PROBLEMS TO MINIMIZE MAKESPAN"
+cao2019knowledge,W2985086102,10.1109/tase.2019.2945717,A Knowledge-Based Cuckoo Search Algorithm to Schedule a Flexible Job Shop With Sequencing Flexibility
+gao2019review,W2951307174,10.1109/jas.2019.1911540,A review on swarm intelligence and evolutionary algorithms for solving flexible job shop scheduling problems
+zhu2019adaptive,W2970073360,10.1109/access.2019.2938548,An Adaptive Real-Time Scheduling Method for Flexible Job Shop Scheduling Problem With Combined Processing Constraint
+pan2019effective,W2911232601,10.1016/j.eswa.2019.01.062,Effective heuristics and metaheuristics to minimize total flowtime for the distributed permutation flowshop problem
+gupta2019flowshop,W2951189796,10.1080/01605682.2019.1621220,Flowshop scheduling with artificial neural networks
+meng2019more,W2957198782,10.1080/00207543.2019.1636324,More MILP models for hybrid flow shop scheduling problem and its extended problems
+xie2019review,W2952808052,10.1049/iet-cim.2018.0009,Review on flexible job shop scheduling
+lin2019smart,W2932097000,10.1109/tii.2019.2908210,Smart Manufacturing Scheduling With Edge Computing Using Multiclass Deep Q Network
+zhu2020deep,W3113368153,10.1109/ddcls49620.2020.9275080,A Deep Reinforcement Learning Approach to the Flexible Flowshop Scheduling Problem with Makespan Minimization
+ren2020novel,W3011458069,10.2507/ijsimm19-1-co4,A Novel Solution to JSPs Based on Long Short-Term Memory and Policy Gradient Algorithm
+guo2020reinforcement,W3017345371,10.1088/1742-6596/1486/7/072035,A Reinforcement Learning Method to Scheduling Problem of Steel Production Process
+zhao2020two,W3093620985,10.1109/tcyb.2020.3025662,A Two-Stage Cooperative Evolutionary Algorithm With Problem-Specific Knowledge for Energy-Efficient Scheduling of No-Wait Flow-Shop Problem
+zhao2020cooperative,W3117957642,10.1016/j.cie.2020.107082,A cooperative water wave optimization algorithm with reinforcement learning for the distributed assembly no-idle flowshop scheduling problem
+wang2020adaptive,W3045574728,10.1080/00207543.2020.1794075,Adaptive scheduling for assembly job shop with uncertain assembly times based on dual Q-learning
+turgut2020deep,W3152192037,10.1109/wsc48552.2020.9383986,Deep Q-Network Model for Dynamic Job Shop Scheduling Problem Based on Discrete Event Simulation
+zhang2020deep,W3091755028,10.1109/ijcnn48605.2020.9207026,Deep Reinforcement Learning for Traveling Salesman Problem with Time Windows and Rejections
+zhou2020deep,W3088991213,10.1016/j.procir.2020.05.163,Deep reinforcement learning-based dynamic scheduling in smart manufacturing
+kuhnle2020designing,W3042915245,10.1007/s10845-020-01612-y,Designing an adaptive production control system using reinforcement learning
+meng2020milp,W3093943958,10.1109/access.2020.3032548,MILP Modeling and Optimization of Energy- Efficient Distributed Flexible Job Shop Scheduling Problem
+li2020modified,W3007558735,10.3390/a13020044,Modified Migrating Birds Optimization for Energy-Aware Flexible Job Shop Scheduling Problem
+sun2020modified,W3117779173,10.3390/pr9010062,Modified Multi-Crossover Operator NSGA-III for Solving Low Carbon Flexible Job Shop Scheduling Problem
+han2020research,W3092208345,10.1109/access.2020.3029868,Research on Adaptive Job Shop Scheduling Problems Based on Dueling Double DQN
+rinciog2020sheet,W3032915469,10.15488/9676,Sheet-Metal Production Scheduling Using AlphaGo Zero
+pan2020solving,W3034274120,10.1109/phm-besancon49106.2020.00068,Solving Permutation Flowshop Problem with Deep Reinforcement Learning
+yang2020distributed,W3020918355,10.1080/00207543.2020.1757174,The distributed assembly permutation flowshop scheduling problem with flexible assembly and batch delivery
+pan2021bi,W3210307618,10.1109/tsmc.2021.3120702,A Bi-Population Evolutionary Algorithm With Feedback for Energy-Efficient Fuzzy Flexible Job Shop Scheduling
+wang2021cooperative,W3195920364,10.1109/tevc.2021.3106168,A Cooperative Memetic Algorithm With Learning-Based Agent for Energy-Aware Distributed Hybrid Flow-Shop Scheduling
+moon2021novel,W3173555414,10.3390/s21134553,A Novel Approach to the Job Shop Scheduling Problem Based on the Deep Q-Network in a Cooperative Multi-Access Edge Computing Ecosystem
+naimi2021q,W3215567524,10.3390/su132313016,A Q-Learning Rescheduling Approach to the Flexible Job Shop Problem Combining Energy and Productivity Objectives
+ren2021new,W3216115714,10.14743/apem2021.3.399,A new solution to distributed permutation flow shop scheduling problem based on NASH Q-Learning
+zhang2021novel,W3181532009,10.1080/0305215x.2021.1949007,A novel heuristic method for the energy-efficient flexible job-shop scheduling problem with sequence-dependent set-up and transportation time
+zhao2021application,W3168080668,10.2507/ijsimm20-2-co10,Application of Machine Learning and Rule Scheduling in a Job-Shop Production Control System
+zhang2021collaborative,W3127083515,10.1109/tcyb.2021.3050141,Collaborative Multifidelity-Based Surrogate Models for Genetic Programming in Dynamic Flexible Job Shop Scheduling
+zhao2021dynamic,W3197534999,10.1109/access.2021.3110242,Dynamic Jobshop Scheduling Algorithm Based on Deep Q Network
+wang2021evolutionary,W3123950820,10.1016/j.jclepro.2021.126093,Evolutionary game based real-time scheduling for energy-efficient distributed and flexible job shop
+pol2021global,W3159520569,10.5220/0010455805150526,Global Reward Design for Cooperative Agents to Achieve Flexible Production Control under Real-time Constraints
+otala2021graph,W3164085978,10.3390/app11114741,Graph-Based Modeling in Shop Scheduling Problems: Review and Extensions
+yang2021intelligent,W3126900429,10.3390/s21031019,Intelligent Decision-Making of Scheduling for Dynamic Permutation Flowshop via Deep Reinforcement Learning
+cunha2021intelligent,W3154482021,10.3390/app11083710,Intelligent Scheduling with Reinforcement Learning
+zhao2021iterated,W3137007432,10.1109/tase.2021.3062994,Iterated Greedy Algorithms for Flow-Shop Scheduling Problems: A Tutorial
+kwon2021matrix,W3175764193,10.48550/arxiv.2106.11113,Matrix Encoding Networks for Neural Combinatorial Optimization
+cho2021minimize,W4212778718,10.1093/jcde/qwab068,Minimize makespan of permutation flowshop using pointer network
+luo2021multi,W3200018754,10.1080/00207543.2021.1975057,Multi-resource constrained dynamic workshop scheduling based on proximal policy optimisation
+he2021multiobjective,W3128122525,10.1109/tii.2021.3056425,Multiobjective Optimization of Energy-Efficient JOB-Shop Scheduling With Dynamic Reference Point-Based Fuzzy Relative Entropy
+zhang2021multitask,W3136536335,10.1109/tcyb.2021.3065340,Multitask Genetic Programming-Based Generative Hyperheuristics: A Case Study in Dynamic Scheduling
+lang2021neuroevolution,W3126845732,10.1016/j.eswa.2021.114666,NeuroEvolution of augmenting topologies for solving a two-stage hybrid flow shop scheduling problem: A comparison of different solution strategies
+park2021schedulenet,W3166146794,10.48550/arxiv.2106.03051,ScheduleNet: Learn to solve multi-agent scheduling problems with reinforcement learning
+shao2021self,W3197149821,10.3837/tiis.2021.08.016,Self-Supervised Long-Short Term Memory Network for Solving Complex Job Shop Scheduling Problem
+popper2021simultaneous,W3215999497,10.1016/j.procir.2021.11.257,Simultaneous Production and AGV Scheduling using Multi-Agent Deep Reinforcement Learning
+khuntiyaporn2021multiple,W4205486616,10.1109/isai-nlp54397.2021.9678152,The Multiple Objectives Flexible Jobshop Scheduling Using Reinforcement Learning
+zhao2022hyperheuristic,W4293258823,10.1109/tcyb.2022.3192112,A Hyperheuristic With Q-Learning for the Multiobjective Energy-Efficient Distributed Blocking Flow Shop Scheduling Problem
+li2022learning,W4285106612,10.1109/tevc.2022.3175832,A Learning-Based Memetic Algorithm for Energy-Efficient Flexible Job-Shop Scheduling With Type-2 Fuzzy Processing Time
+pan2022learning,W4312819473,10.1109/tevc.2022.3219238,A Learning-Based Multipopulation Evolutionary Optimization for Flexible Job Shop Scheduling Problem With Finite Transportation Resources
+zhao2022pareto,W4313137077,10.1109/tii.2022.3220860,A Pareto-Based Discrete Jaya Algorithm for Multiobjective Carbon-Efficient Distributed Blocking Flow Shop Scheduling Problem
+palacio2022q,W4226193309,10.1016/j.procir.2022.02.183,A Q-Learning algorithm for flexible job shop scheduling in a real-world manufacturing scenario
+zhao2022reinforcement,W4312591611,10.1109/tase.2022.3212786,A Reinforcement Learning Driven Artificial Bee Colony Algorithm for Distributed Heterogeneous No-Wait Flowshop Scheduling Problem With Sequence-Dependent Setup Times
+sun2022deep,W4295048774,10.1049/cim2.12060,A deep reinforcement learning based approach for dynamic distributed blocking flowshop scheduling with job insertions
+neufeld2022systematic,W4294495783,10.1016/j.ejor.2022.08.009,A systematic review of multi-objective hybrid flow shop scheduling
+serranoruiz2022development,W4221055704,10.1016/j.jmsy.2022.03.011,Development of a multidimensional conceptual model for job shop smart manufacturing scheduling from the Industry 4.0 perspective
+chang2022digital,W4295204328,10.1177/09544054221121934,Digital twin and deep reinforcement learning enabled real-time scheduling for complex product flexible shop-floor
+juros2022exact,W4283656865,10.23919/mipro55190.2022.9803345,Exact solving scheduling problems accelerated by graph neural networks
+chang2022hierarchical,W4312124164,10.3390/machines10121195,Hierarchical Reinforcement Learning for Multi-Objective Real-Time Flexible Scheduling in a Smart Shop Floor
+xu2022intelligent,W4309332046,10.1080/0305215x.2022.2141236,Intelligent scheduling of double-deck traversable cranes based on deep reinforcement learning
+karimimamaghan2022learning,W4226164141,10.1016/j.ejor.2022.03.054,Learning to select operators in meta-heuristics: An integration of Q-learning into the iterated greedy algorithm for the permutation flowshop scheduling problem
+lin2022learning,W4205825338,10.1109/tase.2021.3129439,Learning-Based Grey Wolf Optimizer for Stochastic Flexible Job Shop Scheduling
+johnson2022multi,W4285119889,10.1109/lra.2022.3184795,Multi-Agent Reinforcement Learning for Real-Time Dynamic Production Scheduling in a Robot Assembly Cell
+xi2022q,W4288048318,10.23919/csms.2022.0002,Q-Learning-Based Teaching-Learning Optimization for Distributed Two-Stage Hybrid Flow Shop Scheduling with Fuzzy Processing Time
+yang2022real,W4306377668,10.1016/j.aei.2022.101776,Real-time scheduling for distributed permutation flowshops with dynamic job arrivals using deep reinforcement learning
+zhao2023cooperative,W4361861314,10.1109/tsmc.2023.3256484,A Cooperative Scatter Search With Reinforcement Learning Mechanism for the Distributed Permutation Flowshop Scheduling Problem With Sequence-Dependent Setup Times
+zhao2023drl,W4376481101,10.1109/tase.2023.3271666,A DRL-Based Reactive Scheduling Policy for Flexible Job Shops With Random Job Arrivals
+grumbach2023memetic,W4383200136,10.1109/access.2023.3292548,A Memetic Algorithm With Reinforcement Learning for Sociotechnical Production Scheduling
+perez2023q,W4376958527,10.32473/flairs.36.133366,A Q-Learning Proposal for Tuning Genetic Algorithms in Flexible Job Shop Scheduling Problems
+vivekanandan2023reinforcement,W4367853272,10.3390/make5020025,A Reinforcement Learning Approach for Scheduling Problems with Improved Generalization through Order Swapping
+zhao2023multi,W4386741446,10.1080/00207543.2023.2254858,A multi-objective discrete differential evolution algorithm for energy-efficient distributed blocking flow shop scheduling problem
+zhang2023new,W4313826811,10.1080/0305215x.2022.2085259,A new job priority rule for the NEH-based heuristic to minimize makespan in permutation flowshops
+monaci2023actor,W4385431284,10.1016/j.ejor.2023.07.037,An actor-critic algorithm with policy gradients to solve the job shop scheduling problem using deep double recurrent agents
+luo2023deep,W4379382545,10.1109/jiot.2023.3283056,Deep-Reinforcement-Learning-Based Production Scheduling in Industrial Internet of Things
+li2023double,W4388145540,10.1109/tase.2023.3327792,Double DQN-Based Coevolution for Green Distributed Heterogeneous Hybrid Flowshop Scheduling With Multiple Priorities of Jobs
+xu2023genetic,W4321021033,10.1109/tevc.2023.3244607,Genetic Programming With Lexicase Selection for Large-Scale Dynamic Flexible Job Shop Scheduling
+liu2023integrating,W4386088253,10.1109/tase.2023.3303175,Integrating Machine Learning and Mathematical Optimization for Job Shop Scheduling
+tremblet2023makespan,W4385812908,10.1080/00207543.2023.2245918,Makespan estimation in a flexible job-shop scheduling environment using machine learning
+gong2023multi,W4389134316,10.3390/pr11123321,Multi-Objective Flexible Flow Shop Production Scheduling Problem Based on the Double Deep Q-Network Algorithm
+iklassov2023study,W4385768085,10.24963/ijcai.2023/594,On the Study of Curriculum Learning for Inferring Dispatching Policies on the Job Shop Scheduling
+xin2023simultaneous,W4385756415,10.1109/tase.2023.3301656,Simultaneous Scheduling of Processing Machines and Automated Guided Vehicles via a Multi-View Modeling-Based Hybrid Algorithm
+wang2023sustainable,W4389352399,10.1109/tevc.2023.3339558,Sustainable Scheduling of Distributed Flow Shop Group: A Collaborative Multi-Objective Evolutionary Algorithm Driven by Indicators
+chen2023two,W4318140910,10.48550/arxiv.2301.09703,Two-Stage Learning For the Flexible Job Shop Scheduling Problem
+zhang2024decomposition,W4391249051,10.1109/tevc.2024.3359120,A Decomposition-Based Evolutionary Algorithm With Clustering and Hierarchical Estimation for Multiobjective Fuzzy Flexible Jobshop Scheduling
+wang2024knowledge,W4400433337,10.1109/tase.2024.3422473,A Knowledge-Driven Cooperative Coevolutionary Algorithm for Integrated Distributed Production and Transportation Scheduling Problem
+yan2024learning,W4396877709,10.1109/tevc.2024.3400043,A Learning-Assisted Bi-Population Evolutionary Algorithm for Distributed Flexible Job-Shop Scheduling With Maintenance Decisions
+zhao2024reinforcement,W4404321458,10.1016/j.asoc.2024.112461,A reinforcement learning hyper-heuristic algorithm for the distributed flowshops scheduling problem under consideration of emergency order insertion
+tao2024iterated,W4401567670,10.1109/tevc.2024.3443874,An Iterated Greedy Algorithm With Reinforcement Learning for Distributed Hybrid Flowshop Problems With Job Merging
+zhao2024dual,W4402351995,10.1109/ijcnn60899.2024.10649988,Dual Dynamic Attention Network for Flexible Job Scheduling with Reinforcement Learning
+chen2024dynamic,W4393356864,10.3390/s24072251,Dynamic Intelligent Scheduling in Low-Carbon Heterogeneous Distributed Flexible Job Shops with Job Insertions and Transfers
+li2024evolutionary,W4399564444,10.1016/j.engappai.2024.108775,Evolutionary computation and reinforcement learning integrated algorithm for distributed heterogeneous flowshop scheduling
+li2024flexible,W4396595896,10.26599/tst.2023.9010141,Flexible Job Shop Composite Dispatching Rule Mining Approach Based on an Improved Genetic Programming Algorithm
+xu2024genetic,W4393973159,10.1109/mci.2024.3363970,Genetic Programming and Reinforcement Learning on Learning Heuristics for Dynamic Scheduling: A Preliminary Comparison
+lee2024graph,W4404056509,10.1109/tase.2024.3486919,Graph-Based Imitation Learning for Real-Time Job Shop Dispatcher
+tang2024integrated,W4400450885,10.1080/00207543.2024.2373426,Integrated scheduling of multi-objective lot-streaming hybrid flowshop with AGV based on deep reinforcement learning
+abgaryan2024llms,W4402427360,10.48550/arxiv.2408.06993,LLMs can Schedule
+shao2024mql,W4396817379,10.1109/tevc.2024.3399314,MQL-MM: A Meta-Q-Learning-Based Multiobjective Metaheuristic for Energy-Efficient Distributed Fuzzy Hybrid Blocking Flow-Shop Scheduling Problem
+ying2024minimising,W4401251950,10.1080/00207543.2024.2383781,Minimising makespan in distributed assembly hybrid flowshop scheduling problems
+johnson2024multi,W4403675387,10.1109/case59546.2024.10711538,Multi-Agent Scheduler for the Continuous Dynamic Flexible Job Shop Scheduling Problem
+xu2024niching,W4396564048,10.1109/tevc.2024.3395699,Niching Genetic Programming to Learn Actions for Deep Reinforcement Learning in Dynamic Flexible Scheduling
+chen2024real,W4399831858,10.1016/j.aei.2024.102632,Real-time scheduling for two-stage assembly flowshop with dynamic job arrivals by deep reinforcement learning
+chen2024reinforcement,W4401286814,10.1016/j.jmsy.2024.07.011,Reinforcement learning for distributed hybrid flowshop scheduling problem with variable task splitting towards mass personalized manufacturing
+pirnay2024self,W4393178239,10.48550/arxiv.2403.15180,"Self-Improvement for Neural Combinatorial Optimization: Sample without Replacement, but Improvement"
+corsini2024self,W4415795998,10.52202/079017-3349,Self-Labeling the Job Shop Scheduling Problem
+david2024study,W4403561599,10.1016/j.jmsy.2024.09.019,Study on the application of single-agent and multi-agent reinforcement learning to dynamic scheduling in manufacturing environments with growing complexity: Case study on the synthesis of an industrial IoT Test Bed
+guo2024marriage,W4400618071,10.1016/j.eswa.2024.124779,The marriage of operations research and reinforcement learning: Integration of NEH into Q-learning algorithm for the permutation flowshop scheduling problem
+xu2025deep,W4406025922,10.3390/pr13010095,A Deep Reinforcement Advantage Actor-Critic-Based Co-Evolution Algorithm for Energy-Aware Distributed Heterogeneous Flexible Job Shop Scheduling
+bao2025end,W4413677488,10.1109/tcyb.2025.3594063,An End-to-End Framework for Energy-Efficient Cascaded Dual-Shop Collaborative Scheduling With Mating Operations
+li2025end,W4406751661,10.1080/00207543.2024.2449240,An end-to-end decentralised scheduling framework based on deep reinforcement learning for dynamic distributed heterogeneous flowshop scheduling
+wang2025dual,W4413271707,10.1016/j.cor.2025.107216,Dual-resource flexible job shop scheduling considering worker proficiency differences
+marques2025dynamic,W4413922798,10.1016/j.cie.2025.111471,Dynamic dispatching rule selection for the job shop scheduling problem
+yi2025dynamic,W4413865498,10.1080/00207543.2025.2550454,Dynamic flexible job shop scheduling problem considering multiple types of dynamic events
+shao2025energy,W4411172093,10.1109/tsmc.2025.3572378,Energy-Efficiency Oriented Distributed Heterogeneous Hybrid Flow Shop Scheduling With Multilevelled Mixed-Model Assembly
+xu2025graph,W4411504298,10.1016/j.neucom.2025.130636,Graph neural architecture for dynamic hybrid flowshop: Addressing stochastic events and uncertain processing sequences
+li2025llm,W4409019245,10.1109/tevc.2025.3556186,LLM-Assisted Automatic Memetic Algorithm for Lot-Streaming Hybrid Job Shop Scheduling With Variable Sublots
+chen2025optimizing,W4407782832,10.1109/tevc.2025.3543770,Optimizing Dynamic Flexible Job Shop Scheduling Using an Evolutionary Multitask Optimization Framework and Genetic Programming
+xu2025solving,W4407032065,10.3390/pr13020386,Solving Dynamic Multi-Objective Flexible Job Shop Scheduling Problems Using a Dual-Level Integrated Deep Q-Network Approach
+yu2026automated,W7124954165,10.1109/tevc.2026.3655772,Automated Scheduling Heuristic Generation and Evaluation via Large Language Model
+remmerden2026generalizing,W4414596103,10.48550/arxiv.2509.10303,Generalizing Beyond Suboptimality: Offline Reinforcement Learning Learns Effective Scheduling through Random Solutions
+reijnen2026job,W4386185397,10.1007/s10472-026-10007-3,Job shop scheduling benchmark: environments and instances for learning and non-learning methods
+teymourifar2018neural,W2788797456,10.13189/ujam.2018.060101,A Neural Network-based Hybrid Method to Generate Feasible Neighbors for Flexible Job Shop Scheduling Problem
+azadeh2018efficient,W2801701898,10.1007/s00521-018-3368-6,"An efficient simulation–neural network–genetic algorithm for flexible flow shops with sequence-dependent setup times, job deterioration and learning effects"
+anon2018dynamic,W2946639822,,Dynamic job shop scheduling in human-machine manufacturing systems: Deep reinforcement learning approach
+dhingra2018minimization,W3187085473,,Minimization of Makespan and Total Tardiness in a Flow Shop Scheduling Using Artificial Neural Network
+laha2018modeling,W2890136567,10.1007/978-3-030-00612-9_10,Modeling of Flow Shop Scheduling with Effective Training Algorithms-Based Neural Networks
+muharni2018prediction,W2898431330,10.1051/matecconf/201821804004,Prediction of Grinding Work Roll Demand in a Job Shop Company By using Artificial Neural Network and ARIMA Method
+zhang2018real,W4256253225,10.1109/wsc.2018.8632524,REAL-TIME BATCHING IN JOB SHOPS BASED ON SIMULATION AND REINFORCEMENT LEARNING
+mendezhernandez2019multi,W2972502084,10.1007/978-3-030-30487-4_44,A Multi-objective Reinforcement Learning Algorithm for JSSP
+zhang2019novel,W2993936449,10.2507/ijsimm18(4)co18,A Novel Job-Shop Scheduling Strategy Based on Particle Swarm Optimization and Neural Network
+han2019reinforcement,W2982233612,10.3390/a12110222,A Reinforcement Learning Method for a Hybrid Flow-Shop Scheduling Problem
+kumar2019flow,W2955684684,10.5958/2320-3226.2019.00007.9,A flow shop scheduling algorithm based on artificial neural network
+jong2019generalised,W2935969359,10.1080/0951192x.2019.1599430,"A generalised makespan estimation for shop scheduling problems, using visual data and a convolutional neural network"
+cunha2019deep,W2924645442,10.1007/978-3-030-14347-3_34,Deep Reinforcement Learning as a Job Shop Scheduling Solver: A Literature Review
+kuhnle2019design,W2955103819,10.1016/j.procir.2019.03.041,"Design, Implementation and Evaluation of Reinforcement Learning for an Adaptive Order Dispatching in Job Shop Manufacturing Systems"
+zang2019hybrid,W2959200652,10.1155/2019/7172842,Hybrid Deep Neural Network Scheduler for Job-Shop Problem Based on Convolution Two-Dimensional Transformation
+erick2019improving,W2982096755,10.1007/978-3-030-33749-0_13,Improving Hyper-heuristic Performance for Job Shop Scheduling Problems Using Neural Networks
+bar2019multi,W3011279400,10.1109/ai4i46381.2019.00014,Multi-Agent Reinforcement Learning for Job Shop Scheduling in Flexible Manufacturing Systems
+tahsien2020neural,W3119858916,,A Neural Network Guided Genetic Algorithm for Flexible Flow Shop Scheduling Problem with Sequence Dependent Setup Time
+kumar2020new,W3105478855,10.4018/ijssmet.2021010105,A New Approach for Solving the Flow Shop Scheduling Problem Through Neural Network Technique With Known Breakdown Time and Weights of Jobs
+kumar2020neural,W4243647383,10.1504/ijpmb.2020.106144,A neural network-based algorithm for flow shop scheduling problems under fuzzy environment
+chen2020self,W3082377584,10.1016/j.cie.2020.106778,A self-learning genetic algorithm based on reinforcement learning for flexible job-shop scheduling problem
+liu2020actor,W3016938688,10.1109/access.2020.2987820,Actor-Critic Deep Reinforcement Learning for Solving Job Shop Scheduling Problems
+anon2020deep,W3034954238,,Deep Reinforcement Learning Based Scheduler for Flexible Job Shops with Sequence Dependent Setups
+luo2020dynamic,W3009389630,10.1016/j.asoc.2020.106208,Dynamic scheduling for flexible job shop with new job insertions by deep reinforcement learning
+heger2020dynamically,W3146922002,10.1109/wsc48552.2020.9383903,Dynamically Changing Sequencing Rules with Reinforcement Learning in a Job Shop System With Stochastic Influences
+lang2020evolving,W3004706219,10.24251/hicss.2020.160,Evolving Neural Networks to Solve a Two-Stage Hybrid Flow Shop Scheduling Problem with Family Setup Times
+lang2020integration,W3147164456,10.1109/wsc48552.2020.9383997,Integration of Deep Reinforcement Learning and Discrete-Event Simulation for Real-Time Scheduling of a Flexible Job Shop Production
+sim2020job,W3118265246,10.1109/ieem45057.2020.9309776,Job Shop Scheduling Problem Neural Network Solver with Dispatching Rules
+eguchi2020job,W3137971423,10.1299/jsmemecj.2020.s14205,Job shop scheduling using genetic algorithm incorporating priority rule: Learning the priority rule using neural network
+zhang2020learning,W3094181369,10.48550/arxiv.2010.12367,Learning to Dispatch for Job Shop Scheduling via Deep Reinforcement Learning
+jimenez2020multi,W3005944338,10.1007/978-3-030-41913-4_1,Multi-Agent Reinforcement Learning Tool for Job Shop Scheduling Problems
+kumar2020optimisation,W4236597654,10.1504/ijcsm.2020.106389,Optimisation of makespan of a flow shop problem using multi layer neural network
+amalia2020rancangan,W3108969531,,Rancangan penjadwalan job shop pada produk stamping parts dengan metode backpropagation neural network (BPNN) untuk minimasi mean tardiness pada PT.XYZ
+altenmuller2020reinforcement,W3034141843,10.1007/s11740-020-00967-8,Reinforcement learning for an intelligent and autonomous production control of complex job-shops under time constraints
+li2020solving,W3114288607,10.1109/ictai50040.2020.00052,Solving Open Shop Scheduling Problem via Graph Attention Neural Network
+schlebusch2020solving,W3115345049,10.26041/fhnw-3437,Solving the Job-Shop Scheduling Problem with Reinforcement Learning
+han2021deep,W3173097263,10.2507/ijsimm20-2-co7,A Deep Reinforcement Learning Based Solution for Flexible Job Shop Scheduling Problem
+marchesano2021deep,W3212682793,10.1016/j.ifacol.2021.08.006,A Deep Reinforcement Learning approach for the throughput control of a Flow-Shop production system
+ni2021multi,W3166794154,10.1145/3447548.3467135,A Multi-Graph Attributed Reinforcement Learning based Optimization Algorithm for Large-scale Hybrid Flow Shop Scheduling Problem
+tassel2021reinforcement,W3141175846,10.48550/arxiv.2104.03760,A Reinforcement Learning Environment For Job-Shop Scheduling
+belsare2021deep,W4292952790,10.17760/d20429179,A deep reinforcement learning approach for an adaptive job shop scheduling
+tian2021dynamic,W3140564505,10.14743/apem2021.1.382,A dynamic job-shop scheduling model based on deep learning
+long2021self,W3209424396,10.1002/cpe.6658,A self‐learning artificial bee colony algorithm based on reinforcement learning for a flexible job‐shop scheduling problem
+qin2021adapting,W4253851604,10.1109/acait53529.2021.9731228,Adapting a reinforcement learning method for the distributed blocking hybrid flow shop scheduling problem
+chen2021effective,W3207812994,10.1016/j.cie.2021.107738,An Effective Multi-population Grey Wolf Optimizer based on Reinforcement Learning for Flow Shop Scheduling Problem with Multi-machine Collaboration
+said2021online,W4285328373,10.1109/csci54926.2021.00095,An Online Reinforcement Learning Approach for Solving the Dynamic Flexible Job-Shop Scheduling Problem for Multiple Products and Constraints
+luo2021improved,W3152570195,10.1088/1742-6596/1848/1/012029,An improved deep reinforcement learning approach for the dynamic job shop scheduling problem with random job arrivals
+yan2021autonomous,W3215848916,10.1109/mlise54096.2021.00049,Autonomous decision-making method of transportation process for flexible job shop scheduling problem based on reinforcement learning
+villanuevajimenez2021decision,W3186567534,10.1109/access.2021.3099342,Decision-Making System Based on a Fuzzy Hierarchical Analysis Process and an Artificial Neural Network for Flow Shop Machine Scheduling Model Under Uncertainty
+pan2021deep,W3209989022,10.1109/tetci.2021.3098354,Deep Reinforcement Learning Based Optimization Algorithm for Permutation Flow-Shop Scheduling
+cunha2021development,W3170336291,10.1007/978-3-030-71187-0_43,Development of a Reinforcement Learning System to Solve the Job Shop Problem
+park2021digital,W3130723161,10.1080/00207543.2021.1884309,Digital twin application with horizontal coordination for reinforcement-learning-based production control in a re-entrant job shop
+ekeris2021discovering,W3196284612,10.15488/11231,Discovering Heuristics And Metaheuristics For Job Shop Scheduling From Scratch Via Deep Reinforcement Learning
+kim2021dueling,W3207875603,10.5370/kiee.2021.70.10.1497,Dueling double Q-learning based reinforcement learning approach for the flow shop scheduling problem
+marchesano2021dynamic,W3196819410,10.1007/978-3-030-85874-2_16,Dynamic Scheduling in a Flow Shop Using Deep Reinforcement Learning
+wang2021dynamic,W3134664017,10.1016/j.comnet.2021.107969,Dynamic job-shop scheduling in smart manufacturing using deep reinforcement learning
+luo2021dynamic,W3176897893,10.1016/j.cie.2021.107489,Dynamic multi-objective scheduling for flexible job shop by deep reinforcement learning
+kardos2021dynamic,W3132026228,10.1016/j.procir.2020.05.210,Dynamic scheduling in a job-shop production system with reinforcement learning
+heger2021dynamically,W3183714391,10.1080/00207543.2021.1943762,Dynamically adjusting the k -values of the ATCS rule in a flexible flow shop scenario with reinforcement learning
+magalhaes2021encoder,W4206941916,10.1109/ssci50451.2021.9659849,Encoder-Decoder Neural Network Architecture for solving Job Shop Scheduling Problems using Reinforcement Learning
+kuhnle2021explainable,W3199772947,10.1080/00207543.2021.1972179,Explainable reinforcement learning in production control of job shop manufacturing system
+feng2021flexible,W4253180363,10.1109/acait53529.2021.9731322,Flexible Job Shop Scheduling Based on Deep Reinforcement Learning
+yang2021intelligent-2,W3156071039,10.1109/iaeac50856.2021.9390893,Intelligent Scheduling for Permutation Flow Shop with Dynamic Job Arrival via Deep Reinforcement Learning
+eguchi2021learning,W4285520650,10.1299/jsmelem.2021.10.175-186,Learning Priority Rule using Neural Network for Job Shop Scheduling with regard to Weighted Tardiness
+park2021learning,W3128766876,10.1080/00207543.2020.1870013,Learning to schedule job-shop problems: representation and policy learning using graph neural network and reinforcement learning
+wang2021manufacturing,W4200354969,10.2507/ijsimm20-4-co19,Manufacturing Capacity Evaluation of Smart Job-Shop Based on Neural Network
+anon2021manufacturing,W3127320171,10.5220/0010202405890597,Manufacturing Control in Job Shop Environments with Reinforcement Learning
+brammer2021permutation,W3164334189,10.1016/j.ejor.2021.08.007,Permutation flow shop scheduling with multiple lines and demand plans using reinforcement learning
+luo2021real,W3194871405,10.1109/tase.2021.3104716,Real-Time Scheduling for Dynamic Partial-No-Wait Multiobjective Flexible Job Shop by Deep Reinforcement Learning
+lee2021reinforcement,W3133110488,10.1080/00207543.2021.1887533,Reinforcement learning for robotic flow shop scheduling with processing time variations
+liang2021research,W3216793398,10.1109/iccsnt53786.2021.9615396,Research and Application of Improved Probabilistic Neural Network Algorithm in Dynamics of Flexible Job-shop under the Situation of Arrival of New Workpiece
+bar2021scaling,W4231533411,10.51202/9783181023921-505,Scaling a Reinforcement Learning Approach for Online Job Shop Scheduling in Flexible Manufacturing Systems to Various Products
+shah2021selecting,W4231929282,10.32920/ryerson.14644443,Selecting a Mix of Dispatching Rules for a Job Shop by Using Artificial Neural Networks
+ren2021solving,W3126637969,10.1016/j.aej.2021.01.030,Solving flow-shop scheduling problem with a reinforcement learning algorithm that generalizes the value function with neural network
+cunha2021solving,W3166527644,10.1007/978-3-030-71187-0_55,Solving the Job Shop Scheduling Problem with Reinforcement Learning: A Statistical Analysis
+popper2021utilizing,W3213202163,10.1109/iceccme52200.2021.9590925,Utilizing Multi-Agent Deep Reinforcement Learning For Flexible Job Shop Scheduling Under Sustainable Viewpoints
+vespoli2022deep,W4296167561,10.3233/faia220269,A Deep Learning Approach for the Performance Estimation of a Stochastic CONWIP Flow-Shop System
+zeng2022deep,W4309345803,10.1109/smc53654.2022.9945107,A Deep Reinforcement Learning Approach to Flexible Job Shop Scheduling
+chen2022deep,W4226230002,10.1109/tii.2022.3167380,A Deep Reinforcement Learning Framework Based on an Attention Mechanism and Disjunctive Graph Embedding for the Job-Shop Scheduling Problem
+liu2022dual,W4361191295,10.16183/j.cnki.jsjtu.2021.215,A Dual-System Reinforcement Learning Method for Flexible Job Shop Dynamic Scheduling
+du2022reinforcement,W4304481271,10.1109/tnnls.2022.3208942,A Reinforcement Learning Approach for Flexible Job Shop Scheduling Problem With Crane Transportation and Setup Times
+zhao2022reinforcement-2,W4312441670,10.1109/tii.2022.3218645,A Reinforcement Learning Driven Cooperative Meta-Heuristic Algorithm for Energy-Efficient Distributed No-Wait Flow-Shop Scheduling With Sequence-Dependent Setup Time
+liu2022graph,W4281789008,10.1016/j.ins.2022.06.017,A graph neural networks-based deep Q-learning approach for job shop scheduling problems in traffic management
+lei2022multi,W4282946405,10.1016/j.eswa.2022.117796,A multi-action deep reinforcement learning framework for flexible Job-shop scheduling problem
+cai2022novel,W4220976805,10.1080/00207543.2022.2031331,A novel shuffled frog-leaping algorithm with reinforcement learning for distributed assembly hybrid flow shop scheduling
+li2022reinforcement,W4229334149,10.1016/j.eswa.2022.117380,A reinforcement learning based RMOEA/D for bi-objective fuzzy flexible job shop scheduling
+zhao2022reinforcement-3,W4280618336,10.1080/00207543.2022.2070786,A reinforcement learning-driven brain storm optimisation algorithm for multi-objective energy-efficient distributed assembly no-wait flow shop scheduling problem
+shao2022adaptive,W4286656429,10.1109/access.2022.3188765,An Adaptive Job Shop Scheduler Using Multilevel Convolutional Neural Network and Iterative Local Search
+zhu2022adaptive,W4294967807,10.1155/2022/1672166,An Adaptive Reinforcement Learning-Based Scheduling Approach with Combination Rules for Mixed-Line Job Shop Production
+chen2022end,W4285732480,10.3390/machines10070573,An End-to-End Deep Learning Method for Dynamic Job Shop Scheduling Problem
+zhao2022end,W4281395180,10.1109/cscwd54268.2022.9776116,An End-to-End Deep Reinforcement Learning Approach for Job Shop Scheduling
+lei2022end,W4312867000,10.1109/ijcnn55064.2022.9892005,An End-to-end Hierarchical Reinforcement Learning Framework for Large-scale Dynamic Flexible Job-shop Scheduling Problem
+zhang2022effective,W4225410721,10.1016/j.eswa.2022.117460,An effective two-stage algorithm based on convolutional neural network for the bi-objective flexible job shop scheduling problem with machine breakdown
+wang2022cea,W4308331859,10.3389/fenvs.2022.1059451,CEA-FJSP: Carbon emission-aware flexible job-shop scheduling based on deep reinforcement learning
+yang2022deep,W4291520158,10.1007/978-3-031-13832-4_39,Deep Reinforcement Learning Algorithm for Permutation Flow Shop Scheduling Problem
+marchesano2022deep,W4296054740,10.3233/faia220268,Deep Reinforcement Learning Approach for Maintenance Planning in a Flow-Shop Scheduling Problem
+gil2022deep,W4296312564,10.3390/app12189332,Deep Reinforcement Learning Approach for Material Scheduling Considering High-Dimensional Environment of Hybrid Flow-Shop Problem
+nahhas2022deep,W4206680871,10.24251/hicss.2022.206,Deep Reinforcement Learning Techniques For Solving Hybrid Flow Shop Scheduling Problems: Proximal Policy Optimization (PPO) and Asynchronous Advantage Actor-Critic (A3C)
+yan2022deep,W4221069370,10.3390/machines10030210,Deep Reinforcement Learning for Distributed Flow Shop Scheduling with Flexible Maintenance
+chang2022deep,W4224044544,10.3390/pr10040760,Deep Reinforcement Learning for Dynamic Flexible Job Shop Scheduling with Random Job Arrival
+elsayed2022deep,W4288475307,10.32604/cmc.2022.030803,Deep Reinforcement Learning-Based Job Shop Scheduling of燬mart燤anufacturing
+liu2022deep,W4223536612,10.1080/00207543.2022.2058432,Deep reinforcement learning for dynamic scheduling of a flexible job shop
+zhang2022deepmag,W4308487886,10.1016/j.knosys.2022.110083,DeepMAG: Deep reinforcement learning with multi-agent graphs for flexible job shop scheduling
+oh2022distributional,W4285130537,10.1093/jcde/qwac044,Distributional reinforcement learning with the independent learners for flexible job shop scheduling problem with high variability
+zhang2022dynamic,W4224865604,10.3390/su14095177,Dynamic Scheduling Method for Job-Shop Manufacturing Systems by Deep Reinforcement Learning with Proximal Policy Optimization
+zhang2022dynamic-2,W4320148124,10.1007/978-981-19-8915-5_44,Dynamic Scheduling Method of Multi-objective Job Shop Based on Reinforcement Learning
+zhang2022dynamic-3,W4284711157,10.1016/j.rcim.2022.102412,Dynamic job shop scheduling based on deep reinforcement learning for multi-agent manufacturing systems
+marchesano2022dynamic,W4312811232,10.1016/j.ifacol.2022.10.177,Dynamic scheduling of a due date constrained flow shop with Deep Reinforcement Learning
+kotary2022fast,W3205640864,10.1609/aaai.v36i7.20685,Fast Approximations for Job Shop Scheduling: A Lagrangian Dual Deep Learning Method
+song2022flexible,W4285024875,10.1109/tii.2022.3189725,Flexible Job-Shop Scheduling via Graph Neural Network and Deep Reinforcement Learning
+carrino2022hybrid,W4225088766,10.5281/zenodo.6505061,Hybrid Flow Shop Optimization Using Multi-Agent Deep Reinforcement Learning
+zeng2022hybrid,W4221151067,10.48550/arxiv.2201.00548,Hybrid intelligence for dynamic job-shop scheduling with deep reinforcement learning and attention mechanism
+wang2022independent,W4309568351,10.1016/j.jmsy.2022.11.001,Independent double DQN-based multi-agent reinforcement learning approach for online two-stage hybrid flow shop scheduling with batch machines
+du2022knowledge,W4210876519,10.1109/tetci.2022.3145706,Knowledge-Based Reinforcement Learning and Estimation of Distribution Algorithm for Flexible Job Shop Scheduling Problem
+liao2022learning,W4309676937,10.1109/smc53654.2022.9945585,Learning to Schedule Job-Shop Problems via Hierarchical Reinforcement Learning
+iklassov2022learning,W4281615078,10.48550/arxiv.2206.04423,Learning to generalize Dispatching rules on the Job Shop Scheduling
+dong2022minimizing,W4213441316,10.3390/app12052366,Minimizing the Late Work of the Flow Shop Scheduling Problem with a Deep Reinforcement Learning Based Approach
+jing2022multi,W4304692597,10.1007/s10845-022-02037-5,Multi-agent reinforcement learning based on graph convolutional network for flexible job shop scheduling
+burggraf2022multi,W4296626303,10.1016/j.procir.2022.09.024,Multi-agent-based deep reinforcement learning for dynamic flexible job shop scheduling
+wang2022multi,W4308571246,10.1016/j.asoc.2022.109717,Multi-objective reinforcement learning framework for dynamic flexible job shop scheduling problem with uncertain events
+chen2022optimal,W4288048359,10.23919/csms.2022.0007,Optimal Design of Flexible Job Shop Scheduling Under Resource Preemption Based on Deep Reinforcement Learning
+gao2022optimization,W4225148505,10.1088/1742-6596/2258/1/012019,Optimization of flow shop scheduling based on genetic algorithm with reinforcement learning
+yang2022real-2,W4313443357,10.1016/j.cirpj.2022.12.001,Real-time and concurrent optimization of scheduling and reconfiguration for dynamic reconfigurable flow shop using deep reinforcement learning
+layeb2022reinforcement,W4306877222,10.1007/978-3-031-19958-5_99,Reinforcement Learning Based Graphical User Interface to Solve the Permutation Flow Shop Problem
+bai2022reinforcement,W4312198990,10.1109/ieem55944.2022.9989643,Reinforcement Learning-based Job Shop Scheduling for Remanufacturing Production
+jungbluth2022reinforcement,W4285263819,10.1016/j.ifacol.2022.04.186,Reinforcement Learning-based Scheduling of a Job-Shop Process with Distributedly Controlled Robotic Manipulators for Transport Operations
+zhou2022reinforcement,W4220820234,10.1177/16878132221086120,Reinforcement learning for online optimization of job-shop scheduling in a smart manufacturing factory
+zhu2022research,W4311318738,10.1088/1742-6596/2402/1/012016,Research on a Real-time Job-shop Scheduling Method Based on Reinforcement Learning
+zhu2022research-2,W4309152355,10.3390/machines10111078,Research on an Adaptive Real-Time Scheduling Method of Dynamic Job-Shop Based on Reinforcement Learning
+grumbach2022robust,W4313334805,10.1007/s10845-022-02069-x,Robust-stable scheduling in dynamic flow shops based on deep reinforcement learning
+su2022self,W4225911843,10.1109/tcyb.2022.3158334,Self-Organizing Neural Scheduler for the Flexible Job Shop Problem With Periodic Maintenance and Mandatory Outsourcing Constraints
+bar2022skalierung,W4281488883,10.17560/atp.v63i5.2584,Skalierung der Online-Job-Shop-Planung durch Reinforcement Learning: In flexiblen Fertigungssystemen für verschiedene Produkte
+wang2022solving,W4309879851,10.1016/j.cor.2022.106095,Solving non-permutation flow-shop scheduling problem via a novel deep reinforcement learning approach
+yang2022using,W4213211863,10.1109/iccece54139.2022.9712705,Using Attention Mechanism to Solve Job Shop Scheduling Problem
+popper2022using,W4296625918,10.1016/j.procir.2022.09.039,Using Multi-Agent Deep Reinforcement Learning For Flexible Job Shop Scheduling Problems
+zeng2022you,W4286216973,10.36227/techrxiv.20324070,You Only Train Once: A highly generalizable reinforcement learning method for dynamic job shop scheduling problem
+pan2023knowledge,W4379117181,10.1109/tii.2023.3282313,A Knowledge-Guided End-to-End Optimization Framework Based on Reinforcement Learning for Flow Shop Scheduling
+inal2023multi,W4377097745,10.3390/su15108262,A Multi-Agent Reinforcement Learning Approach to the Dynamic Job Shop Scheduling Problem
+bao2023multi,W4381744427,10.1109/cscwd57460.2023.10152003,A Multi-action Reinforcement Learning Algorithm for Energy-efficiency Blocking Flow-shop Scheduling Problem
+demircivi2023new,W7241771280,,A New Reinforcement Learning Based Solution Approach for the Open Shop Scheduling Problem
+gao2023reinforcement,W4318818434,10.1007/978-3-031-24291-5_31,A Reinforcement Learning Approach for Solving Integrated Mass Customization Process Planning and Job-Shop Scheduling Problem in a Reconfigurable Manufacturing System
+zhou2023reinforcement,W4387459321,10.3390/biomimetics8060478,A Reinforcement Learning Approach to Robust Scheduling of Permutation Flow Shop
+li2023reinforcement,W4385383331,10.1016/j.asoc.2023.110658,A Reinforcement Learning-Artificial Bee Colony algorithm for Flexible Job-shop Scheduling Problem with Lot Streaming
+deng2023reinforcement,W4390075227,10.1109/tcyb.2023.3336656,A Reinforcement-Learning-Based 3-D Estimation of Distribution Algorithm for Fuzzy Distributed Hybrid Flow-Shop Scheduling Considering On-Time-Delivery
+shang2023study,W4387933221,10.1155/2023/4573352,A Study of Deep Learning Neural Network Algorithms and Genetic Algorithms for FJSP
+bao2023collaborative,W4386617600,10.1016/j.swevo.2023.101399,A collaborative iterated greedy algorithm with reinforcement learning for energy-aware distributed blocking flow-shop scheduling
+huang2023cooperative,W4387335068,10.1016/j.cie.2023.109650,A cooperative hierarchical deep reinforcement learning based multi-agent method for distributed job shop scheduling problem with random job arrivals
+liu2023deep,W4379162902,10.1016/j.cor.2023.106294,A deep multi-agent reinforcement learning approach to solve dynamic job shop scheduling problem
+zhao2023knowledge,W4379115244,10.1016/j.eswa.2023.120571,A knowledge-driven cooperative scatter search algorithm with reinforcement learning for the distributed blocking flow shop scheduling problem
+huang2023novel,W4381093805,10.1016/j.jmsy.2023.06.007,A novel priority dispatch rule generation method based on graph neural network and reinforcement learning for distributed job-shop scheduling
+gu2023self,W4320480845,10.1007/s10489-023-04479-7,A self-learning discrete salp swarm algorithm based on deep reinforcement learning for dynamic job shop scheduling problem
+liu2023self,W4362551446,10.3233/jifs-224624,A self-learning interior search algorithm based on reinforcement learning for energy-aware job shop scheduling problem with outsourcing option
+wang2023simulated,W4389432509,10.1117/12.3011505,A simulated annealing genetic algorithm based on reinforcement learning for flexible job shop scheduling problem
+wu2023spatial,W4386057109,10.1016/j.cor.2023.106401,A spatial pyramid pooling-based deep reinforcement learning model for dynamic job-shop scheduling problem
+fang2023adaptive,W4366245270,10.1115/1.4062349,An Adaptive Job Shop Scheduling Mechanism for Disturbances by Running Reinforcement Learning in Digital Twin Environment
+tassel2023end,W4382866919,10.1609/icaps.v33i1.27243,An End-to-End Reinforcement Learning Approach for Job-Shop Scheduling Problems Based on Constraint Programming
+zhao2023actor,W4390419755,10.3934/mbe.2024062,An actor-critic framework based on deep reinforcement learning for addressing flexible job shop scheduling problems
+huang2023end,W4387035711,10.1016/j.eswa.2023.121756,An end-to-end deep reinforcement learning method based on graph neural network for distributed job-shop scheduling problem
+rangelmartinez2023application,W4387914496,10.1109/codit58514.2023.10284480,Application of Reinforcement Learning with Recurrent Neural Networks for Optimal Scheduling of Flow-Shop Systems Under Uncertainty
+oh2023applying,W4386713752,10.1007/978-3-031-43670-3_35,Applying Multi-agent Reinforcement Learning and Graph Neural Networks to Flexible Job Shop Scheduling Problem
+li2023co,W4386472940,10.1109/tsmc.2023.3305541,Co-Evolution With Deep Reinforcement Learning for Energy-Aware Distributed Heterogeneous Flexible Job Shop Scheduling
+yang2023combining,W4377289056,10.3390/pr11051571,Combining Reinforcement Learning Algorithms with Graph Neural Networks to Solve Dynamic Job Shop Scheduling Problems
+puiseau2023curriculum,W7124707089,10.15488/13422,Curriculum Learning in Job Shop Scheduling using Reinforcement Learning
+ghasemi2023deep,W4391381562,10.1109/wsc60868.2023.10407811,Deep Learning Enabling Digital Twin Applications in Production Scheduling: Case of Flexible Job Shop Manufacturing Environment
+ho2023deep,W4386323607,10.1109/icce-taiwan58799.2023.10226873,Deep Reinforcement Learning Based on Graph Neural Networks for Job-shop Scheduling
+wang2023deep,W4385377068,10.1007/978-981-99-4755-3_29,Deep Reinforcement Learning for Solving Distributed Permutation Flow Shop Scheduling Problem
+zhang2023deep,W4387093200,10.1016/j.jmsy.2023.09.009,Deep reinforcement learning for dynamic flexible job shop scheduling problem considering variable processing times
+zhou2023deep,W4392412495,10.1109/swc57546.2023.10449282,Deep reinforcement learning for large-scale flexible Job-shop dynamic scheduling problem
+luo2023deep-2,W4386858385,10.1109/icsp58490.2023.10248543,Deep reinforcement learning for solving hybrid flow shop scheduling problem with unrelated parallel machines
+serranoruiz2023deep,W7140305096,10.5281/zenodo.12623873,"Deep reinforcement learning for the job shop scheduling problem: reference axes for modelling, implementation and validation"
+dai2023dynamic,W4392943626,10.1109/cac59555.2023.10450226,Dynamic Flexible Job-Shop Scheduling Under Composite Rules with Deep Reinforcement Learning
+heik2023dynamic,W4379117133,10.1007/978-3-031-35501-1_52,Dynamic Job Shop Scheduling in an Industrial Assembly Environment Using Various Reinforcement Learning Techniques
+liang2023dynamic,W4389988753,10.1109/ictai59109.2023.00060,Dynamic Job Shop Scheduling via Deep Reinforcement Learning
+song2023dynamic,W4389794392,10.3390/pr11123434,Dynamic Job-Shop Scheduling Based on Transformer and Deep Reinforcement Learning
+liu2023dynamic,W4383752013,10.1109/tsmc.2023.3287655,Dynamic Job-Shop Scheduling Problems Using Graph Neural Network and Deep Reinforcement Learning
+zhao2023dynamic,W4389251407,10.1109/ccdc58219.2023.10326915,Dynamic flexible job shop scheduling algorithm based on deep reinforcement learning
+gan2023dynamic,W4365447428,10.1177/09544054231167086,Dynamic scheduling for dual-objective job shop with machine breakdown by reinforcement learning
+gui2023dynamic,W4366607179,10.1016/j.cie.2023.109255,Dynamic scheduling for flexible job shop using a deep reinforcement learning approach
+zhang2023dynamic,W4388088957,10.1016/j.cie.2023.109718,Dynamic scheduling for flexible job shop with insufficient transportation resources via graph neural network and deep reinforcement learning
+wu2023efficient,W4383535087,10.3390/pr11072018,Efficient Multi-Objective Optimization on Dynamic Flexible Job Shop Scheduling Using Deep Reinforcement Learning Approach
+su2023evolution,W4383199442,10.1016/j.asoc.2023.110596,Evolution strategies-based optimized graph reinforcement learning for solving dynamic job shop scheduling problem
+hasenbichler2023exploration,W7132728559,,Exploration of deep reinforcement learning based approaches to job-shop scheduling problems using discrete event simulations
+wang2023flexible,W4386590783,10.1109/tnnls.2023.3306421,Flexible Job Shop Scheduling via Dual Attention Network-Based Reinforcement Learning
+liu2023flexible,W4392940668,10.1109/cac59555.2023.10451271,Flexible Job-shop Scheduling Method Based on Deep Reinforcement Learning
+gebreyesus2023gated,W4360864618,10.1002/tee.23788,Gated‐Attention Model with Reinforcement Learning for Solving Dynamic Job Shop Scheduling Problem
+wong2023generating,W4387339383,10.1115/1.4063652,Generating Dispatching Rules for the Interrupting Swap-Allowed Blocking Job Shop Problem Using Graph Neural Network and Reinforcement Learning
+irmouli2023genetic,W4388650942,10.48550/arxiv.2311.05937,Genetic Algorithm enhanced by Deep Reinforcement Learning in parent selection mechanism and mutation : Minimizing makespan in permutation flow shop scheduling problems
+moon2023graph,W4388726862,10.1109/iecon51785.2023.10312647,Graph-based Reinforcement Learning for Flexible Job Shop Scheduling with Transportation Constraints
+gao2023improved,W4385376965,10.1007/978-981-99-4755-3_25,Improved Particle Swarm Optimization Algorithm Combined with Reinforcement Learning for Solving Flexible Job Shop Scheduling Problem
+marchesano2023integrated,W4386603798,10.3233/faia230241,Integrated Approach for Maintenance Planning and Scheduling in a Flow Shop Using Deep Reinforcement Learning
+liu2023integration,W4380925176,10.1016/j.rcim.2023.102605,Integration of deep reinforcement learning and multi-agent system for dynamic scheduling of re-entrant hybrid flow shop considering worker fatigue and skill levels
+momenikorbekandi2023intelligent,W4388938901,10.3390/electronics12234752,Intelligent Scheduling Based on Reinforcement Learning Approaches: Applying Advanced Q-Learning and State–Action–Reward–State–Action Reinforcement Learning Models for the Optimisation of Job Shop Scheduling Problems
+zhang2023intelligent,W4362575864,10.32657/10356/164926,Intelligent job shop scheduling via deep reinforcement learning over graphs
+ruiqi2023interactive,W4392464972,10.3901/jme.2023.12.078,Interactive Operation Agent Scheduling Method for Job Shop Based on Deep Reinforcement Learning
+bonetta2023job,W4387918017,10.1007/978-3-031-44505-7_32,Job Shop Scheduling via Deep Reinforcement Learning: A Sequence to Sequence Approach
+yoshida2023job,W4393128020,10.1299/jsmemecj.2023.s141p-02,Job Shop Scheduling with Operators: （Learning Priority Rule Using Neural Network）
+ge2023joint,W4387526896,10.1117/12.3004188,Joint scheduling of permutation flow shop production and preventive maintenance using a reinforcement learning algorithm
+lei2023large,W4368232742,10.1109/tii.2023.3272661,Large-Scale Dynamic Scheduling for Flexible Job-Shop With Random Arrivals of New Jobs by Hierarchical Reinforcement Learning
+reijnen2023learning,W4385188789,10.1145/3583133.3590700,Learning to Adapt Genetic Algorithms for Multi-Objective Flexible Job Shop Scheduling Problems
+workneh2023learning,W4323857158,10.1080/23080477.2023.2187528,Learning to schedule (L2S): adaptive job shop scheduling using double deep Q network
+fang2023learning,W4387771409,10.1117/12.2684742,Learning to schedule job shop scheduling problem with maintenance time using graph node embedding and deep reinforcement learning
+kim2023look,W4327954444,10.1016/j.jmsy.2023.02.002,Look-ahead based reinforcement learning for robotic flow shop scheduling
+peng2023multi,W4390103867,10.3390/machines12010008,Multi-Agent Reinforcement Learning for Extended Flexible Job Shop Scheduling
+zhu2023multi,W4316467202,10.3390/pr11010267,Multi-Task Multi-Agent Reinforcement Learning for Real-Time Scheduling of a Dual-Resource Flexible Job Shop with Robots
+huo2023multi,W4387912760,10.1109/iccnea60107.2023.00079,Multi-objective FJSP Based on Multi-agent Reinforcement Learning Algorithm
+jiang2023neural,W4390069602,10.1145/3627915.3627924,Neural Network-Based Evaluation for the Multi-Objective Optimization in Flow Shops with Random Failures
+shi2023algorithms,W4387452709,10.1117/12.3004946,On algorithms for JSSP based on hybrid graph neural network
+qiao2023optimization,W4387452229,10.1007/s12065-023-00885-5,Optimization of job shop scheduling problem based on deep reinforcement learning
+saophan2023rapid,W4384080886,10.1109/access.2023.3294573,Rapid Production Rescheduling for Flow Shop Under Machine Failure Disturbance Using Hybrid Perturbation Population Genetic Algorithm-Artificial Neural Networks (PPGA-ANNs)
+abderrazzak2023reinforcement,W4387914340,10.1109/codit58514.2023.10284405,Reinforcement Learning for the Just-in-Time Job-Shop Scheduling Problem
+zhang2023reinforcement,W4390280385,10.1109/csis-iac60628.2023.10364146,Reinforcement Learning with Hierarchical Graph Structure for Flexible Job Shop Scheduling
+xu2023reinforcement,W4390197289,10.3390/pr12010051,Reinforcement Learning-Based Multi-Objective of Two-Stage Blocking Hybrid Flow Shop Scheduling Problem
+huang2023reinforcement,W4379116095,10.23919/date56975.2023.10137280,Reinforcement-Learning-Based Job-Shop Scheduling for Intelligent Intersection Management
+farahani2023relational,W4387917840,10.1007/978-3-031-44505-7_24,Relational Graph Attention-Based Deep Reinforcement Learning: An Application to Flexible Job Shop Scheduling with Sequence-Dependent Setup Times
+hu2023research,W4398233512,10.1145/3652628.3652826,Research on Job Shop Scheduling Problem Based on Multi-Agent Reinforcement Learning
+wang2023smart,W4381890811,10.1007/s10845-023-02161-w,Smart scheduling of dynamic job shop based on discrete event simulation and deep reinforcement learning
+liao2023solving,W4384346310,10.1007/978-3-031-36822-6_18,Solving Job-Shop Scheduling Problem via Deep Reinforcement Learning with Attention Model
+yuan2023solving,W4390368000,10.1016/j.eswa.2023.123019,Solving flexible job shop scheduling problems via deep reinforcement learning
+yuan2023solving-2,W4377088856,10.1016/j.asoc.2023.110436,Solving job shop scheduling problems via deep reinforcement learning
+zhao2023application,W4389247267,10.1016/j.cie.2023.109802,The application of heterogeneous graph neural network and deep reinforcement learning in hybrid flow shop scheduling problem
+jiang2024bi,W4402984026,10.1142/s1469026824500251,A Bi-Population Competition Adaptive Interior Search Algorithm Based on Reinforcement Learning for Flexible Job Shop Scheduling Problem
+zhao2024co,W4405717892,10.1109/tsmc.2024.3510384,A Co-Evolution Algorithm With Dueling Reinforcement Learning Mechanism for the Energy-Aware Distributed Heterogeneous Flexible Flow-Shop Scheduling Problem
+gebreyesus2024deep,W4401308317,10.1145/3655497.3655512,A Deep Reinforcement Learning Framework with Convolution Augmented Attention and Gate Mechanism for Job Shop Scheduling
+xu2024deep,W4402597514,10.3390/electronics13183696,A Deep Reinforcement Learning Method Based on a Transformer Model for the Flexible Job Shop Scheduling Problem
+shao2024deep,W4402811933,10.1109/icecai62591.2024.10675292,A Deep Reinforcement Learning Method for Flexible Job-Shop Scheduling Problem
+lv2024deep,W4400491190,10.1109/cscwd61410.2024.10580807,A Deep Reinforcement Learning-based Rescheduling Method for Flexible Job Shops under Machine Breakdowns
+mu2024flow,W4402129265,10.3390/systems12090339,A Flow Shop Scheduling Method Based on Dual BP Neural Networks with Multi-Layer Topology Feature Parameters
+huang2024hierarchical,W4393371729,10.1109/tase.2024.3380644,A Hierarchical Multi-Action Deep Reinforcement Learning Method for Dynamic Distributed Job-Shop Scheduling Problem With Job Arrivals
+wang2024multi,W4407601684,10.1145/3709026.3709038,A Multi-Action Deep Reinforcement Learning Based on BiLSTM for Flexible Job Shop Scheduling Problem with Tight Time
+xu2024multi,W4401209821,10.1007/978-981-97-5581-3_15,A Multi-action Reinforcement Learning Framework via Pointer Graph Neural Network for Flexible Job-Shop Scheduling Problems with Resource Transfer
+joshi2024new,W7216850767,,A NEW HYBRID MODEL FOR SOLVING FLOW SHOP SCHEDULING AND JOB SHOP SCHEDULING PROBLEM BY DISTRIBUTED GRID COMPUTING AND ARTIFICIAL NEURAL NETWORK
+gao2024novel,W4401209892,10.1007/978-981-97-5581-3_39,A Novel Reinforcement Learning Approach for Enhancing Flexible Job-Shop Scheduling with Dual Gated-Attention Network
+yue2024pso,W4403295695,10.1109/docs63458.2024.10704286,A PSO-Assisted Reinforcement Learning Algorithm for Job Shop Scheduling
+bao2024reinforcement,W4400526529,10.1109/icccr61138.2024.10585347,A Reinforcement Learning Driven Iterated Greedy Algorithm for Energy-Efficiency Flexible Job-Shop Scheduling Problem
+schmidl2024supervised,W4392305659,10.5220/0012473600003636,A Supervised Learning Approach to Robust Reinforcement Learning for Job Shop Scheduling
+wu2024transformer,W4402864392,10.2139/ssrn.4968325,A Transformer-Based Deep Reinforcement Learning Model for Flexible Job-Shop Scheduling Problems with Uncertainty
+di2024collaborative,W4404198403,10.1016/j.swevo.2024.101764,A collaborative-learning multi-agent reinforcement learning method for distributed hybrid flow shop scheduling problem
+yang2024deep,W4403119580,10.1145/3690931.3690993,A deep reinforcement learning based approach for dynamic job shop scheduling considering variable processing time
+huang2024deep,W4404908309,10.1016/j.cie.2024.110768,A deep reinforcement learning method based on a multiexpert graph neural network for flexible job shop scheduling
+huang2024deep-2,W4392244072,10.1117/12.3025432,A deep reinforcement learning method for job shop scheduling integrated with automated guided vehicles
+wu2024deep,W4390600666,10.1016/j.engappai.2023.107790,A deep reinforcement learning model for dynamic job-shop scheduling problem with uncertain processing time
+tiacci2024discrete,W4394987620,10.1016/j.simpat.2024.102948,A discrete event simulator to implement deep reinforcement learning for the dynamic flexible job shop scheduling problem
+shao2024dynamic,W4405809502,10.1007/s10696-024-09587-1,A dynamic flexible job shop scheduling method based on collaborative agent reinforcement learning
+zhang2024literature,W4404771023,10.1016/j.cor.2024.106929,A literature review of reinforcement learning methods applied to job-shop scheduling problems
+lv2024multi,W4405232692,10.1016/j.rcim.2024.102923,A multi-agent reinforcement learning based scheduling strategy for flexible job shops under machine breakdowns
+qiu2024multi,W4401634880,10.1016/j.jmsy.2024.08.006,A multi-level action coupling reinforcement learning approach for online two-stage flexible assembly flow shop scheduling
+zhao2024multi,W4406576269,10.1145/3704558.3707107,A multi-objective co-evolution algorithm with deep reinforcement learning mechanism for energy-efficient distributed heterogeneous flexible flow shop scheduling problem
+zhuang2024multi,W4402030557,10.1016/j.eswa.2024.125189,A multi-objective genetic algorithm based on two-stage reinforcement learning for green flexible shop scheduling problem considering machine speed
+liu2024multiobjective,W4392382746,10.1117/12.3014960,A multiobjective flexible job shop scheduling method based on deep reinforcement learning
+zhang2024novel,W4394590207,10.1016/j.jmsy.2024.03.012,A novel collaborative agent reinforcement learning framework based on an attention mechanism and disjunctive graph embedding for flexible job shop scheduling problem
+peng2024novel,W4404613236,10.1049/cim2.12121,A novel deep reinforcement learning‐based algorithm for multi‐objective energy‐efficient flow‐shop scheduling
+wan2024novel,W4404060675,10.1016/j.cie.2024.110688,A novel method for solving dynamic flexible job-shop scheduling problem via DIFFormer and deep reinforcement learning
+wang2024novel,W4394978500,10.1038/s41598-024-59414-8,A novel method-based reinforcement learning with deep temporal difference network for flexible double shop scheduling problem
+rangelmartinez2024recurrent,W4399143171,10.1016/j.compchemeng.2024.108748,A recurrent reinforcement learning strategy for optimal scheduling of partially observable job-shop and flow-shop batch chemical plants under uncertainty
+geng2024reinforcement,W4405853037,10.1038/s41598-024-81064-z,A reinforcement learning based memetic algorithm for energy-efficient distributed two-stage flexible job shop scheduling problem
+chang2024reinforcement,W4399157652,10.1080/00207543.2024.2357740,A reinforcement learning enhanced memetic algorithm for multi-objective flexible job shop scheduling toward Industry 5.0
+shao2024reinforcement,W4405856511,10.1016/j.compeleceng.2024.110044,A reinforcement learning method for flexible job shop scheduling based on multi-head attention and deep residual network
+dong2024reinforcement,W4404105346,10.1080/00207543.2024.2423807,A reinforcement learning-based approach for solving multi-agent job shop scheduling problem
+hussain2024ai,W4403147556,10.1007/978-3-031-68435-7_21,An AI-Enabled Simulation: Applying Neural Network in a Flexible Flow Shop Problem
+shi2024enhanced,W4402516550,10.3390/pr12091976,An Enhanced Multi-Objective Evolutionary Algorithm with Reinforcement Learning for Energy-Efficient Scheduling in the Flexible Job Shop
+lu2024optimization,W4403453507,10.3390/machines12100721,An Optimization Method for Green Permutation Flow Shop Scheduling Based on Deep Reinforcement Learning and MOEA/D
+wan2024effective,W4394914183,10.1007/s00521-024-09654-6,An effective deep actor-critic reinforcement learning method for solving the flexible job shop scheduling problem
+wan2024effective-2,W4404126274,10.1016/j.engappai.2024.109557,An effective multi-agent-based graph reinforcement learning method for solving flexible job shop scheduling problem
+si2024efficient,W4393340597,10.1080/00207543.2024.2335663,An efficient and adaptive design of reinforcement learning environment to solve job shop scheduling problem with soft actor-critic algorithm
+shao2024improved,W4391108276,10.21203/rs.3.rs-3872784/v1,An improved disjunctive graph and deep reinforcement learning for FJSP
+sadki2024artificial,W4404843145,10.2478/fcds-2024-0018,Artificial neural network for solving flow shop optimization problem with sequence independent setup time
+lee2024attention,W4396974227,10.2139/ssrn.4830118,Attention-Based Reinforcement Learning for Combinatorial Opti Mization: Application to Job Shop Scheduling Problem
+puiseau2024beyond,W4399597976,10.48550/arxiv.2406.07325,Beyond Training: Optimizing Reinforcement Learning Based Job Shop Scheduling Through Adaptive Action Sampling
+he2024deep,W4401235693,10.1007/978-981-97-5675-9_8,Deep Reinforcement Learning Based on Graph Neural Network for Flexible Job Shop Scheduling Problem with Lot Streaming
+zhang2024deep,W4309799862,10.48550/arxiv.2211.10936,Deep Reinforcement Learning Guided Improvement Heuristic for Job Shop Scheduling
+cai2024deep,W7215538562,,Deep Reinforcement Learning Solves Job-shop Scheduling Problems
+liu2024deep,W4408793982,10.1109/swc62898.2024.00198,Deep Reinforcement Learning With Heterogeneous Graph Neural Network for Flexible Job Shop Scheduling Problem
+hou2024deep,W4396594177,10.1007/978-981-97-0194-0_11,Deep Reinforcement Learning for Dynamic Flexible Job-Shop Scheduling with Automated Guided Vehicles
+cho2024deep,W4395673530,10.2139/ssrn.4808149,Deep Reinforcement Learning with Graph Neural Networks for Quay Wall Allocation: Addressing Flexible Job Shop Scheduling Problem
+sun2024deep,W4405632252,10.1016/j.eng.2024.11.033,Deep Reinforcement Learning-based Multi-Objective Scheduling for Distributed Heterogeneous Hybrid Flow Shops with Blocking Constraints
+zhang2024deep-2,W4403259637,10.1016/j.swevo.2024.101753,Deep reinforcement learning driven trajectory-based meta-heuristic for distributed heterogeneous flexible job shop scheduling problem
+workneh2024deep,W4396611129,10.1080/23080477.2024.2345951,Deep reinforcement learning for adaptive flexible job shop scheduling: coping with variability and uncertainty
+lei2024deep,W4394889712,10.1016/j.eswa.2024.123970,Deep reinforcement learning for dynamic distributed job shop scheduling problem with transfers
+zhang2024deep-3,W4391469576,10.1016/j.cie.2024.109917,Deep reinforcement learning-based memetic algorithm for energy-aware flexible job shop scheduling with multi-AGV
+gebreyesus2024deep-2,W4404406065,10.1007/s12065-024-00989-6,Deep reinforcement learning-based spatio-temporal graph neural network for solving job shop scheduling problem
+wang2024design,W4400843179,10.1007/s10845-024-02454-8,Design patterns of deep reinforcement learning models for job shop scheduling problems
+jiazheng2024discrete,W4403538296,10.59782/aai.v1i2.304,Discrete state transfer algorithm based on deep reinforcement learning for solving flexible job shop scheduling problem
+echeverria2024diverse,W4403710221,10.1016/j.engappai.2024.109488,Diverse policy generation for the flexible job-shop scheduling problem via deep reinforcement learning with a novel graph representation
+wang2024dynamic,W4404044195,10.3390/pr12112423,Dynamic Integrated Scheduling of Production Equipment and Automated Guided Vehicles in a Flexible Job Shop Based on Deep Reinforcement Learning
+liu2024dynamic,W4393120931,10.1109/tii.2024.3371489,Dynamic Job-Shop Scheduling via Graph Attention Networks and Deep Reinforcement Learning
+yang2024dynamic,W4402547540,10.1177/09544054241272855,Dynamic flexible job shop scheduling based on deep reinforcement learning
+zhang2024dynamic,W4403482855,10.1016/j.aei.2024.102872,Dynamic flexible job-shop scheduling by multi-agent reinforcement learning with reward-shaping
+chen2024dynamic-2,W4403060680,10.1109/iotaai62601.2024.10692885,Dynamic job shop scheduling method based on ensemble reinforcement learning
+liu2024dynamic-2,W4391055670,10.1016/j.jmsy.2024.01.002,Dynamic job-shop scheduling using graph reinforcement learning with auxiliary strategy
+ren2024dynamic,W4404853699,10.1038/s41598-024-79593-8,Dynamic scheduling for flexible job shop based on MachineRank algorithm and reinforcement learning
+park2024efficient,W4403676534,10.1109/case59546.2024.10711747,Efficient Job Shop Scheduling via Graph based Deep Reinforcement Learning with Adaptive Multi-Action Selection
+wang2024end,W4403721505,10.1109/jiot.2024.3485748,End-to-End Multitarget Flexible Job Shop Scheduling With Deep Reinforcement Learning
+aslan2024energy,W4404253483,10.1080/0305215x.2024.2420738,Energy-aware scheduling in flow shops: a novel artificial neural network-driven multi-objective optimization
+heo2024estimated,W4405974597,10.3390/pr13010062,Estimated Tardiness-Based Reinforcement Learning Solution to Repeatable Job-Shop Scheduling Problems
+zhang2024evolutionary,W4391795768,10.1016/j.engappai.2024.107974,Evolutionary algorithm incorporating reinforcement learning for energy-conscious flexible job-shop scheduling problem with transportation and setup times
+zhang2024expert,W4394828466,10.1007/978-981-97-2275-4_4,Expert-Guided Deep Reinforcement Learning for Flexible Job Shop Scheduling Problem
+maharjan2024exploring,W4404824446,10.1007/978-3-031-77918-3_20,Exploring Efficient Job Shop Scheduling Using Deep Reinforcement Learning
+su2024fast,W4399089620,10.1016/j.swevo.2024.101605,Fast Pareto set approximation for multi-objective flexible job shop scheduling via parallel preference-conditioned graph reinforcement learning
+lv2024flexible,W4403800852,10.14743/apem2024.2.499,Flexible Job-shop Scheduling Problem with parallel operations using Reinforcement Learning: An approach based on Heterogeneous Graph Attention Networks
+wan2024flexible,W4396951094,10.1016/j.knosys.2024.111940,Flexible job shop scheduling via deep reinforcement learning with meta-path-based heterogeneous graph neural network
+garfio2024flow,W4413419710,10.21872/2024iise_6587,Flow-Shop Scheduling Optimization through Discrete-Event Simulation and Neural Networks.
+luo2024flow,W4399114275,10.1109/tetci.2024.3402685,Flow-Shop Scheduling Problem With Batch Processing Machines via Deep Reinforcement Learning for Industrial Internet of Things
+hayeu2024graph,W7197916645,,Graph neural networks and deep reinforcement learning in job-shop scheduling
+smit2024graph,W4404839448,10.1016/j.cor.2024.106914,Graph neural networks for job shop scheduling problems: A survey
+rui2024graph,W4399920456,10.1016/j.cie.2024.110325,Graph reinforcement learning for flexible job shop scheduling under industrial demand response: A production and energy nexus perspective
+mihoubi2024grey,W4400410583,10.1109/iceeac61226.2024.10576359,Grey Wolf Optimization-Based Deep Neural Network for a Flexible Job Shop Scheduling Problem
+triki2024hyper,W7117888435,10.5281/zenodo.18108476,Hyper-heuristic Generation Approach for Flow Shop Scheduling Problem with Reinforcement Learning
+zhang2024improved,W4402769635,10.3390/engproc2024075022,Improved Evolutionary Strategy Reinforcement Learning for Multi-Objective Dynamic Scheduling of Hybrid Flow Shop Problem
+alaei2024improving,W4402924827,10.3846/jbem.2024.22242,Improving prediction accuracy of open shop scheduling problems using hybrid artificial neural network and genetic algorithm
+hosseini2024integrated,W4402329020,10.1007/978-3-031-71645-4_35,Integrated Dynamic Flexible Job Shop and AIV Scheduling: Deep Reinforcement Learning Approach Considering AIV Charging and Capacity Constraints
+xu2024integrated,W4405947769,10.3390/math13010102,Integrated Scheduling of Multi-Objective Job Shops and Material Handling Robots with Reinforcement Learning Guided Meta-Heuristics
+lassoued2024introducing,W4391514182,10.1016/j.jmsy.2024.04.028,Introducing PetriRL: An innovative framework for JSSP resolution integrating Petri nets and event-based reinforcement learning
+serranoruiz2024job,W4391693906,10.1016/j.jii.2024.100582,Job shop smart manufacturing scheduling by deep reinforcement learning
+serranoruiz2024job-2,W4392299575,10.4995/thesis/10251/202871,Job shop smart manufacturing scheduling by deep reinforcement learning for Industry 4.0
+ma2024knowledge,W4400453035,10.1007/978-981-97-3948-6_16,Knowledge-Specific Reinforcement Learning for Job-Shop Scheduling with Dynamic Processing States in Disassembly Factory
+zhang2024learning,W4392271485,10.48550/arxiv.2402.17606,Learning Topological Representations with Bidirectional Graph Attention Network for Solving Job Shop Scheduling Problem
+huang2024learning,W4393906168,10.1109/access.2024.3384923,Learning to Dispatch for Flexible Job Shop Scheduling Based on Deep Reinforcement Learning via Graph Gated Channel Transformation
+li2024learning,W4393152608,10.1609/aaai.v38i18.29998,Learning to Optimize Permutation Flow Shop Scheduling via Graph-Based Imitation Learning
+infantes2024learning,W4399058360,10.1007/978-3-031-60597-0_21,Learning to Solve Job Shop Scheduling Under Uncertainty
+echeverria2024leveraging,W4405137336,10.1016/j.eswa.2024.125895,Leveraging constraint programming in a deep learning approach for dynamically solving the flexible job-shop scheduling problem
+tang2024low,W4399043018,10.3390/su16114544,Low-Carbon Flexible Job Shop Scheduling Problem Based on Deep Reinforcement Learning
+zhang2024mrlm,W4390708674,10.1016/j.swevo.2024.101479,MRLM: A meta-reinforcement learning-based metaheuristic for hybrid flow-shop scheduling problem with learning and forgetting effects
+qiu2024modelling,W4405625775,10.1016/j.engappai.2024.109851,Modelling and scheduling distributed assembly permutation flow-shops using reinforcement learning-based evolutionary algorithms
+pu2024multi,W4394750267,10.3390/su16083234,Multi-Agent Reinforcement Learning for Job Shop Scheduling in Dynamic Environments
+li2024multi,W4400761909,10.1016/j.rcim.2024.102834,Multi-agent deep reinforcement learning for dynamic reconfigurable shop scheduling considering batch processing and worker cooperation
+li2024multi-2,W4405401962,10.1007/s11227-024-06741-2,Multi-objective flexible job-shop scheduling via graph attention network and reinforcement learning
+ding2024multi,W4393373020,10.1016/j.swevo.2024.101550,Multi-policy deep reinforcement learning for multi-objective multiplicity flexible job shop scheduling
+zhang2024multi,W4399693807,10.1016/j.cie.2024.110295,Multi-robot multi-station welding flow shop closed-loop rescheduling with deep reinforcement learning and improved artificial bee colony algorithm
+wang2024optimization,W4408689786,10.1145/3716895.3716948,Optimization of Flexible Job Shop Scheduling Driven by Renewable Energy Based on Deep Learning
+abir2024optimization,W4411552171,10.1109/afros62115.2024.11036729,Optimization of Job Tardiness for Job Shop Scheduling Problem Using Reinforcement Learning
+soykan2024optimizing,W4406612388,10.1109/wsc63780.2024.10838905,Optimizing Job Shop Scheduling Problem Through Deep Reinforcement Learning and Discrete Event Simulation
+schneevogt2024optimizing,W4403742428,10.48550/arxiv.2409.11820,"Optimizing Job Shop Scheduling in the Furniture Industry: A Reinforcement Learning Approach Considering Machine Setup, Batch Variability, and Intralogistics"
+chen2024probing,W4402918288,10.1117/12.3049738,Probing a novel dual-phase adaptive deep learning approach for dynamic flexible job shop scheduling
+chen2024probing-2,W4403404900,10.1016/j.cie.2024.110633,Probing an LSTM-PPO-Based reinforcement learning algorithm to solve dynamic job shop scheduling problem
+shi2024production,W4406611319,10.1109/smc54092.2024.10831278,Production-Logistics Collaborative Scheduling in Dynamic Flexible Job Shops via Multi-Objective Deep Reinforcement Learning *
+correa2024rainbow,W4403277715,10.1016/j.ifacol.2024.09.176,Rainbow Versus Deep Q-Network: A Reinforcement Learning Comparison on The Flexible Job-Shop Problem
+chen2024real-2,W4399433400,10.1080/00207543.2024.2361441,Real-time stochastic flexible flow shop scheduling in a credit factory with model-based reinforcement learning
+lin2024reentrant,W4392195940,10.1016/j.cie.2024.109995,Reentrant hybrid flow shop scheduling with stockers in automated material handling systems using deep reinforcement learning
+ma2024reinforcement,W4402569807,10.23919/ccc63176.2024.10662001,Reinforcement Learning for Solving the Job Shop Scheduling Problem Based on Traveling Salesman Problem Model
+muller2024reinforcement,W4390939101,10.1109/access.2024.3355269,Reinforcement Learning for Two-Stage Permutation Flow Shop Scheduling—A Real-World Application in Household Appliance Production
+zhao2024reinforcement-2,W4402159303,10.1007/978-981-97-5578-3_15,Reinforcement Learning-Based Estimation of Distribution Algorithm for Energy-Efficient Distributed Heterogeneous Flexible Job Shop Scheduling Problem
+demircivi2024reinforcement,W7242036081,,Reinforcement learning based solution approach for the open shop scheduling problem
+qiao2024research,W4401638050,10.1088/1742-6596/2825/1/012005,Research on flexible job shop scheduling problems based on deep reinforcement learning
+shao2024research,W4393067899,10.3233/jifs-236981,Research on flexible job-shop scheduling problem based on variation-reinforcement learning
+lu2024research,W4395461278,10.21203/rs.3.rs-4282787/v1,Research on multi-objective Green Permutation Flow Shop Scheduling Problem Method based on Deep Reinforcement Learning
+ho2024residual,W4391164212,10.1109/access.2024.3357969,Residual Scheduling: A New Reinforcement Learning Approach to Solving Job Shop Scheduling Problem
+chang2024scheduling,W4391450140,10.3390/info15020082,Scheduling for the Flexible Job-Shop Problem with a Dynamic Number of Machines Using Deep Reinforcement Learning
+tang2024solving,W4401890413,10.3390/machines12080584,Solving Flexible Job-Shop Scheduling Problem with Heterogeneous Graph Neural Network Based on Relation and Deep Reinforcement Learning
+kemmerling2024solving,W4392305587,10.5220/0012311700003636,Solving Job Shop Problems with Neural Monte Carlo Tree Search
+ren2024solving,W4394573533,10.1080/0305215x.2024.2329998,Solving the flow-shop scheduling problem with human factors and two competing agents with deep reinforcement learning
+valtonen2024systems,W7133066620,,Systems Using Graph Attention Networks in Solving Job Shop Scheduling Problems
+chen2024tbrl,W4405314405,10.1007/978-981-96-0814-0_9,TBRL: Trajectory-Based Reinforcement Learning for Flexible Job-Shop Scheduling Problem
+shen2025bidding,W4411171686,10.1109/tsmc.2025.3572451,A Bidding-Based Deep Reinforcement Learning Approach for Multi-Agent Job Shop Scheduling Problem
+zhou2025comparative,W4415323275,10.25368/2025.237,A Comparative Simulation Study of Deep Reinforcement Learning and Dispatching Rules for a Complex Job Shop
+xu2025deep-2,W7131101967,10.1109/icairc68035.2025.11385055,A Deep Reinforcement Learning Approach for Dynamic Multi-Objective Flexible Job Shop Scheduling
+gollinucci2025deep,W7252764317,,A Deep Reinforcement Learning Based Dual Attention Network Approach for the Flexible Job Shop Rescheduling Problem
+zhao2025deep,W7117483120,10.1109/tevc.2025.3649289,A Deep Reinforcement Learning Framework Assisted by Genetic Programming for Dynamic Flexible Job Shop Scheduling
+gallo2025deep,W4416816634,10.2139/ssrn.6255268,A Deep Reinforcement Learning Framework to solve Hybrid Flow-Shop Scheduling Problem: An Industrial Case Study of Machine Assembly Company
+miao2025domain,W4406771594,10.1007/978-981-96-1024-2_10,A Domain Adaptive Based Reinforcement Learning Algorithm for Job Shop Scheduling Problems
+li2025flexible,W4414169718,10.1109/fasta65681.2025.11138246,A Flexible Job Shop Scheduling Method via a Hybrid Dual Attention Network and Mamba Approach
+wang2025graph,W4408910103,10.23977/ieim.2025.080114,A Graph Embedding Algorithm Based on Reinforcement Learning for Solving Fuzzy Multi-Objective Flexible Job Shop Scheduling Problem
+wang2025heterogeneous,W4412717391,10.1007/978-981-96-9894-3_8,A Heterogeneous Progressive Attention Network for Multi-objective Flexible Job Shop Scheduling
+wang2025large,W4415284592,10.1109/docs67533.2025.11200965,A Large Language Model-Designed Genetic Algorithm for Re-entrant Flexible Flow Shop Scheduling Problem
+yu2025monte,W7117459589,10.3390/bdcc10010009,A Monte Carlo Tree Search with Reinforcement Learning and Graph Relational Attention Network for Dynamic Flexible Job Shop Scheduling Problem
+wang2025multi,W4414646469,10.1007/978-3-032-00284-6_7,A Multi-Agent Deep Reinforcement Learning for Flexible Job Shop Scheduling Problem with Transportation
+fang2025multi,W4412587423,10.1007/978-981-96-9901-8_32,A Multi-agent Deep Reinforcement Learning Framework for Solving Dynamic Distributed Flexible Job Shop Scheduling in Industrial Internet of Things
+shi2025novel,W4406802255,10.2139/ssrn.5109881,A Novel Heterogeneous Graph Attention-Enhanced Deep Reinforcement Learning-Based Framework for Flexible Job Shop Scheduling Problem
+zhang2025novel,W4411406562,10.1016/j.engappai.2025.111295,A Novel reinforcement learning framework based on Simplified Graph Transformer for large-scale fuzzy Flexible Job Shop Scheduling Problem
+alcamo2025reinforcement,W4407365207,10.1007/978-3-031-80760-2_23,A Reinforcement Learning Algorithm for Dynamic Job Shop Scheduling
+zhang2025reinforcement,W4410809508,10.1109/tnnls.2025.3569868,A Reinforcement Learning Control Framework Based on Scalable Graph Transformer for Large-Scale Fuzzy Job Shop Scheduling Problems
+maharjan2025reinforcement,W4416556960,10.1007/978-3-032-11442-6_6,A Reinforcement Learning Environment for Job Shop Scheduling with Tool Management
+anon2025reinforcement,W7218142606,,A Reinforcement Learning and The Northern Goshawk Optimization Algorithm for Flexible Job Shop Scheduling Problem
+chen2025reinforcement,W7125603877,10.1109/wsc68292.2025.11339003,A Reinforcement Learning-Based Discrete Event Simulation Approach for Streamlining Job-Shop Production Line Under Uncertainty
+marchesano2025scalable,W4414793072,10.3390/app151910705,A Scalable Two-Level Deep Reinforcement Learning Framework for Joint WIP Control and Job Sequencing in Flow Shops
+xu2025self,W4407587119,10.1007/978-981-96-2625-0_14,A Self-Learning NSGA-III Approach for Many-Objective Flexible Job Shop Scheduling Problem Based on Reinforcement Learning
+huang2025spatiotemporal,W4416582760,10.1109/tetci.2025.3628751,A Spatiotemporal Graph Neural Network Based Deep Reinforcement Learning Method for Online Distributed Job-Shop Scheduling Problem
+shen2025transformer,W4414016693,10.2139/ssrn.5445676,A Transformer-Assisted Multi-Agent Reinforcement Learning Method for Joint Scheduling in Discrete Flexible Job Shops with Variable Input Support
+geng2025tree,W4412704535,10.1016/j.swevo.2025.102102,A Tree neural network deep reinforcement learning for flexible job shop scheduling with transportation constraints
+bao2025two,W7131682179,10.1109/aihcir67580.2025.11404740,A Two-Stage Hyper-Heuristic with Multi-Agent Reinforcement Learning for Energy-Efficient Distributed Assembly Hybrid Flow-Shop Scheduling Problem
+tian2025batch,W7117292134,10.1177/09544054251400818,A batch scheduling method for multi-production line hybrid flow shop integrating genetic algorithm and deep reinforcement learning
+cheng2025cooperative,W4410334962,10.1016/j.eswa.2025.128142,A cooperative agent deep reinforcement learning framework for solving flexible job shop scheduling problem with automated guided vehicles
+tian2025coupled,W4416703078,10.1016/j.neunet.2025.108366,A coupled spiking neural P system integrated with two-level neighborhood search for solving flexible job shop scheduling problems
+yu2025deep,W4413890455,10.1016/j.cor.2025.107263,A deep reinforcement learning approach for dynamic job-shop scheduling problem considering time variable and new job arrivals
+liu2025deep,W4409434130,10.1016/j.jmsy.2025.03.028,A deep reinforcement learning approach with graph attention network and multi-signal differential reward for dynamic hybrid flow shop scheduling problem
+ma2025deep,W4408394461,10.1016/j.engappai.2025.110447,A deep reinforcement learning assisted adaptive genetic algorithm for flexible job shop scheduling
+shi2025deep,W4409999280,10.1016/j.eswa.2025.127989,A deep reinforcement learning method based on Hindsight experience replay for multi-objective dynamic job-shop scheduling problem
+xie2025deep,W7159603583,10.1109/cac67268.2025.11487629,A deep reinforcement learning method for flexible job shop scheduling based on multi-scale attention and partial convolution
+zhao2025deep-2,W4414050854,10.1016/j.engappai.2025.112096,A deep reinforcement learning optimization algorithm based on heterogeneous graph neural network for hybrid flow shop scheduling problem with finite transportation resources
+xu2025feature,W4407186476,10.1016/j.cie.2025.110917,A feature based neural network model for distributed flexible flow shop scheduling considering worker and transportation factors
+zhao2025flexible,W4411369795,10.1016/j.engappai.2025.111356,A flexible job shop scheduling method based on heterogeneous disjunctive graph and deep reinforcement learning
+kim2025genetic,W4408665460,10.1016/j.cie.2025.111062,A genetic programming based reinforcement learning algorithm for dynamic hybrid flow shop scheduling with reworks under general queue time limits
+yang2025heterogeneous,W4411186269,10.1016/j.engappai.2025.111375,A heterogeneous graph attention-enhanced deep reinforcement learning framework for flexible job shop scheduling problem with variable sublots
+dong2025heuristic,W4408538082,10.1007/s40747-025-01828-6,A heuristic-assisted deep reinforcement learning algorithm for flexible job shop scheduling with transport constraints
+zhang2025hierarchical,W4414711409,10.1016/j.asoc.2025.113992,A hierarchical collaborative multi-agent deep reinforcement learning framework for distributed flexible job shop scheduling problems considering energy efficiency and dynamic disruption in IIoTs
+liu2025knowledge,W4413983045,10.1016/j.knosys.2025.114418,A knowledge-driven deep reinforcement learning approach for dynamic scheduling of re-entrant hybrid flow shop with in-line product quality inspection
+li2025knowledge,W4411710859,10.1016/j.swevo.2025.102050,A knowledge-guided evolutionary algorithm incorporating reinforcement learning for energy efficient dynamic flexible job shop scheduling problem with machine breakdowns
+li2025multi,W4411854291,10.1038/s41598-025-03681-6,A multi objective collaborative reinforcement learning algorithm for flexible job shop scheduling
+zhao2025multi,W4416427920,10.1016/j.asoc.2025.114277,A multi-agent reinforcement learning with multi-task learning and graph edge attention networks for dynamic flexible job shop scheduling
+zhang2025novel-2,W4412456514,10.1016/j.eswa.2025.128708,A novel deep reinforcement learning framework based on digital twins for dynamic job shop scheduling problems
+ding2025novel,W4408445109,10.1016/j.swevo.2025.101907,A novel deep self-learning method for flexible job-shop scheduling problems with multiplicity: Deep reinforcement learning assisted the fluid master-apprentice evolutionary algorithm
+shao2025random,W4407306132,10.1007/s11227-025-06935-2,A random flight–follow leader and reinforcement learning approach for flexible job shop scheduling problem
+chen2025reinforcement-2,W4416833589,10.1016/j.eswa.2025.130418,A reinforcement learning-based two-stage NSGA-II for dynamic flexible job shop scheduling problem with transportation constraints considering participators’ perception
+zou2025reinforcement,W4415030650,10.1016/j.cor.2025.107304,A reinforcement learning-improved genetic algorithm for order reorganization-driven energy-efficient flexible job-shop hybrid batch scheduling towards mass personalized manufacturing
+ma2025reinforcement,W7115592172,10.1016/j.swevo.2025.102253,A reinforcement learning-integrated discrete artificial bee colony algorithm for hybrid flow shop scheduling with batch processing and variable sublot sizes
+ma2025renewable,W4416829164,10.1016/j.aei.2025.104113,A renewable energy aware multi-agent reinforcement learning approach for the dynamic flexible job shop scheduling problem
+zhang2025reward,W4412431190,10.1016/j.eswa.2025.128951,A reward-shaping dueling distributed multi-agent deep reinforcement learning framework for dynamic flexible job shop scheduling with random job arrivals
+manafi2025self,W4411079295,10.1016/j.asoc.2025.113436,A self-learning whale optimization algorithm based on reinforcement learning for a dual-resource flexible job shop scheduling problem
+zhang2025agv,W7140314954,10.1109/iceace67491.2025.11439469,AGV Collaborative Flexible Job Shop Scheduling Based on Reinforcement Learning
+wu2025adaptive,W4415707119,10.1109/tase.2025.3627282,An Adaptive Meta-Reinforcement Learning Framework for Dynamic Flexible Job Shop Scheduling
+zhou2025enhanced,W4415830567,10.1002/cpe.70409,An Enhanced Discrete Hummingbird Algorithm With Reinforcement Learning for Efficient Hybrid Flow Shop Scheduling
+yu2025integrated,W4411298431,10.1016/j.jmsy.2025.05.002,An Integrated Mathematical Programming and Reinforcement Learning Algorithm for the Flexible Job Shop Scheduling with Variable Lot-sizing
+lu2025optimized,W4407253216,10.3390/math13040545,An Optimized Method for Solving the Green Permutation Flow Shop Scheduling Problem Using a Combination of Deep Reinforcement Learning and Improved Genetic Algorithm
+wu2025efficient,W4416064214,10.48550/arxiv.2509.07019,An efficient deep reinforcement learning environment for flexible job-shop scheduling
+wan2025efficient,W4411555596,10.1016/j.cie.2025.111306,An efficient method for solving large-scale open shop scheduling problem based on Horovod-GPU and improved graph attention network
+zhang2025evolutionary,W4416558519,10.1016/j.eswa.2025.130523,An evolutionary algorithm with neighborhood structure incorporating reinforcement learning for dual resource constrained flexible job shop scheduling problem with worker transportation fatigue
+huang2025extended,W7115946481,10.1016/j.jmsy.2025.12.007,An extended graphical method with reinforcement learning for distributed job shop scheduling problems with transfers
+li2025improved,W4415613052,10.1016/j.swevo.2025.102200,An improved MOEA/D with reinforcement learning for flexible job shops incorporating manual operations and fatigue effects
+zhao2025inverse,W4406363206,10.1016/j.asoc.2025.112764,An inverse reinforcement learning algorithm with population evolution mechanism for the multi-objective flexible job-shop scheduling problem under time-of-use electricity tariffs
+puiseau2025applying,W4408091267,10.3390/ai6030048,Applying Decision Transformers to Enhance Neural Local Search on the Job Shop Scheduling Problem
+zhang2025applying,W7125913917,10.1109/smc58881.2025.11342734,Applying Large Language Models as Hybrid-Algorithm Experts for Job Shop Scheduling Problems*
+wang2025attention,W4409661462,10.1016/j.eswa.2025.127671,Attention enhanced reinforcement learning for flexible job shop scheduling with transportation constraints
+zhang2025automatic,W4411551396,10.1109/cscwd64889.2025.11033528,Automatic Strategy Selection Based on Graph Neural Network for Constraint Programming on the Shop Scheduling
+elmenshawy2025automating,W4406723220,10.1061/jccee5.cpeng-6042,Automating Pipe Spool Fabrication Shop Scheduling for Modularized Industrial Construction Projects Using Reinforcement Learning
+li2025categorized,W4408692669,10.1016/j.asoc.2025.113032,Categorized attention based hierarchical-agents reinforcement learning for multi-objective dynamic job shop scheduling problem with machine deterioration
+hou2025co,W4407867188,10.1016/j.cie.2025.110990,Co-Evolutionary NSGA-III with deep reinforcement learning for multi-objective distributed flexible job shop scheduling
+du2025cooperative,W4411208873,10.1080/0951192x.2025.2515389,Cooperative-based multi-agent reinforcement learning for dynamic job shop scheduling
+zeng2025cross,W4411600480,10.1109/cec65147.2025.11043006,Cross-Entropy Firefly Algorithm-Assisted Deep Reinforcement Learning for Flexible Flow Shop Scheduling Problems
+nasuta2025curiosity,W4408062225,10.5220/0013143800003890,Curiosity Driven Reinforcement Learning for Job Shop Scheduling
+xia2025curiosity,W7131125612,10.1109/icairc68035.2025.11385216,Curiosity-Driven Reinforcement Learning for Dynamic Flexible Job Shop Scheduling
+cao2025drlha,W4415048954,10.23919/ccc64809.2025.11178563,DRLHA: Deep Reinforcement Learning-Driven Heuristic Algorithm for Distributed No-Wait Flow-Shop Scheduling Problem with Sequence-Dependent Setup Times
+ding2025data,W4409198837,10.1016/j.jmsy.2025.03.019,Data-driven hierarchical multi-policy deep reinforcement learning framework for multi-objective multiplicity dynamic flexible job shop scheduling
+ma2025deadline,W4415034029,10.23919/ccc64809.2025.11179357,Deadline-Constrained Dynamic Disassembly Job Shop Scheduling via Multi-Objective Reinforcement Learning
+li2025decomposition,W4411921966,10.1016/j.swevo.2025.102040,Decomposition-based multi-objective reinforcement learning for dynamic disassembly job shop scheduling with urgency guidance
+akbari2025deep,W4415000566,10.1142/s0219686727500156,Deep Reinforcement Learning Algorithm: Dynamic Job Shop Scheduling Problem with Order Rejection and Inventory
+huang2025deep,W7131683424,10.1109/aihcir67580.2025.11405236,Deep Reinforcement Learning Based on Heterogeneous Graph mixed-head attention for flexible job-shop scheduling problem
+miller2025deep,W4410297755,10.1109/icmre64970.2025.10976238,Deep Reinforcement Learning for Adaptive Job Shop Scheduling in Robotic Cells: Handling Disruptions Effectively
+chen2025deep,W4411019303,10.46254/an15.20250062,Deep Reinforcement Learning for the Dynamic Flexible Job Shop Scheduling Problem with Cost Optimization
+huang2025deep-2,W4412949091,10.1016/j.aei.2025.103707,Deep learning-driven reliability modeling for preventive maintenance in a multi-state hybrid flow shop
+mihoubi2025deep,W4408406352,10.1007/s12530-025-09668-y,Deep neural network parameter tuning using harmony search for a realistic flexible job shop scheduling
+yang2025deep,W4410350109,10.1016/j.swevo.2025.101973,Deep reinforcement learning algorithm incorporating problem characteristics for dynamic multi-objective permutation flow-shop scheduling problem
+yan2025deep,W4411189878,10.1016/j.cie.2025.111310,Deep reinforcement learning approach for a dynamic flexible job shop problem with sequence dependent setup times
+yuan2025deep,W4410799686,10.1016/j.cor.2025.107149,Deep reinforcement learning based proximal policy optimization algorithm for dynamic job shop scheduling
+yi2025deep,W4413002332,10.1016/j.rcim.2025.103097,Deep reinforcement learning driven by heuristics with Petri nets for enhancing real-time scheduling in robotic job shops
+ding2025deep,W4412452605,10.1016/j.cie.2025.111342,Deep reinforcement learning for data-driven scheduling in multi-variety and small-batch flexible job shops: Integrating fluid models for enhanced optimization
+lu2025deep,W4415053489,10.1016/j.engappai.2025.112681,Deep reinforcement learning for dynamic scheduling in distributed heterogeneous flexible job shop with integrated inventory allocation and product delivery
+duan2025deep,W7106325742,10.1016/j.jmsy.2025.11.014,Deep reinforcement learning for event-driven predictive–reactive multi-objective scheduling in dynamic flexible job shop
+lv2025deep,W4410197948,10.1016/j.knosys.2025.113633,Deep reinforcement learning for job shop scheduling problems: A comprehensive literature review
+cheng2025deep,W4409201768,10.1016/j.cor.2025.107087,Deep reinforcement learning for solving efficient and energy-saving flexible job shop scheduling problem with multi-AGV
+zhou2025deep,W4407842738,10.1016/j.swevo.2025.101885,Deep reinforcement learning-based memetic algorithm for solving dynamic distributed green flexible job shop scheduling problem with finite transportation resources
+wu2025distributed,W4415046162,10.30919/es1789,Distributed Heterogeneous Hybrid Flow-Shop Scheduling under Uncertain Processing Times: A Deep Learning and Multi-Objective Evolutionary Algorithms Framework
+zhao2025dual,W4410088799,10.1145/3696410.3714616,Dual Operation Aggregation Graph Neural Networks for Solving Flexible Job-Shop Scheduling Problem with Reinforcement Learning
+kang2025dual,W7117317122,10.1016/j.knosys.2025.115192,Dual dynamic graph attention network driven deep reinforcement learning for flexible job-Shop scheduling
+ipek2025due,W4408506080,10.38016/jista.1620633,Due Date Determination in Dynamic Job Shop Scheduling with Artificial Neural Network
+zhang2025dynamic,W4416850440,10.3390/app152312626,Dynamic Flexible Job Shop Scheduling via an Adaptive Genetic Algorithm and Deep Learning
+wang2025dynamic,W4411501483,10.2139/ssrn.5312558,Dynamic Multi-Objective Flexible Job Shop Scheduling: A Three-Phase Deep Reinforcement Learning Approach
+wu2025dynamic,W4409606276,10.3390/pr13041246,Dynamic Scheduling for Multi-Objective Flexible Job Shops with Machine Breakdown by Deep Reinforcement Learning
+ren2025dynamic,W7125520652,10.1109/icocta66834.2025.11337799,Dynamic Scheduling of Flexible Job-Shop via Deep Reinforcement Learning
+zheng2025dynamic,W4408894436,10.1016/j.jmsy.2025.03.005,Dynamic flexible flow shop scheduling via cross-attention networks and multi-agent reinforcement learning
+fan2025dynamic,W4414396687,10.1016/j.cie.2025.111530,Dynamic green multi-objective scheduling for flexible job shop by deep reinforcement learning
+ou2025dynamic,W4416510228,10.1016/j.eswa.2025.130249,Dynamic heterogeneous graph combined with reinforcement learning for solving job shop scheduling problem
+sun2025dynamic,W4409665905,10.1177/00368504251334281,Dynamic job shop scheduling under multiple order disturbances using deep reinforcement learning
+xi2025dynamic,W7110703113,,Dynamic job shop scheduling with deep actor-critic reinforcement learning
+zeng2025dynamic,W4411925114,10.1007/s11227-025-07586-z,Dynamic multi-objective flexible job-shop scheduling via dynamic dual attention network-based deep reinforcement learning
+lei2025dynamic,W7117880685,10.1016/j.asoc.2025.114549,Dynamic scheduling for distributed flexible job shop using deep reinforcement learning
+hu2025dynamic,W4412805195,10.1016/j.knosys.2025.114192,Dynamic scheduling for dual-resource constrained flexible job-shop via semantic-aware graph modelling and deep reinforcement learning
+zheng2025dynamic-2,W4410024862,10.1080/00207543.2025.2497961,Dynamic scheduling for flexible job-shop with reconfigurable manufacturing cells considering dynamic job arrivals based on deep reinforcement learning
+yuan2025dynamic,W4406818669,10.1016/j.asoc.2025.112787,Dynamic scheduling for multi-objective flexible job shop via deep reinforcement learning
+wang2025dynamic-2,W7155610343,10.13196/j.cims.2024.z36,Dynamic scheduling in flexible job shops based on large language models and deep reinforcement learning
+liu2025efjsp,W4409318917,10.1016/j.eswa.2025.127340,EFJSP-IBDR: Energy-efficient flexible job shop scheduling under incentive-based demand response via graph reinforcement learning with dual attention mechanism
+ding2025effective,W7116095326,10.1016/j.sysarc.2025.103664,Effective reinforcement learning-based dynamic flexible job shop scheduling using two-stage dispatching
+bao2025energy,W4412609983,10.1109/tase.2025.3591984,Energy-Efficient Distributed Heterogeneous Hybrid Flow-Shop Scheduling Using Graph Neural Network and Deep Reinforcement Learning
+ahmed2025enhanced,W4413820951,10.47813/2782-5280-2025-4-3-4028-4036,Enhanced approach to permutation flow-shop scheduling problem using convolutional neural networks
+qin2025enhancing,W4406749784,10.1016/j.swevo.2025.101849,Enhancing Quality-Diversity algorithm by reinforcement learning for Flexible Job Shop Scheduling with transportation constraints
+luo2025evolution,W4413626502,10.26599/tst.2024.9010141,Evolution Strategies-Guided Deep Reinforcement Learning for Dynamic Hybrid Flow-Shop Scheduling Problem
+yang2025evolutionary,W4411600264,10.1109/cec65147.2025.11043017,Evolutionary Strategies with Dual Graph Reinforcement Learning for Flexible Job Shop Scheduling Problem
+li2025evolutionary,W4413295309,10.1016/j.cie.2025.111465,Evolutionary experience-guided deep reinforcement learning for job shop scheduling with AGV transportation constraints in flexible manufacturing system
+wang2025experience,W4415284435,10.1109/docs67533.2025.11200734,Experience Replay-Driven Evolutionary Reinforcement Learning for Dynamic Flexible Flow Shop Scheduling
+erlenbusch2025explainable,W4408051545,10.1016/j.procir.2025.01.005,Explainable reinforcement learning in job-shop scheduling: A systematic literature review
+shikha2025explaining,W7112620722,,Explaining Job Shop Schedules Generated By Deep Reinforcement Learning and Graph Neural Networks Based Methods
+cai2025extended,W4414433174,10.1109/case58245.2025.11163782,Extended Invalid Action Mask: Training-Time Size-Agnostic Safe Reinforcement Learning for Flexible Job Shop Scheduling Problems
+zhou2025feature,W7106561269,10.1016/j.eswa.2025.130548,Feature-based neural network optimization framework for flexible job shop scheduling
+liu2025flexible,W4410641678,10.1016/j.cor.2025.107139,Flexible Job Shop Scheduling Problem using graph neural networks and reinforcement learning
+song2025flexible,W4411551850,10.1109/cscwd64889.2025.11033234,Flexible Job Shop Scheduling Problem with Job Insertions Based on Graph Neural Networks and Deep Reinforcement Learning
+xu2025flexible,W4406706227,10.2139/ssrn.5107190,Flexible Job Shop Scheduling Via Fused Attention Network and Reward Reshaping
+hu2025flexible,W7140299673,10.1109/iccc68654.2025.11438227,Flexible Job Shop Scheduling via DAKF-CrossDAN Based Reinforcement Learning
+li2025flexible-2,W4411673468,10.3390/jmmp9070216,Flexible Job Shop Scheduling with Job Precedence Constraints: A Deep Reinforcement Learning Approach
+zhong2025flexible,W4412980326,10.1016/j.jfranklin.2025.107944,Flexible job shop scheduling based on learnable graph convolutional attention networks and reinforcement learning
+yu2025flexible,W4415551823,10.1016/j.knosys.2025.114734,Flexible job-shop scheduling via gated recurrent unit and deep reinforcement learning
+oh2025framework,W4415704002,10.1093/jcde/qwaf118,Framework for state features design in job shop scheduling with deep reinforcement learning: Beyond empirical approaches
+li2025graph,W7131643246,10.1109/aihcir67580.2025.11405027,Graph Attention-Based Multi-Level Decision Agent Framework for Flexible Job Shop Scheduling Problem with Heterogeneous Worker Collaboration
+zhang2025graph,W4411220502,10.1016/j.cor.2025.107155,Graph neural network and expert-guided deep reinforcement learning for solving flexible job-shop scheduling problem
+du2025graph,W4415048811,10.23919/ccc64809.2025.11178931,Graph-Augmented Deep Reinforcement Learning for Key Feature Extraction in FJSP
+li2025graph-2,W7104178683,10.1007/s12204-025-2863-z,Graph-Based Knowledge Reinforcement Learning for Flexible Job-Shop Scheduling
+shi2025graph,W4415284693,10.1109/docs67533.2025.11200895,Graph-Based Multi-Agent Reinforcement Learning for Dynamic Flexible Flow Shop Scheduling
+hu2025graph,W4413109705,10.1016/j.asoc.2025.113712,Graph-based deep reinforcement learning for dynamic scheduling of flexible job-shop considering worker fatigue and multi-skill factors
+yang2025graph,W4416859927,10.1049/icp.2025.3180,Graph-based deep reinforcement learning for hybrid flow shop scheduling with human resource constraints
+li2025hgnp,W4406160951,10.1016/j.cie.2024.110855,HGNP: A PCA-based heterogeneous graph neural network for a family distributed flexible job shop
+liu2025harnessing,W4408786302,10.1016/j.cie.2025.111060,Harnessing heterogeneous graph neural networks for Dynamic Job-Shop Scheduling Problem solutions
+peng2025heterogeneous,W4410499781,10.3390/app15105648,Heterogeneous Graph Neural-Network-Based Scheduling Optimization for Multi-Product and Variable-Batch Production in Flexible Job Shops
+wu2025hierarchical,W4416408362,10.1016/j.aei.2025.104084,"Hierarchical deep reinforcement learning for dynamic lot-sizing, dispatching, and rescheduling in hybrid flow shops"
+wang2025hierarchical,W4411002547,10.1080/00207543.2025.2511239,Hierarchical multi-agent deep reinforcement learning for dynamic flexible job-shop scheduling with transportation
+pugliese2025hybrid,W4410357026,10.1145/3672608.3707903,Hybrid Flow Shop Scheduling through Reinforcement Learning: A systematic literature review
+wang2025improved,W4411601011,10.1109/cec65147.2025.11043111,Improved Genetic Algorithm Using Reinforcement Learning to Solve the Re-entrant Flexible Flow Shop Scheduling Problem
+liu2025integrated,W4411659516,10.1016/j.rcim.2025.103085,Integrated dynamic scheduling method for hybrid flow shop with machine preventive maintenance based on cooperative multi-agent deep reinforcement learning
+hamou2025integration,W7127928050,10.1109/iccma67641.2025.11369486,Integration of Deep Learning for Product Quality Improvement in Flow Shop Scheduling Processes
+fei2025inverse,W4417122843,10.1016/j.cie.2025.111743,Inverse reinforcement learning driven cooperative optimization framework for carbon-efficiency integrated shop scheduling: A prefabricated building perspective
+zeng2025large,W4409888958,10.3390/machines13050361,Large Language Model-Assisted Deep Reinforcement Learning from Human Feedback for Job Shop Scheduling
+hong2025large,W4416185668,10.1016/j.asoc.2025.114253,Large language model driven adaptive deep reinforcement learning with dynamic definition refinement for flexible job shop scheduling problem
+xu2025learn,W4408466570,10.1007/s10462-024-11059-9,Learn to optimise for job shop scheduling: a survey with comparison between genetic programming and reinforcement learning
+zha2025learning,W4416058254,10.65286/icic.v21i2.71905,Learning Flexible Job Shop Scheduling with Bidirectional Cross-Attention Network via Deep Reinforcement Learning
+huang2025learning,W4415649663,10.1007/s10489-025-06949-6,Learning to schedule dynamic job-shop problems by graph attention network with reinforcement learning
+yang2025leveraging,W7124178352,10.1109/icbaie66852.2025.11326598,Leveraging Large Language Models for End-to-End Job Shop Scheduling Scheme Generation
+zhang2025mamhsan,W4413160574,10.1016/j.cie.2025.111466,MAMHSAN: A multi-agent deep reinforcement learning framework based on multi-head self-attention network with heterogeneous graph embedding for flexible job shop scheduling
+huang2025mamohn,W7118778085,10.1109/indin64977.2025.11279066,MAMOHN: A Multi-agent Deep Reinforcement Learning framework based on Mixture-of-Head Attention Network for Flexible Job Shop Scheduling
+wang2025masc,W4411322503,10.1016/j.aei.2025.103527,MASC: Large language model-based multi-agent scheduling chain for flexible job shop scheduling problem
+wu2025memory,W7125912282,10.1109/smc58881.2025.11342519,Memory and Inference Based Meta Reinforcement Learning for Dynamic Flexible Job Shop Scheduling Problem
+wei2025meta,W7131641195,10.1109/aihcir67580.2025.11404841,Meta-path-based Graph Reinforcement Learning Framework for Flexible Job Shop Scheduling Problem with Limited Mobile Robots
+zhang2025meta,W4411210334,10.1016/j.eswa.2025.128411,Meta-relation-based heterogeneous graph neural network with deep reinforcement learning for flexible job shop scheduling
+yan2025multi,W4409796073,10.1109/access.2025.3564433,Multi-Agent Reinforcement Learning for Distributed Flexible Job Shop Scheduling With Random Job Arrival
+shang2025multi,W4416058276,10.65286/icic.v21i4.96746,Multi-Agent Reinforcement Learning with Cooperative Mechanism for Dynamic Job Shop Scheduling Problem
+zhang2025multi,W4414140920,10.1109/iciea65512.2025.11149024,Multi-Agent reinforcement learning for dynamic flexible job shop scheduling with fuzzy transportation time
+wang2025multi-2,W4411055266,10.1109/access.2025.3577044,Multi-Objective Scheduling for Green Flexible Assembly Job-Shop System via Multi-Agent Deep Reinforcement Learning With Game Theory
+yu2025multi,W4416223101,10.1016/j.rcim.2025.103180,Multi-agent deep reinforcement learning for low-carbon flexible job shop scheduling with variable sublots
+wang2025multi-3,W4406291847,10.1016/j.eswa.2025.126441,Multi-agent deep reinforcement learning-based approach for dynamic flexible assembly job shop scheduling with uncertain processing and transport times
+xu2025multi,W4412788227,10.3389/fieng.2025.1611512,Multi-agent reinforcement learning for flexible shop scheduling problem: a survey
+wang2025multi-4,W4411272493,10.1016/j.swevo.2025.101991,Multi-agent reinforcement learning-aided evolutionary algorithm for a many-objective distributed hybrid flow shop scheduling problem
+liu2025multi,W4416828583,10.1016/j.eswa.2025.130532,Multi-faceted dynamic flexible job shop scheduling via heterogeneous graph transformer and deep reinforcement learning
+li2025multi-2,W4413883631,10.1016/j.eswa.2025.129542,Multi-objective dynamic flexible job shop scheduling using multi-head network-based deep reinforcement learning
+chen2025multi,W4417351366,10.1016/j.eswa.2025.130799,Multi-objective dynamic scheduling in flexible job shops via preference-driven reinforcement learning with meta-path-based transformer model
+cui2025multi,W4411565089,10.1007/978-981-96-6579-2_22,Multi-scale Attention Convolutional Network and Reinforcement Learning for Flexible Job Shop Scheduling
+smit2025neural,W4409362347,10.1609/aaai.v39i25.34870,Neural Combinatorial Optimization for Stochastic Flexible Job Shop Scheduling Problems
+echeverria2025offline,W4413274828,10.1016/j.asoc.2025.113736,Offline reinforcement learning for job-shop scheduling problems
+remmerden2025offline,W4412434583,10.1007/s10994-025-06826-w,Offline reinforcement learning for learning to dispatch for job shop scheduling
+liao2025online,W7106326041,10.48550/arxiv.2511.16485,Online Operator Design in Evolutionary Optimization for Flexible Job Shop Scheduling via Large Language Models
+wang2025optimization,W4417331753,10.3390/pr13124045,Optimization of Dynamic Scheduling for Flexible Job Shops Using Multi-Agent Deep Reinforcement Learning
+huang2025optimizing,W4410219236,10.1016/j.asoc.2025.113128,Optimizing the flexible job shop scheduling problem via deep reinforcement learning with mean multichannel graph attention
+liu2025preference,W4406418770,10.1007/s40747-024-01772-x,Preference learning based deep reinforcement learning for flexible job shop scheduling problem
+shi2025production,W4408148356,10.1016/j.aei.2025.103195,Production-logistics collaborative scheduling in dynamic flexible job shops using nested-hierarchical deep reinforcement learning
+yang2025real,W7127134071,10.1109/ic2ecs68700.2025.11362158,Real-Time Dynamic Job Shop Scheduling Method Based on Digital Twin and Deep Reinforcement Learning (TD3)
+di2025real,W4415707233,10.1109/tsmc.2025.3624063,Real-Time Scheduling for Energy-Efficient Distributed Hybrid Flow-Shop With Evolution Strategies-Based Multiple Graph Neural Networks
+li2025real,W4406137826,10.1109/tsmc.2024.3520381,Real-Time Scheduling for Flexible Job Shop With AGVs Using Multiagent Reinforcement Learning and Efficient Action Decoding
+wang2025reformulating,W4412641113,10.1007/978-981-96-9911-7_19,Reformulating Distributed Hybrid Flow Shop Scheduling Under Degradation Effect Using Deep Reinforcement Learning and Spliced Heterogeneous Graph Attention Networks
+moukebel2025reinforcement,W7164817495,10.13140/rg.2.2.36436.16007,Reinforcement Learning for Multi-Objective Green Flow Shop Scheduling
+wang2025reinforcement,W4406729731,10.1109/tsmc.2024.3518625,Reinforcement Learning-Assisted Memetic Algorithm for Sustainability-Oriented Multiobjective Distributed Flow Shop Group Scheduling
+yan2025reinforcement,W4413842869,10.1016/j.eswa.2025.129467,Reinforcement learning enhanced imperialist competitive algorithm for flexible job-shop scheduling problem with limited transportation and auxiliary resources
+ngwu2025reinforcement,W4408249737,10.1007/s10845-025-02585-6,Reinforcement learning in dynamic job shop scheduling: a comprehensive review of AI-driven approaches in modern manufacturing
+zhou2025research,W7125602124,10.1109/cpsi66656.2025.11343891,Research on Deep Reinforcement Learning Based Adaptive Job-Shop Scheduling
+zhang2025research,W4413442769,10.1109/icma65362.2025.11120542,Research on Modeling and Reinforcement Learning Scheduling Approaches for Flexible Job Shop Systems
+xu2025research,W4407695325,10.1016/j.jer.2025.02.005,Research on dynamic permutation flow shop scheduling algorithm based on transformer model
+zhao2025research,W4414593408,10.1080/23307706.2025.2557020,Research on flexible job shop scheduling based on deep reinforcement learning with transformer-graph neural network
+gan2025robust,W4414850894,10.1115/1.4070035,Robust Scheduling Based on Deep Reinforcement Learning for Flexible Job Shop With Machine Breakdown and New Job Arrival
+lv2025schedule,W4411048437,10.1016/j.cie.2025.111256,Schedule repair for flexible job shops under machine breakdowns by deep reinforcement learning
+jiang2025solving,W7116278512,10.1145/3754598.3754631,Solving Extended Flexible Job Shop Scheduling Problems with Deep Reinforcement Learning
+zhong2025solving,W4411017662,10.1080/00207543.2025.2512226,Solving flexible job-shop problem considering skilled workers via multi-domain graph attention network
+xu2025taagnet,W4417085641,10.1016/j.eswa.2025.130683,TAAGNet: A graph-based multi-agent reinforcement learning framework for integrated production and AGV scheduling in dynamic hybrid flow shop with uncertain sequencing
+simonsen2025transforming,W7217099767,,TRANSFORMING JOB-SHOP MANUFACTURING WITH DEEP LEARNING–BASED AUTONOMOUS SYSTEMS
+liu2025reinforcement,W4407588768,10.1007/978-981-96-2625-0_43,The Reinforcement Learning—Remora Optimization Algorithm of Single-Objective Flexible Job Shop Scheduling
+sun2025application,W4412629527,10.1117/12.3072044,The application of deep reinforcement learning in flexible job shop scheduling
+salama2025transformer,W4413734835,10.1007/978-3-032-03550-9_12,Transformer-Based Approach for Fitness Prediction in the Flexible Job Shop Scheduling Problem
+jia2025two,W4413291506,10.3934/jimo.2025127,Two reinforcement learning strategies based meta-heuristics for scheduling partial reentrant distributed flow-shops
+wang2025uncertain,W4412493957,10.1109/tnnls.2025.3578368,Uncertain Interruptibility Multiobjective Flexible Job Shop via Deep Reinforcement Learning Based on Heterogeneous Graph Self-Attention
+zhao2026competition,W7162418423,10.3390/app16115340,A Competition-Aware Deep Reinforcement Learning Framework for Practical Flexible Job Shop Scheduling
+janhaoui2026comprehensive,W7169794805,10.1109/ibi68858.2026.11604105,A Comprehensive State-of-the-Art Review on Solving Flexible Job-Shop Scheduling using Deep Reinforcement Learning and Particle Swarm Optimization
+missaoui2026cooperative,W7225093937,10.1016/j.procs.2026.10.076,A Cooperative Multi-Agent Reinforcement Learning Guided Iterated Greedy Algorithm for Hybrid Flow Shop Scheduling Problem with Unrelated Parallel Machines
+wei2026cross,W7213454627,10.32604/cmc.2026.088577,A Cross-Domain Meta-Reinforcement Learning Method for the Permutation Flow Shop Scheduling Problem with Sequence-Dependent Setup Times
+ardali2026deep,W7164865544,10.21872/annual2025_8835,A Deep Reinforcement Learning (DRL) Based Transformer Method for Solving the Open Shop Scheduling Problem
+liu2026deep,W7167496629,10.1109/cscwd68734.2026.11582564,A Deep Reinforcement Learning Approach for Hybrid Flow Shop Scheduling with Inline Production Quality Feedback and Stochastic Processing Times
+chou2026deep,W7126080762,10.1109/access.2026.3659187,A Deep Reinforcement Learning-Based Energy-Aware Open Shop Scheduling Method
+lee2026deep,W7225830835,10.1109/tsmc.2026.3750669,A Deep Reinforcement Learning-Guided Rollout Approach for Adaptable Scheduling of Multiplicity Flexible Job Shops in Semiconductor Packaging
+li2026graph,W7168130264,10.1007/978-981-92-3438-7_22,A Graph-Based Reinforcement Learning Method for Flexible Job Shop Scheduling with Sequence Flexibility
+zhao2026heterogeneous,W7124452094,10.1109/tii.2025.3646962,A Heterogeneous Graph Reinforcement Learning Framework With Question-Aware Neighborhood Aggregation and Interoption Prompt Attention for Dynamic Flexible Job Shop Scheduling Problem
+qiao2026hierarchical,W7163051321,10.3390/math14111914,A Hierarchical Reinforcement Learning Approach with Multi-Dimensional State Feature Extraction for Energy-Aware Flexible Job Shop Scheduling
+niu2026hierarchical,W7158351530,10.3390/pr14091410,A Hierarchical Reinforcement Learning Based Bi-Population Optimization Framework for Green Distributed Hybrid Flow-Shop Scheduling with Multiple Crane Transportation
+luo2026knowledge,W7128915338,10.3390/pr14040662,A Knowledge-Guided Deep Reinforcement Learning Approach for Energy-Aware Distributed Flexible Job Shop Scheduling with Job Priority
+zhao2026large,W7125776984,10.1109/tevc.2026.3658149,A Large Language Model-Assisted Reinforcement Learning Framework with Evolutionary Algorithm for Hybrid Flow-Shop Scheduling
+cui2026multi,W7169677914,10.1007/978-981-92-3397-7_38,A Multi-objective Flexible Job Shop Scheduling Approach Based on Preference-Driven and Two-Stage Graph Reinforcement Learning
+giannopoulos2026neurosymbolic,W7223008912,10.1145/3829216.3829324,A Neurosymbolic Deep Reinforcement Learning controller for dynamic planning in job-shop production systems
+zhao2026search,W7124157614,10.1109/tsmc.2025.3649526,A Search Strategy With Graph Attention Networks and Neighborhood Search Features for Dynamic Flexible Job Shop Scheduling
+qiu2026sliding,W7167594435,10.48550/arxiv.2607.02941,A Sliding-Window-Based Reinforcement Learning for Dynamic Assembly Flow Shop Scheduling with Multi-Product Delivery
+liu2026two,W7211887987,10.3390/machines14091018,A Two-Layer Multi-Agent Deep Reinforcement Learning Framework for Flexible Job-Shop Scheduling with Multiple Batch-Processing Machines
+wang2026two,W7153743684,10.1142/s012905412643001x,A Two-Layer Reinforcement Learning-Integrated Genetic Algorithm for Flexible Job Shop Scheduling Considering Transportation Constraints
+jia2026bi,W7223561222,10.1016/j.swevo.2026.102576,A bi-level reinforcement learning-driven adaptive genetic algorithm for dynamic flexible job shop scheduling in complex product manufacturing
+wu2026chronological,W7153595014,10.2139/ssrn.6560403,A chronological deep reinforcement learning environment for flexible job shop scheduling problems
+shen2026combinatorial,W7214285675,10.1016/j.eswa.2026.134537,A combinatorial bidding based deep reinforcement learning approach for multi-agent job shop scheduling problem
+li2026completion,W7165874985,10.1016/j.eswa.2026.134972,A completion-aware graph neural network with deep reinforcement learning for permutation flow-shop scheduling
+hsieh2026contextual,W7135404031,10.1007/s00170-026-17581-0,A contextual snapshot learning-based deep reinforcement learning for reliability-aware flexible job shop scheduling in semiconductor manufacturing
+zhao2026deep,W7212385419,10.1016/j.engappai.2026.116192,A deep reinforcement learning algorithm with heterogeneous graph and hierarchical attention mechanism for dynamic flexible job shop scheduling problem
+ning2026deep,W7155700374,10.1016/j.aei.2026.104725,A deep reinforcement learning method based on scale perception and heterogeneous graph neural network for flexible job shop scheduling
+zhang2026deep,W7165784538,10.1007/s12293-026-00508-3,A deep reinforcement learning method for dynamic flexible job shop scheduling via heterogeneous graph transformer
+wu2026diffusion,W7171788385,10.1016/j.eswa.2026.133819,A diffusion-enhanced reinforcement learning framework for dynamic hybrid flow shop scheduling with energy and tool constraints
+hu2026dual,W7154124472,10.1016/j.jmsy.2026.04.001,A dual-enhancement framework for constraint-aware job shop scheduling with large language models
+zhu2026dual,W7226033390,10.1016/j.swevo.2026.102622,A dual-modal heterogeneous graph network collaborative deep reinforcement learning for sustainable multi-objective dynamic flexible job shop scheduling problem with variable sublots
+yang2026graph,W7168136722,10.1016/j.swevo.2026.102472,A graph reinforcement learning-enhanced memetic algorithm for flexible job shop scheduling problem
+long2026hierarchical,W7242309663,10.1016/j.swevo.2026.102639,A hierarchical multi-agent reinforcement learning approach for flexible job-shop layout optimization
+qiao2026hierarchical-2,W7162650214,10.1088/1742-6596/3221/1/012041,A hierarchical reinforcement learning approach for energy-aware flexible job shop scheduling
+liu2026large,W7252728712,10.1360/sst-2026-0331,A large language model and reinforcement learning-based integrated scheduling method for dynamic flexible job shops
+li2026memetic,W7167737407,10.1016/j.asoc.2026.115911,A memetic algorithm with large language model for multi-objective flexible job shop scheduling with variable speed
+kaleta2026neural,W7133308389,10.1016/j.cor.2026.107444,A neural-driven constructive heuristic for the flexible job shop scheduling problem: An efficient alternative to complex deep learning methods
+wu2026new,W7203926317,10.1016/j.ins.2026.124040,A new end-to-end reinforcement learning framework based on dynamic heterogeneous graph for partial-re-entrant hybrid flow shop scheduling
+wang2026reinforcement,W7133204132,10.1016/j.eswa.2026.131816,A reinforcement learning framework based on graph embedding mechanism for fuzzy flexible job-shop scheduling problem
+he2026reinforcement,W7163929398,10.1016/j.eswa.2026.133086,A reinforcement learning-based hyper-heuristic evolutionary algorithm for distributed heterogeneous fuzzy flexible job shop scheduling
+saouabi2026reinforcement,W7225413806,10.1007/s12293-026-00536-z,A reinforcement learning–driven Bi-level multi-objective framework for energy-aware dynamic FJSP with AGVs
+hamida2026self,W7148839521,10.1007/s10732-026-09590-9,A self-learning Variable Neighborhood Search algorithm based on reinforcement learning for Green flexible job-shop scheduling problem
+wallrath2026transformer,W7204895047,10.1016/j.dajour.2026.100769,A transformer-based learning framework for flow shop scheduling using optimization-generated training data
+wu2026adaptive,W7160941935,10.5525/gla.thesis.85922,Adaptive distributed event-driven reinforcement learning for the dynamic flexible job shop scheduling problem
+saez2026adaptive,W7164139041,10.1016/j.cor.2026.107583,Adaptive job shop scheduling via reinforcement learning-guided genetic algorithms with behavioral transparency
+zhang2026adaptive,W7155041373,10.1016/j.swevo.2026.102333,Adaptive multi-scale heterogeneous graph-attention network assisted deep reinforcement learning for distributed flexible job-shop scheduling problem
+grichi2026adaptive,W7203635577,10.1109/iccad69956.2026.11642969,An Adaptive Memetic Algorithm with Reinforcement Learning for Sustainable Multi-Objective Flexible Job Shop Scheduling Problems
+xiao2026integrated,W7168041273,10.1007/978-981-92-3554-4_33,An Integrated Deep Reinforcement Learning Method for Batch Planning and Scheduling in Distributed Flow Shops
+zhao2026llm,W7242479435,10.1109/tevc.2026.3760170,An LLM-Self-Feedback Guided Reinforcement Learning Framework with Evolutionary Algorithms for Distributed Hybrid Flow Shop Scheduling
+huo2026archive,W7172207545,10.1016/j.cie.2026.112515,An archive-conditioned large language model-enhanced evolutionary algorithm for integrated variable lot splitting and automated guided vehicle transport scheduling in flexible flow shops
+liu2026attention,W7237333900,10.1016/j.swevo.2026.102634,An attention-enhanced soft actor-critic driven evolutionary algorithm for green distributed assembly flexible job-shop scheduling problem
+yi2026end,W7134050821,10.1007/s10845-025-02784-1,An end-to-end deep reinforcement learning method for dynamic flexible job shop scheduling problem considering multi-skilled worker constraints
+pan2026intelligent,W7242024972,10.1016/j.jii.2026.101247,"An intelligent information-integrated decision-support framework for green hybrid flow shop scheduling using neighborhood search, deep Q-network, and a closed-loop large language model"
+zhao2026application,W7124315777,10.3390/math14020307,Application of a Reinforcement Learning-Based Improved Genetic Algorithm in Flexible Job-Shop Scheduling Problems
+anon2026application,W7162100017,10.18127/j19997493-202601-02,Application of neural network methods to job shop scheduling problem
+huang2026automatic,W4404342401,10.1109/tfuzz.2025.3650586,Automatic Programming via Large Language Models With Population Self-Evolution for Dynamic Fuzzy Job Shop Scheduling Problem
+zhang2026bi,W7203735899,10.1016/j.jii.2026.101188,Bi-agent graph reinforcement learning for integrated optimization of job shop scheduling and inventory control in the multi-period industrial system
+ma2026bidirectional,W7204275014,10.1007/s10489-026-07426-4,Bidirectional job-shop scheduling with graph-theoretic features: a graph attention network and proximal policy optimization approach
+hrishchenko2026block,W7162253083,10.3390/a19060423,Block-Wise State Encoding for Action-Masked Reinforcement Learning in Flexible Job-Shop Scheduling
+wu2026buffer,W7160936693,10.1016/j.engappai.2026.115073,Buffer-adaptive hierarchical deep reinforcement learning for multi-line Hybrid Flow Shop Scheduling with Limited Buffers
+zhang2026c,W7168032689,10.1007/978-981-92-3554-4_31,C-NIG: A Collaborative Neural Iterated Greedy Algorithm for Distributed Heterogeneous Blocking Flow Shop Scheduling
+li2026can,W7171545702,10.2139/ssrn.7094458,"Can Large Language Models Improve Scheduling Policies? Evidence from Queueing Networks, Job Shop Scheduling, and Ride-Hailing Dispatch"
+peng2026causal,W7223018080,10.1016/j.aei.2026.105347,Causal Explanation Enhanced Deep Reinforcement Learning for robust scheduling in degradation-prone flexible job shops
+sutong2026cors,W7223051119,10.48550/arxiv.2610.26239,CoRS: Fast Neural Flexible Job-Shop Scheduling via Composite Interval State Reuse
+peng2026core,W7204130089,10.1109/tase.2026.3727075,CoRe: A Collaborative and Reflective Language Model Framework for Flexible Job Shop Scheduling
+jing2026collaborative,W7220703351,10.1109/case69030.2026.11704169,Collaborative Distributed Job Shop Scheduling for Hybrid Orders Using Hierarchical Reinforcement Learning
+liu2026collaborative,W7247594334,10.5281/zenodo.24918440,Collaborative Flexible Job Shop Scheduling with Multi-Material Kitting Constraints via Large Language Models and Constraint Programming
+hongquan2026collaborative,W7202208014,10.1016/j.cjme.2026.100374,Collaborative evolution guided by large language models for heterogeneous flexible job-shop scheduling with cooperative units
+li2026contextual,W7213311956,10.2139/ssrn.7471422,Contextual multimodal reinforcement learning via visual and graph representations for flexible job-shop scheduling
+hussein2026cooperative,W7220381067,10.1016/j.mfglet.2026.07.017,Cooperative Metaheuristic Approaches for Solving the Flexible Job Shop Scheduling Problem: A Sensitivity Analysis of the Search Parameters via an Actor-Critic PPO Reinforcement Learning
+zhang2026cooperative,W7134239982,10.1016/j.eswa.2026.131423,Cooperative multi-agent dual attention framework for flexible job shop scheduling problem considering complex worker heterogeneity under multi-worker collaboration
+lin2026cross,W7213881241,10.1016/j.eswa.2026.134276,Cross-attention multi-scale graph reinforcement learning for dynamic flexible job-shop scheduling under hybrid uncertainty
+vasudevan2026curriculum,W7214197978,10.48550/arxiv.2609.28085,Curriculum Learning with GNN-based Reinforcement Learning for Job Shop Scheduling
+liu2026dgevo,W7168854989,10.1016/j.swevo.2026.102477,DGEvo: Automatic heuristic design via dual-feature-guided evolution with large language models for job shop scheduling problem with fixed preventive maintenance
+mj2026diga,W7126200165,10.1108/jm2-07-2025-0330,DIGA: a reinforcement learning-driven hybrid metaheuristic for flexible job-shop scheduling
+chen2026deep,W7161153556,10.1109/icaace69793.2026.11508698,Deep Reinforcement Learning Algorithm Based on Improved Heterogeneous Graph Attention Network for Solving Job Shop Scheduling Problem
+straaten2026deep,W7118015056,10.1007/978-3-032-09156-7_13,Deep Reinforcement Learning Based Genetic Framework for Flexible Job-Shop Scheduling Under Practical Constraints
+zhao2026deep-2,W7240017089,,Deep Reinforcement Learning Guided Improvement Heuristic for Stochastic Job Shop Scheduling
+zhao2026deep-3,W7165651420,10.1109/tsmc.2026.3701663,Deep Reinforcement Learning Using Multiview Graph Attention Mechanisms for Flexible Job Shop Scheduling
+xu2026deep,W7160242261,10.1109/access.2026.3689893,Deep Reinforcement Learning With Action Chunking for Long-Horizon Flexible Job Shop Scheduling
+yang2026deep,W7202098894,10.1504/ijmr.2026.156967,Deep Reinforcement Learning for Adaptive Job Shop Scheduling in Aerospace Manufacturing
+tang2026deep,W7162118400,10.1109/case69030.2026.11704468,Deep Reinforcement Learning for Flexible Job Shop Scheduling with Random Job Arrivals
+liu2026deep-2,W7172267820,10.3390/math14152729,Deep Reinforcement Learning for Flexible Job Shop with Multi-AGV Production Systems via Heterogeneous Graph Neural Networks
+bhekinkosi2026deep,W7202290925,10.1109/iccir70228.2026.11633369,Deep Reinforcement Learning-Based Energy-Efficient Flexible Job Shop Scheduling with Multi-Speed Machines
+wang2026deep,W7201967496,10.1016/j.asoc.2026.116177,Deep reinforcement learning for distributed hybrid flow shop scheduling with deterioration effects using composite heterogeneous graph attention networks
+gao2026deep,W7155667019,,Deep reinforcement learning for flexible job-shop scheduling problem via attention mechanism and dynamic batch strategy
+wang2026deep-2,W7125195527,10.1080/00207543.2026.2615080,Deep reinforcement learning for solving hybrid flow shop scheduling problems with limited buffers
+nguyen2026deep,W7163904967,10.1016/j.knosys.2026.116417,Deep reinforcement learning to select efficient portfolios of search heuristics for solving dynamic job shop scheduling
+ouyang2026deep,W7250245209,10.1016/j.cie.2026.112589,Deep reinforcement learning with cooperative operation–resource agents for flexible job shop scheduling under AGV transportation constraints
+park2026deep,W7163141616,10.1080/24725854.2026.2675058,Deep reinforcement learning with dynamic graph pruning for scalable flexible job shop scheduling
+yuan2026deep,W7155546156,10.1007/s10696-026-09671-8,Deep reinforcement learning-driven graph attention network for flexible job-shop scheduling with automated guided vehicles
+fu2026digital,W7128807294,10.1016/j.cie.2026.111903,Digital-twin-based reinforcement learning method for flexible assembly job-shop scheduling with dynamic material kitting
+zhu2026distributed,W7126093742,10.1109/tsmc.2026.3656196,Distributed Flexible Job Shop Scheduling With Heterogeneous Transportation Resources Constraints via Deep Reinforcement Learning and Graph Neural Network
+tao2026distributed,W7204262816,10.1007/s10489-026-07419-3,Distributed assembly hybrid flow shop scheduling optimization based on the slime mold algorithm and reinforcement learning
+lu2026dual,W7140190546,10.1109/emc68537.2026.11441777,Dual-Agent Reinforcement Learning for Green Permutation Flow Shop Scheduling with Variable Machine Speeds
+cheng2026dual,W7223032250,10.2139/ssrn.7644088,Dual-agent deep reinforcement learning model for reconfigurable job shop scheduling with machine breakdowns
+li2026dual,W7164145854,10.1016/j.swevo.2026.102431,Dual-path information bottleneck-enhanced heterogeneous graph attention networks for dynamic flexible job-shop scheduling problem
+xiao2026dual,W7154850410,10.1016/j.asoc.2026.115262,Dual-view cross fusion network enhanced reinforcement learning for flexible job-shop scheduling with transportation constraints
+park2026dynamic,W7214916506,10.21872/annual2025_5968,Dynamic Graph-Based Reinforcement Learning for Efficient Scheduling in Large-Scale Flexible Job Shops
+kassa2026dynamic,W7162239215,10.1007/978-3-032-16889-4_12,Dynamic Resilience Assessment in Smart Make-to-Order Job Shops with Attention-Based LSTM
+yang2026dynamic,W7125529311,10.1016/j.orp.2026.100379,Dynamic flexible job shop co-scheduling optimization based on graph neural network and deep reinforcement learning
+zhang2026dynamic,W7161344329,10.1016/j.cie.2026.112121,Dynamic flexible job shop scheduling through multi-agent reinforcement learning: considering opportunistic maintenance and transportation time
+chandrasekar2026dynamic,W7163896191,10.5267/j.jpm.2026.4.009,Dynamic flexible job shop scheduling using greedy actor–neural critic PPO reinforcement learning algorithm
+ren2026dynamic,W7131671053,10.1016/j.future.2026.108450,Dynamic scheduling of flexible job-shop considering automatic guided vehicle transportation via deep reinforcement learning
+ren2026dynamic-2,W7125515851,10.1177/09544054251406569,Dynamic scheduling of human-machine collaborative flexible job shops based on deep reinforcement learning
+wang2026efficient,W7170521837,10.1016/j.asoc.2026.116085,Efficient and generalized scheduling for flow shops via contention-aware graph meta-reinforcement learning
+abgaryan2026elitist,W7251692647,10.1007/s10472-026-10018-0,Elitist sequential Monte Carlo inference for SchedulExpert: a neural network policy for JSSP
+qian2026end,W7153451321,10.2139/ssrn.6560404,End-to-End Optimization for Flexible Job Shop Scheduling Using Heterogeneous Graph Neural Networks and Deep Reinforcement Learning
+bahana2026energy,W7239764439,10.62146/ijecbe.v4i1.227,Energy Consumption Optimization for Flexible Job-Shop Scheduling in Manufacturing Industry Using Multi-Agent Reinforcement Learning
+wang2026energy,W7240080458,10.21203/rs.3.rs-11457724/v1,Energy-Efficient Dynamic Flexible Job Shop Scheduling Using Improved Niching Genetic Programming and Deep Reinforcement Learning
+ke2026energy,W7128441317,10.3233/atde251665,Energy-Efficient Hybrid Flow Shop Scheduling Under Time-of-Use Pricing via Deep Reinforcement Learning
+huang2026energy,W7234803464,10.3934/jimo.2026213,Energy-aware dynamic scheduling in hybrid flow shops via integrated multi-objective evolutionary optimization and Actor–Critic reinforcement learning
+tan2026energy,W7130514785,10.1016/j.eswa.2026.131650,Energy-aware flexible open shop scheduling with multi-load automated guided vehicle by graph reinforcement learning assisted memetic algorithm
+guo2026energy,W7226024100,10.1038/s41598-026-73460-4,Energy-efficient flexible job shop scheduling under time-of-use electricity pricing using a reinforcement learning-assisted evolutionary algorithm
+jesus2026enhancing,W7128600551,10.1016/j.cor.2026.107428,Enhancing multi-agent deep reinforcement learning for flexible job-shop scheduling through constraint programming
+qiu2026evodr,W7125490705,10.1109/tevc.2026.3751778,EvoDR: Evolving Dispatching Rules via Large Language Model for Dynamic Flexible Assembly Flow Shop Scheduling
+soykan2026exploiting,W7204482452,10.1002/aisy.70522,Exploiting Edge Semantics in Job Shop Scheduling Problem With Heterogeneous Graph Transformers
+nasuta2026exploration,W7168715458,10.1007/978-3-032-25032-2_4,Exploration–Exploitation Trade-off in Neural Monte Carlo Tree Search for the Job Shop Scheduling Problem
+li2026feature,W7164920351,10.1016/j.rcim.2026.103364,Feature fusion-enhanced multi-agent reinforcement learning algorithm for human–robot collaborative flexible job shop scheduling
+duan2026federated,W7164169927,10.2139/ssrn.6910762,Federated Representation Learning-Empowered Deep Reinforcement Learning for Cloud-Edge Collaborative Heterogeneous Job Shop Scheduling
+zhang2026flexible,W7202352726,10.1109/icetis70504.2026.11633412,Flexible Assembly Job Shop Scheduling Method Based on Graph Reinforcement Learning
+xu2026flexible,W7159021132,10.3390/pr14091419,Flexible Job Shop Scheduling Problem Based on Deep Reinforcement Learning Using Dual Attention Network
+zhou2026flexible,W7155552942,10.1109/isbdas69350.2026.11484213,Flexible Job Shop Scheduling via Multi-Attention Network Reinforcement Learning Considering Worker Skill Levels
+ma2026flexible,W7249620146,10.1016/j.cie.2026.112580,Flexible job shop scheduling optimization in industrial microgrid for green manufacturing: An intelligent scheduling method based on deep reinforcement learning
+wen2026flexible,W7164141451,10.1080/09544828.2026.2683729,Flexible job shop scheduling optimization with limited AGV transportation based on reinforcement learning and SPEA2 algorithm
+barbastefano2026flow,W7161067144,10.1007/978-3-032-19167-0_23,Flow Shop Scheduling Through Large Language Models: Results for Taillard's Instances
+chandrasekar2026gantt,W7133484612,10.5281/zenodo.18865739,Gantt Chart for Dynamic Flexible Job Shop Scheduling using Greedy Actor–Neural Critic PPO Reinforcement Learning Algorithm
+huang2026generalized,W7221318873,10.1016/j.cor.2026.107699,Generalized fractional order momentum for deep reinforcement learning in dynamic flexible job shop scheduling
+tahir2026genetic,W7202156624,10.70917/ijcisim-2026-4481,Genetic Algorithm and Neural Network with Fuzzy Times for Solving Job Shop Scheduling problems: A real life case study at Al-Qadir company for printing and publishing
+zhan2026graph,W7236765490,10.1109/tase.2026.3749471,Graph Attention Network-based Proximal Policy Optimization for Multi-objective Distributed Heterogeneous Dynamic Non-permutation Flow-shop Scheduling Problem
+ren2026graph,W7128527837,10.1115/1.4071085,Graph-Based Knowledge-Integrated Deep Reinforcement Learning for Dynamic Multi-Objective Reentrant Hybrid Flow-Shop Scheduling Problem With Batch Processing Machines
+mazanek2026graph,W7223151864,10.34726/hss.2026.131885,Graph-Based Multi-Agent Reinforcement Learning on the Dynamic and Flexible Job-Shop Scheduling Problem
+cheng2026graph,W7131397567,10.1016/j.asoc.2026.116273,Graph-based collaborative multi-agent deep reinforcement learning for reconfigurable job shop scheduling
+wang2026green,W7162297811,10.1016/j.eswa.2026.132984,Green dynamic flexible job shop scheduling using graph attention networks and deep reinforcement learning
+yang2026hga,W7130353815,10.1016/j.swevo.2026.102331,HGA-MPPO: A unified heterogeneous graph attention and multi-policy PPO framework for AGV-assisted flexible job shop scheduling
+soykan2026hgt,W7134831154,10.48550/arxiv.2603.06777,HGT-Scheduler: Deep Reinforcement Learning for the Job Shop Scheduling Problem via Heterogeneous Graph Transformers
+yu2026handling,W7172202258,10.1080/00207543.2026.2706628,Handling processing time uncertainty in flexible job shop scheduling with variable sublots: a CVaR-enhanced MILP and multi-agent reinforcement learning approach
+li2026hetero,W7247616319,10.1109/tii.2026.3755266,Hetero-Graph Structural Entropy Based Hierarchical Reinforcement Learning for Distributed Dynamic Flexible Job Shop Scheduling Problem
+liang2026heterogeneous,W7208738694,10.3390/app16178807,Heterogeneous Graph Neural Network-Guided Adaptive Large Neighborhood Search for Flexible Job Shop Scheduling in Panel Furniture Production
+li2026heterogeneous,W7228972528,10.1016/j.eswa.2026.135009,Heterogeneous graph Mamba with critical node identification for end-to-end deep reinforcement learning in distributed heterogeneous flexible job shop scheduling
+li2026heterogeneous-2,W7250102583,10.1016/j.rineng.2026.114673,Heterogeneous graph reinforcement learning for flexible job shop scheduling via dual-context fusion
+li2026hierarchical,W7252455102,10.1007/s12293-026-00542-1,Hierarchical graph neural networks for large-scale flexible job shop scheduling with AGV-based transport
+zhang2026hierarchical,W7222080591,10.1016/j.cor.2026.107703,Hierarchical graph reinforcement learning for energy-efficient dual-resource distributed flexible job shop scheduling
+chen2026hybrid,W7155011921,10.1016/j.asoc.2026.115296,Hybrid discrete PSO with reinforcement learning for flexible job shop scheduling
+zhang2026hybrid,W7125184671,10.1016/j.engappai.2026.113866,Hybrid reinforcement learning assisted memetic algorithm for energy-efficient dynamic flexible job shop scheduling with limited transportation resources under new job arrivals
+yan2026industrial,W7160419772,10.1016/j.cie.2026.112079,Industrial mechanism-aware multi-agent collaboration of large language models for job shop scheduling optimization
+huo2026integrated,W7152124668,10.2139/ssrn.6538256,Integrated Lot-Streaming and AGV Transportation Scheduling in Flexible Flow Shop with Non-Uniform Starting Operations: A Large Language Model-Enhanced Evolutionary Approach
+wenbin2026integrated,W7212235129,10.16183/j.cnki.jsjtu.2025.227,Integrated Optimization Method for Scheduling and Maintenance in Welding Flow Shops Based on Representation-Enhanced Multi-Agent Reinforcement Learning
+qin2026intelligent,W4412766904,10.1360/ssi-2025-0113,Intelligent approach for distributed flexible job-shop scheduling with deep reinforcement learning and quality-diversity optimization
+kaya2026investigating,W7214748799,10.46254/an16.20260116,Investigating State and Action Space Design in Reinforcement Learning for Dynamic Two-Stage Assembly Flow Shop Scheduling
+zhou2026iterative,W7223305363,10.1109/tsmc.2026.3742902,Iterative Neural Optimization Model for Flexible Flow Shop Scheduling With Domino Hazard Effect
+qiao2026jogarl,W7244723840,10.1007/978-981-92-8964-6_15,JoGaRL: Joint Learning of Genetic Programming-assisted Reinforcement Learning for Energy-efficient Dynamic Flexible Job Shop Scheduling
+amaiua2026llm,W7236908453,,LLM-Enhanced Reinforcement Learning for Dynamic JSSP
+yang2026llm,W7164064365,10.1145/3748522.3779709,LLM-Upgraded Graph Reinforcement Learning for Carbon-Aware Job Shop Scheduling in Smart Manufacturing
+xu2026large,W7164928444,10.1109/tevc.2026.3756712,Large Language Model-Driven Cooperative Operator Ensemble Evolution for Permutation Flow Shop Scheduling
+yu2026large,W7167708703,10.1109/tii.2026.3706813,Large Language Model-Enabled Optimization for Assembly Job Shop Scheduling Problem With Bin-Packing Constraint
+gu2026large,W7119044671,10.1016/j.aei.2025.104294,Large language model-empowered dynamic scheduling for intelligent hybrid flow shop using multi-agent deep reinforcement learning
+chen2026large,W7172495072,10.1016/j.cie.2026.112286,"Large language model-guided simulation optimization for balancing productivity, energy, and worker physical load in job shop scheduling"
+huang2026large,W7234762852,10.1016/j.jmsy.2026.10.020,"Large language models for intelligent job shop scheduling systems: A survey of problem modeling, decision-making, and dynamic rescheduling"
+xie2026learning,W7164528665,10.2139/ssrn.6928001,Learning When and What to Schedule: A Multi-Agent Reinforcement Learning Framework for Flexible Job Shop Scheduling
+ouhadi2026learning,W7154801522,,Learning to Control Iterated Local Search: A Reinforcement Learning Hyper-Heuristic for the Permutation Flow Shop Problem
+zhang2026learning,W7138859777,10.1609/aaai.v40i43.40973,Learning to Optimize Job Shop Scheduling Under Structural Uncertainty
+hajar2026learning,W7204722870,10.14569/ijacsa.2026.0170831,Learning to Schedule Machines and Operators: A Human-Aware Deep Q-Learning Framework for Dynamic Flexible Job Shops
+bui2026learning,W7248489958,,Learning when and what to reschedule: a two-agent reinforcement learning approach for a flexible job shop in a robotic cell
+zou2026local,W7248763758,10.48550/arxiv.2612.11039,Local Correction Mitigates Neural Constructive Suboptimality in Flexible Job-Shop Scheduling
+chen2026lot,W7160637453,10.3390/machines14050525,Lot Streaming Optimization in Flexible Job Shop Scheduling via Deep Reinforcement Learning
+wang2026machine,W7163155034,10.1016/j.cor.2026.107555,Machine-aligned multi-agent reinforcement learning for dynamic flexible job shop scheduling
+cao2026mamba,W7155010964,10.1016/j.swevo.2026.102390,Mamba-CrossAttention: Solving Flexible Job Shop Scheduling via sequence modeling and reinforcement learning
+li2026memory,W7225599337,10.1080/00207543.2026.2755879,Memory-augmented deep reinforcement learning for flexible job-shop scheduling considering worker coordination and sequence-dependent setup times
+yan2026meta,W7251011135,10.1080/00207543.2026.2776453,Meta-TRL: meta-tabular reinforcement learning for dynamic flexible flow-shop scheduling
+wang2026meta,W7126407420,10.1117/12.3088912,Meta-reinforcement learning on a dynamic heterogeneous graph for energy-aware and quality-driven job shop scheduling
+qiao2026multi,W7170159591,10.1007/978-981-95-5849-0_55,Multi-Agent Deep Reinforcement Learning for Solving Flexible Job Shop Scheduling Problem
+wang2026multi,W7128608361,10.1109/tsmc.2026.3659237,Multi-Agent Flexible Job Shop Scheduling by Deep Learning on Graphs With Evolutionary Neural Topology
+wu2026multi,W7203465888,10.1016/j.cor.2026.107644,Multi-agent collaborative reinforcement learning for dynamic flexible job shop scheduling under machine random failures
+du2026multi,W7150079873,10.1016/j.jii.2026.101112,Multi-agent deep reinforcement learning for dynamic lot-streaming flow shop problems with unequal sub-lots and capacity constraints
+he2026multi,W7172335825,10.1007/s10479-026-07351-2,Multi-agent deep reinforcement learning-based flexible flow shop scheduling of household paper production
+cai2026multi,W4413776852,10.1016/j.asoc.2026.115530,Multi-objective evolutionary algorithm based on reinforcement learning for flexible job shop scheduling with limited transportation resources
+liu2026multi,W7213444779,10.1016/j.aei.2026.105274,Multi-objective flexible job shop scheduling with worker-number decisions using preference-conditioned heterogeneous graph reinforcement learning
+huo2026multi,W7160230684,10.1016/j.ejor.2026.05.002,Multi-objective green flexible job shop scheduling optimization based on constraint-aware transformer reinforcement learning
+pang2026multi,W7119469103,10.1016/j.asoc.2026.114587,Multi-relational graph reinforcement learning for dynamic flexible job-shop scheduling under machine breakdowns
+schott2026neural,W7239949417,,Neural Genetic Algorithm for Job Shop Scheduling
+smit2026neural,W7236518312,,Neural Multi-Objective Combinatorial Optimization for Flexible Job Shop Scheduling Problems
+shao2026offline,W7221338762,10.1016/j.cie.2026.112434,Offline reinforcement learning with heterogeneous graph representation and attention mechanisms for human–machine collaborative flexible job shop scheduling
+tiacci2026reproducibility,W7222717574,10.2139/ssrn.7619750,On the Reproducibility of Deep Reinforcement Learning for Dynamic Flexible Job Shop Scheduling: A Control Logic Taxonomy and Benchmark Suite
+zheng2026optimization,W7126265622,10.1016/j.compeleceng.2026.110987,Optimization of hybrid flow shop scheduling with batch processing and variable sublots via a multi-agent deep reinforcement learning–guided hybrid algorithm
+teunissen2026optimizing,W7164629307,,Optimizing Multiple Objectives in Job Shop Scheduling Problems with Interpretable Deep Reinforcement Learning
+yang2026optimizing,W7138860086,10.1016/j.engappai.2026.114506,Optimizing fuzzy job shop scheduling using graph neural networks and deep reinforcement learning
+diz2026porl,W7214600534,10.48550/arxiv.2609.30948,PORL: Pretrained Offline Reinforcement Learning for the Job Shop Scheduling Problem
+tan2026ppo,W7134277431,10.3390/machines14030310,PPO-Graph Explorer: A New Method for Flexible Job Shop Scheduling via Entropy-Guided Attention Networks
+lassoued2026policy,W7124769436,10.48550/arxiv.2601.11189,Policy-Based Deep Reinforcement Learning Hyperheuristics for Job-Shop Scheduling Problems
+lassoued2026policy-2,W7124307040,10.48550/arxiv.2601.09293,Policy-Based Reinforcement Learning with Action Masking for Dynamic Job Shop Scheduling under Uncertainty: Handling Random Arrivals and Machine Failures
+perez2026predict,W7167716656,10.2139/ssrn.7082875,Predict for Pruning: Graph Neural Network-Based Makespan Prediction for Solver Pruning in Job Shop Scheduling
+liu2026preference,W7160118563,10.3390/machines14050500,Preference-Conditioned Graph Reinforcement Learning with Dual-Pool Guidance for Multi-Objective Flexible Job Shop Scheduling
+simoes2026preference,W7170167625,10.3390/app16157391,Preference-Conditioned Reinforcement Learning for Energy-Aware Multi-Objective Flexible Job Shop Scheduling
+wang2026preference,W7140280102,10.3390/su18073222,Preference-Guided Reinforcement Learning for Dynamic Green Flexible Assembly Job Shop Scheduling with Learning–Forgetting Effects
+hu2026preference,W7221505136,10.1016/j.rcim.2026.103446,Preference-guided graph reinforcement learning for multi-objective quality-aware hybrid flow shop scheduling with multilevel assembly
+rolf2026production,W7172531879,10.2139/ssrn.7238276,Production scheduling under disruptions: Imitation learning and reinforcement learning for stochastic hybrid flow shops
+ma2026progressive,W7135101959,10.1016/j.asoc.2026.115016,Progressive curriculum learning with adaptive graph attention networks for flexible job shop scheduling problem
+wu2026proximal,W7251480517,10.35596/2415-7740-2026-10-365-372,Proximal Strategy Optimization Algorithm for Two-stage Scheduling to Solve Flexible Job-Shop Scheduling Problem Based on Neural Networks
+li2026q,W7143350654,10.1016/j.engappai.2026.114618,Q-learning-driven growing neural gas network for job shop with machine breakdown and setup
+long2026quantum,W7241570078,10.1016/j.engappai.2026.116858,Quantum-enhanced generative reinforcement learning with invalid action masking for optimizing flexible flow shop scheduling problems
+han2026rapo,W7213899512,10.3390/pr14182995,RAPO-RL-TAC: Risk-Aware Partial-Order Reinforcement Learning with Timed Automata Completion for the Interval Job Shop Problem
+xiao2026resched,W7134812124,10.48550/arxiv.2603.07020,RESCHED: Rethinking Flexible Job Shop Scheduling from a Transformer-based Architecture with Simplified States
+amri2026rl,W7240247454,10.3390/a19121043,RL-OCO: A Reinforcement Learning-Based Open Competency Optimization Framework for the Flexible Job Shop Scheduling Problem
+guo2026rail,W7204204215,10.1080/00207543.2026.2720537,Rail vehicle assembly job shop scheduling via hierarchical multi-agent deep reinforcement learning
+qiu2026readiness,W7250206516,10.1109/tase.2026.3762099,Readiness-aware Distributed Hybrid Flow Shop Scheduling for Aircraft Component Assembly: A Hierarchical Reinforcement Learning-Guided Evolutionary Approach
+saophan2026refined,W7168738841,10.1109/access.2026.3713902,Refined Environmental Design for Reinforcement Learning Framework in Job Shop Scheduling
+neto2026reinforcement,W7224185773,10.3390/su182110986,Reinforcement Learning Approaches to the Dynamic Flexible Job Shop Scheduling Problem: A Systematic Review
+tianrui2026reinforcement,W7124437418,10.11896/jsjkx.250100088,Reinforcement Learning Method for Solving Flexible Job Shop Scheduling Problem Based onDouble Layer Attention Network
+musia2026reinforcement,W7148794648,10.5171/2025.4642925,Reinforcement Learning for Dynamic Job-Shop Scheduling with Setup Time Constraints
+xu2026reinforcement,W7223950842,10.1109/cec69861.2026.11727393,Reinforcement Learning for Job-Shop Scheduling via Hybrid GNN Embeddings with Sophisticated State Representations
+gavrilov2026reinforcement,W7151575771,10.1109/ieeeconf68869.2026.11461185,Reinforcement Learning-Based Dispatching in Flow/Job Shop
+wang2026reinforcement-2,W7164049988,10.2139/ssrn.6906938,Reinforcement Learning-Guided MOEA/D for Energy-Efficient Flow Shop Scheduling under Time-of-Use Electricity Tariffs
+chen2026reinforcement,W7171510097,10.1109/caibda70336.2026.11621451,Reinforcement Learning-based Genetic Algorithm for Multi-Objective Hybrid Flow Shop Scheduling under Time-of-Use Energy Tariffs
+jia2026reinforcement,W7128807886,10.1049/cim2.70054,Reinforcement Learning‐Assisted Meta‐Heuristics for Scheduling Job Shops With Material Handling Robots
+xie2026reinforcement,W7250161668,,Reinforcement learning for stochastic flexible job-shop scheduling within a distributed rolling-horizon framework
+pan2026reinforcement,W7172481431,10.1016/j.swevo.2026.102498,Reinforcement learning-driven multi-objective optimization for energy-efficient flexible job shop scheduling considering steam consumption in textile production
+gao2026research,W7208810722,10.2991/978-94-6239-758-3_17,Research on Dynamic Energy-Efficient Scheduling of Flexible Job Shop Based on Deep Reinforcement Learning
+wu2026robust,W7225306666,10.1016/j.eswa.2026.134895,Robust dynamic flexible job shop scheduling via heterogeneous graph attention multi-agent reinforcement learning
+alrashdan2026routing,W7204240005,10.1007/s44444-026-00128-9,"Routing under machine breakdowns: a benchmark of dispatching rules, bandits, and reinforcement learning for multi-server flow shops"
+zhang2026slab,W7168272621,10.48550/arxiv.2607.11725,SLAB: Time-Lag-Aware Deep Reinforcement Learning for Flexible Job-Shop Scheduling in PPVC Module Factories
+abgaryan2026schedulexpert,W7118017052,10.1007/978-3-032-09156-7_19,SchedulExpert: Graph Attention Meets Mixture-of-Experts for JSSP
+ge2026scheduling,W7128614764,10.2139/ssrn.6222256,Scheduling of distributed flexible job-shop remanufacturing systems using multi-agent deep reinforcement learning
+li2026search,W7225854239,10.1109/tevc.2026.3753459,Search-to-Learn Memetic Reinforcement Learning for Lot-Streaming Flexible Job Shop Scheduling
+chen2026solving,W4412723551,10.1016/j.asoc.2026.115690,Solving order fluctuations for dynamic scheduling of distributed hybrid flow shop by deep reinforcement learning
+hongquan2026state,W7225402849,10.1016/j.jmsy.2026.10.015,State-aware priority and goal-conditioned heterogeneous graph reinforcement learning for human–machine collaborative flexible job shop scheduling
+ma2026structure,W7220744085,10.1109/case69030.2026.11704362,Structure-Aware Graph Reinforcement Learning for Dynamic Flexible Job Shop Scheduling with Insertions
+wang2026sustainable,W7160616789,10.2139/ssrn.6734909,Sustainable multi-objective re-entrant hybrid flow shop scheduling with batch-dependent setup via a Meta-reinforcement learning guided algorithm
+liu2026synergistic,W7134057691,10.3390/axioms15030193,Synergistic Evolutionary Optimization with Reinforcement Learning for Multi-Objective Energy-Efficient Hybrid Flow Shop Scheduling
+anon2026td,W7221601985,10.1109/ccris71163.2026.11721838,TD-HGAT: Temporal Dynamic Heterogeneous Graph Attention Network for Dynamic Flexible Job Shop Scheduling
+wu2026temporal,W7238739699,10.3390/machines14121389,Temporal Graph Reinforcement Learning for Real-Time Adaptive Scheduling in AGV-Integrated Flexible Job Shops Under Dynamic Disruptions
+liu2026end,W7128926747,10.1016/j.jmsy.2026.02.011,The end-to-end real-time scheduling method for hybrid flow shop based on heterogeneous cooperative multi-agent deep reinforcement learning
+zhu2026multi,W7164868278,10.1016/j.eswa.2026.133272,The multi-objective algorithms combined with reinforcement learning for distributed hybrid flow-shop scheduling problems
+prastiya2026time,W7223107076,10.20961/performa.v25i2.3246,Time Prediction Using Artificial Neural Networks for the Permutation Flow Shop Problem: Predict-Then-Optimize Framework
+wolfel2026toward,W7127150179,10.1007/978-3-032-15576-4_14,Toward Dynamic Flexible Job-Shop Scheduling Combining Graph Neural Networks and Deep Reinforcement Learning on Heterogeneous Graph Representations
+xu2026transgp,W7151234192,10.1109/tevc.2026.3734959,TransGP: Task-Conditioned Transformer-Guided Genetic Programming for Multitask Dynamic Flexible Job Shop Scheduling
+sun2026transformer,W7240528895,10.1016/j.eswa.2026.135229,Transformer-PPO enhanced multi-objective evolutionary algorithm for distributed heterogeneous hybrid flow shop scheduling with limited AGVs and buffers
+shen2026transformer,W7130845864,10.1016/j.asoc.2026.114899,Transformer-based multi-agent reinforcement learning for flexible job shop scheduling with AGVs
+li2026tri,W7160281764,10.1016/j.engappai.2026.114943,Tri-objective distributed assembly flow shop scheduling with batch delivery: Indicator-Driven and reinforcement learning-enhanced artificial bee colony algorithms
+wang2026two-2,W7167573572,10.1016/j.cirpj.2026.06.005,Two-stage reinforcement learning-guided memetic algorithm for solving energy-saving distributed flexible job shop scheduling with machine restart-aware
+li2027relation,W7242633297,10.1007/978-981-92-6872-6_10,A Relation-Enhanced Heterogeneous Graph Neural Network with Reinforcement Learning for Flexible Job Shop Scheduling
