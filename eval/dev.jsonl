@@ -56,4 +56,4 @@
 {"type": "none", "question": "What gap does the foundation model FM-MCVRP have on instances with 1,000 customers?", "papers": ["chin2024learning"], "answer": "", "missing": "1,000 customers"}
 {"type": "none", "question": "What cost does NLNS reach on the split delivery VRP with 1,000 customers?", "papers": ["hottung2020neural"], "answer": "", "missing": "1,000 customers"}
 {"type": "none", "question": "What gap does depot-closed multi-component construction have on the CVRP with time windows?", "papers": ["hamada2026depot"], "answer": "", "missing": "time windows"}
-{"type": "none", "question": "What gap does the Monte Carlo tree search method of Xing et al. (2020) have on TSP500?", "papers": ["xing2020solve"], "answer": "", "missing": "TSP500"}
+{"type": "fact", "question": "What gap does the Monte Carlo tree search method of Xing et al. (2020) have on TSP500?", "papers": ["fu2021generalize"], "answer": "4.37%", "numbers": ["4.37"], "unit": "%", "has": ["(?<![\\d.])4\\.37(?!\\d)", "Xing"], "where": "p. 6", "note": "was labelled unanswerable; fu2021generalize reports the gap that Xing et al. claimed"}
