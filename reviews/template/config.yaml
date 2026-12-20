@@ -45,8 +45,11 @@ llm:
     model: qwen3:8b
     context: 8192       # tokens; must hold all passages and the answer. 8192 fits a GPU with 8 GB
     max_answer: 800     # tokens
+    survey_papers: 40   # papers read for questions about many papers; more takes longer
+    read_together: 1    # papers per request; more needs a larger context
   claude:
     model: claude-haiku-5-5
     effort: medium      # low, medium, high: how long it thinks
+    survey_papers: 80
+    read_together: 10
   attempts: 2           # tries before refusing, when an answer cites something that was not retrieved
-  survey_papers: 40     # papers read one by one for questions about many papers; more takes longer

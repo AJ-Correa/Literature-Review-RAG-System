@@ -101,3 +101,10 @@ def test_numbered_citations_get_the_name_of_the_paper():
     assert named[0] == "Aspirin helps [Lee et al., 2019; 4]. See [Lee et al., 2019; Roy, 2001] and [4]. A value in [1, 2]."
     assert "[3]" in named[1]
     assert chunk.name_citations(["Aspirin helps [1]."], titles) == ["Aspirin helps [1]."]  # no list
+
+
+def test_a_paper_without_any_text_keeps_its_title():
+    tok = Tokenizer(models.WordLevel({"[UNK]": 0}, unk_token="[UNK]"))
+    tok.pre_tokenizer = pre_tokenizers.Whitespace()
+    paper = SimpleNamespace(id="x", title="Routes for trucks", abstract="", notes="")
+    assert [(c["section"], c["text"]) for c in chunk.chunk_paper(paper, [], tok, size=30, overlap=5)] == [("Title", "Routes for trucks | Title\nRoutes for trucks")]

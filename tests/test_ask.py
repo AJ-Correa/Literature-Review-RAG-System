@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -60,6 +61,8 @@ def test_plan_drops_years_the_question_does_not_have():
     p = ask.plan("Which papers since 2022?", [], "x", CFG, llm=lambda *a: json.dumps(reply))
     assert (p["year_from"], p["year_to"]) == (2022, None)
     assert ask.plan("?", [], "x", CFG, llm=lambda *a: json.dumps(reply | {"kind": "other"})) is None
+    p = ask.plan("Which papers after 2021 and before 2025?", [], "x", CFG, llm=lambda *a: json.dumps(reply))
+    assert (p["year_from"], p["year_to"]) == (2022, 2024)
 
 
 def test_survey_keeps_only_findings_whose_quote_is_in_the_paper():
@@ -68,17 +71,20 @@ def test_survey_keeps_only_findings_whose_quote_is_in_the_paper():
 
     class Searcher:
         papers = pd.DataFrame({"id": list("abc"), "title": list("abc"), "year": 2025})
-        top_papers = staticmethod(lambda topic, n, a, b: list("abc"))
+        papers_about = staticmethod(lambda topic, n, a, b: list("abc"))
         in_papers = staticmethod(lambda query, ids: chunks[chunks.paper_id.isin(ids)])
 
     def llm(cfg, prompt, schema=None):
         if schema is not ask.EXTRACT_SCHEMA:
             assert "[2]" in prompt and "[3]" not in prompt
             return said(("Most use 16.", [2]))
-        id_ = prompt.split('paper: "')[1][0]
-        return json.dumps({"relevant": True, "finding": f"{id_} uses n.", "quote": quotes[id_]})
+        groups.append(prompt.count("=== Paper"))
+        ids = re.findall(r'=== Paper (\d+): "(.)', prompt)
+        return json.dumps({"papers": [{"paper": int(n), "finding": f"{id_} uses n.", "quote": quotes[id_]} for n, id_ in ids] + [{"paper": 9, "finding": "x", "quote": "x"}]})
     p = {"question": "How many?", "topic": "t", "detail": "d", "year_from": None, "year_to": None}
-    text, sources, note = ask.survey(p, Searcher(), CFG | {"survey_papers": 3}, llm)
+    groups = []
+    text, sources, note = ask.survey(p, Searcher(), CFG | {"survey_papers": 3, "read_together": 2}, llm)
+    assert sorted(groups) == [1, 2]
     assert (text, [s.paper_id for s in sources]) == ("Most use 16. [1]", ["c"])
     assert "3 papers, 2 had" in note and "a uses n." in note and "b uses n." not in note
 
@@ -98,7 +104,7 @@ def test_numbers_are_averaged_in_code_and_dropped_when_not_in_the_right_passage(
 
     class Searcher:
         papers = pd.DataFrame({"id": list(texts), "title": list(texts), "abstract": "", "year": 2025})
-        top_papers = staticmethod(lambda topic, n, a, b: list(texts))
+        papers_about = staticmethod(lambda topic, n, a, b: list(texts))
         in_papers = staticmethod(lambda query, ids: chunks[chunks.paper_id.isin(ids)])
 
     def llm(cfg, prompt, schema=None):

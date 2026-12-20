@@ -111,3 +111,11 @@ def test_the_detail_is_searched_inside_the_paper_that_is_described(searcher, mon
     assert seen[-1] == "time" and searcher.chunks.chunk_id[3] in set(hits.chunk_id) and hits.chunk_id.is_unique
     assert all(searcher.chunks.chunk_id[i] == c for i, c in hits.chunk_id.items())  # rows keep their number
     assert len(searcher.search_parts("?", None)) == 1
+
+
+def test_papers_known_by_title_are_read_for_many_papers_but_are_no_passage(searcher):
+    searcher.chunks.loc[3, "section"] = "Title"
+    searcher.papers = pd.DataFrame({"id": ["p", "q"], "year": [2020, 2024]})
+    assert "q" not in list(searcher.search("depot").paper_id)
+    assert sorted(searcher.papers_about("depot", 5)) == ["p", "q"]
+    assert searcher.papers_about("depot", 5, year_from=2022) == ["q"]

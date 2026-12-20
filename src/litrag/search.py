@@ -19,6 +19,7 @@ import yaml
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
+from litrag.chunk import TITLE_ONLY
 from litrag.ingest import norm, title_key
 from litrag.tables import best_cells
 
@@ -166,6 +167,8 @@ class Searcher:
     def rank(self, query, mode=None, only=None, n=None):
         """Chunks by relevance, best first. `only` limits them to some row numbers."""
         methods = {"dense": [self.dense], "bm25": [self.sparse], "hybrid": [self.dense, self.sparse]}[mode or self.cfg["mode"]]
+        if only is None:  # a title alone answers nothing
+            only = np.flatnonzero(self.chunks.section != TITLE_ONLY)
         return self.chunks.iloc[fuse([m(query, n or self.cfg["candidates"], only) for m in methods])]
 
     def in_papers(self, query, ids, mode=None):
@@ -177,6 +180,14 @@ class Searcher:
         years = self.chunks.paper_id.map(years)
         only = np.flatnonzero((years >= (year_from or 0)) & (years <= (year_to or 9999)) & (self.chunks.section == "Abstract"))
         return list(self.rank(query, only=only, n=20 * n).paper_id.unique()[:n])
+
+    def papers_about(self, query, n, year_from=None, year_to=None):
+        """Ids of the n papers to read for a question about many papers: by abstract, and by any passage, as an abstract does not say everything."""
+        years = self.chunks.paper_id.map(self.papers.set_index("id").year)
+        in_years = (years >= (year_from or 0)) & (years <= (year_to or 9999))
+        rankings = [self.rank(query, only=np.flatnonzero(in_years & rows), n=3000).paper_id.unique()
+                    for rows in (self.chunks.section.isin(["Abstract", TITLE_ONLY]), True)]
+        return fuse(rankings)[:n]
 
     def rerank(self, query, hits):
         if not self.reranker or hits.empty:

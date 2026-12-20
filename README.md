@@ -69,7 +69,7 @@ You need Python 3.11 and one of two ways to write the answers. No API key is nee
 
    - **About one paper:** name the method or paper, and the answer comes from its text. It usually takes 6 to 25 seconds on a laptop.
    - **Every sentence is checked.** Below the answer you see the place in the source that supports each sentence, or "NOT VERIFIED". Trust verified sentences more, and open the source for the others.
-   - **About many papers** ("How do papers handle..."): it reads the `llm.survey_papers` most relevant papers one by one and keeps only findings with an exact quote.
+   - **About many papers** ("How do papers handle..."): it reads the `survey_papers` most relevant papers, `read_together` at a time, and keeps only findings with an exact quote.
    - **For a number over many papers** ("What is the average gap of..."): it looks at twice as many papers, reads each number a second time without knowing what was claimed, and lists the results with their mean, median and range. The calculation is done in code, not by the model. This took 5 to 8 minutes on a laptop GPU (RTX 4060, 8 GB).
    - **If your question fits several values**, such as one per instance size, it shows the answer and asks which one you mean. For a number over many papers it asks first, because that takes minutes. Reply in a few words, or press Enter for "in general".
    - **If the base has no answer**, it says so.

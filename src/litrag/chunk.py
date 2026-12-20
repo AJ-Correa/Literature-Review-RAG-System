@@ -24,6 +24,7 @@ REFERENCES = re.compile(r"(?:(?:\d{1,2}|[IVX]{1,5})\.?\s*)?(references|bibliogra
 ENDS = ("References", "Bibliography", "Literature cited")
 # an equation, an e-mail address or a line of a table of contents, not a heading
 NOT_HEADING = re.compile(r"@|[∑∈∀∃∂∇←∪∩≤≥]|\s=(?:\s|$)|(?:\. ?){4}")
+TITLE_ONLY = "Title"  # the section of a paper of which nothing else is known
 JUNK = re.compile(r"(?:\. ?){8}")  # a table of contents: "2 Method . . . . . 4"
 ROMAN = {r: i for i, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII XIV XV".split(), 1)}
 
@@ -234,6 +235,8 @@ def chunk_paper(paper, pages, tok, size, overlap, html=""):
     from_tables = table_chunks(paper, found, pages, tok, size)
     pages = drop_table_rows(pages, found)
     parts = [("Abstract", paper.abstract, None), ("Notes", paper.notes, None)]
+    if not (pages or paper.abstract or paper.notes):
+        parts = [(TITLE_ONLY, paper.title, None)]
     if pages:
         pages = drop_running_headers(pages)
         text = "\n".join(pages)
