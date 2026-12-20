@@ -100,9 +100,9 @@ def test_general_or_empty_reply_leaves_the_question_open():
 def test_numbers_are_averaged_in_code_and_dropped_when_not_in_the_right_passage():
     texts = {"a": "x\nOn VRP50 our gap is 1.5%.", "b": "x\nn = 50: 1.0% 2.0% 4.5%", "c": "x\nn = 50 and n = 100: the gap is 0.5%.", "d": "x\nn = 50: 9.9% for a baseline",
              "e": "x\nn = 50: 0.1%", "f": "x\nn = 50, time 7.5",
-             "g": "x\nn = 50: an average gap of less than 4%"}
-    given = {"a": ["1.5%"], "b": ["1.0%", "2.0%", "4.5%"], "c": ["0.5%"], "d": ["9.9%"], "e": ["0.1%"], "f": ["7.5"], "g": ["4%"]}
-    meaning = {"1.5": ("A", "50"), "1.0": ("B", "n=50"), "0.5": ("C", "100"), "9.9": ("POMO", "50"), "4": ("G", "50")}
+             "g": "x\nn = 50: an average gap of less than 4%", "h": "x\nn = 50: 0.7% over three problems"}
+    given = {"a": ["1.5%"], "b": ["1.0%", "2.0%", "4.5%"], "c": ["0.5%"], "d": ["9.9%"], "e": ["0.1%"], "f": ["7.5"], "g": ["4%"], "h": ["0.7%"]}
+    meaning = {"1.5": ("A", "50"), "1.0": ("B", "n=50"), "0.5": ("C", "100"), "9.9": ("POMO", "50"), "4": ("G", "50"), "0.7": ("H", "50")}
     chunks = pd.DataFrame({"chunk_id": list(texts), "paper_id": list(texts), "text": texts.values()})
 
     class Searcher:
@@ -115,13 +115,13 @@ def test_numbers_are_averaged_in_code_and_dropped_when_not_in_the_right_passage(
             return json.dumps({"fits": '"e"' not in prompt})
         if schema is ask.WHAT_IS_SCHEMA:
             method, size = meaning[prompt.split("What is the number ")[1].split("%")[0]]
-            return json.dumps({"method": method, "metric": "Optimality gap", "conditions": size, "covers": "all"})
+            return json.dumps({"method": method, "metric": "Optimality gap", "conditions": size, "covers": "all", "own": method != "POMO"})
         id_ = prompt.split('paper: "')[1][0]
-        return json.dumps({"relevant": True, "results": [{"method": id_.upper(), "conditions": "n=50", "numbers": given[id_]}]})
+        return json.dumps({"relevant": True, "results": [{"method": id_.upper(), "conditions": "n=50", "same_conditions": id_ != "h", "numbers": given[id_]}]})
     p = {"question": "Gap at n=50?", "topic": "t", "detail": "d", "value": "average gap (%)", "methods": "solvers", "year_from": None, "year_to": None}
     text, sources, note = ask.survey_numbers(p, Searcher(), CFG | {"survey_papers": 7}, llm)
     assert [s.paper_id for s in sources] == ["a", "b"]
-    assert "mean 2.000, median 2.000, lowest 1.500 (A), highest 2.500 (B)" in text and "Left out 4 numbers" in note and "confirmed for: c, d, f, g." in note
+    assert "mean 2.000, median 2.000, lowest 1.500 (A), highest 2.500 (B)" in text and "Left out 4 numbers" in note and "confirmed for: c, d, f, g, h." in note
 
 
 def test_the_measured_word_ignores_the_unit():
