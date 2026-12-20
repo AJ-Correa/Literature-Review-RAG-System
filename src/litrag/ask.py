@@ -53,6 +53,16 @@ PLAN_SCHEMA = {"type": "object", "required": ["question", "kind", "topic", "deta
                               "detail": {"type": "string"}, "year_from": {"type": ["integer", "null"]}, "year_to": {"type": ["integer", "null"]},
                               "value": {"type": "string"}, "methods": {"type": "string"}}}
 
+PARTS = """A question to a collection of research papers:
+
+{question}
+
+Split it into two searches.
+- paper: everything the question says about which paper or study it means: its name, authors, topic, method or what it did. "" if it names no paper and describes none.
+- detail: what to look up inside that paper, with every condition, such as sizes, groups, datasets and compared methods, but without the description of the paper.
+Use only words of the question. Do not answer it."""
+PARTS_SCHEMA = {"type": "object", "required": ["paper", "detail"], "properties": {"paper": {"type": "string"}, "detail": {"type": "string"}}}
+
 EXTRACT = """Below are passages from one paper: "{title}" ({year}).
 
 Question about many papers: {question}
@@ -252,6 +262,15 @@ def alternatives(question, hits):
     return list(best.values())[:6] if len(best) > 1 else []
 
 
+def split(question, cfg, llm=ask_llm):
+    """The question as two searches, for the paper and for the detail in it. None when the model fails."""
+    try:
+        parts = json.loads(llm(cfg, PARTS.format(question=question), PARTS_SCHEMA))
+        return {k: parts[k].strip() for k in ("paper", "detail")}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def unsupported(question, sentences, hits, searcher):
     """Numbers of an answer that no passage has. A passage that has a number but was not cited is added to the sources."""
     in_question, years = set(values(question)), searcher.papers.set_index("id").year
@@ -293,7 +312,7 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
 
     When nothing in an answer can be confirmed, the model looks again at the best passages only: many passages can hide the
     right one. The answer with the larger confirmed share is kept."""
-    hits = hits or list(searcher.with_headers(searcher.search(question)).itertuples())
+    hits = hits or list(searcher.with_headers(searcher.search_parts(question, split(question, cfg, llm))).itertuples())
     others, best, refusal = alternatives(question, hits), None, REFUSAL
     names = "".join(f'\n\nOther papers cite {" and ".join(ids)} for "{name}".' for name, ids in searcher.introduced(question).items() if {h.paper_id for h in hits} & {*ids})
     size = len(hits)

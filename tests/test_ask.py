@@ -23,6 +23,9 @@ class FakeSearcher:
     def introduced(self, question):
         return {}
 
+    def search_parts(self, question, parts):
+        return self.search(question)
+
     def with_headers(self, hits):
         return hits
 
@@ -208,3 +211,9 @@ def test_the_answer_comes_before_the_question_which_value_is_meant(monkeypatch, 
     searcher.chunks = pd.DataFrame({"paper_id": ["p"], "page": [1]})
     assert ask.show("Rate?", searcher, {"llm": {}}) == "Rate? (in women)"
     assert asked == ["Rate?", "Rate? (in women)"] and capsys.readouterr().out.index("5%") >= 0
+
+
+def test_a_question_is_split_or_searched_as_it_is():
+    reply = json.dumps({"paper": " a trial of aspirin ", "detail": "rate of bleeding"})
+    assert ask.split("?", CFG, lambda *a: reply) == {"paper": "a trial of aspirin", "detail": "rate of bleeding"}
+    assert ask.split("?", CFG, lambda *a: "") is None and ask.split("?", CFG, lambda *a: "[]") is None

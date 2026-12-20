@@ -116,6 +116,20 @@ class Searcher:
                 found.append(p.id)
         return found
 
+    def search_parts(self, question, parts):
+        """`search`, merged with a second one that first finds the paper a question describes and then the detail in it.
+
+        `parts` has both: {"paper": "a trial of aspirin in older adults", "detail": "rate of major bleeding"}."""
+        hits = self.search(question)
+        if not parts:
+            return hits
+        paper, detail = parts["paper"] or question, parts["detail"] or question
+        by_chunks = [list(self.rank(q).head(self.cfg["candidates"]).paper_id.unique()[:20]) for q in (question, paper)]
+        ids = fuse([*by_chunks, self.top_papers(paper, 20)])[:3]
+        inside = self.rerank(detail, pd.concat([self.in_papers(detail, [i]).head(20) for i in ids]))
+        best = fuse([list(hits.chunk_id), list(inside.chunk_id)])[:self.cfg["top_k"]]
+        return pd.concat([hits, inside]).drop_duplicates("chunk_id").reset_index(names="row").set_index("chunk_id", drop=False).loc[best].set_index("row").rename_axis(None)
+
     def with_headers(self, hits):
         """Passages of mostly numbers are tables from PDF text. They get the passage before them, which often has their column names."""
         def text(hit):

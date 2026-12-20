@@ -16,6 +16,7 @@ import yaml
 from tokenizers import Tokenizer
 
 from litrag import tables
+from litrag.ingest import norm
 
 NUMBERED = re.compile(r"(\d{1,2}|[IVX]{1,5})((?:\.\d{1,2}){0,2})\.?\s+([A-Z].{2,75})")
 NAMED = re.compile(r"(abstract|introduction|conclusions?|acknowledge?ments?)\W*", re.I)
@@ -52,6 +53,50 @@ def drop_running_headers(pages):
 def template_lines(papers):
     """Lines that stand word for word in five or more papers: the form of a conference or a note of the publisher, not their own text."""
     return {line for line, n in Counter(x for pages in papers for x in {x.strip() for p in pages for x in p.split("\n")} if len(x) >= 30).items() if n >= 5}
+
+
+def numbered_references(text):
+    """{number: entry} of a reference list with the marks [1], [2], ... or 1., 2., ... {} without such a list."""
+    best = {}
+    for start in re.finditer(r"(?im)^\W*(?:(?:\d{1,2}|[IVX]{1,5})\.?\s*)?(?:references|bibliography|literature cited)\W*$", text):
+        for mark in (r"\[{}\]", r"{}\.(?!\d)"):
+            found, at = {}, start.end()
+            for n in range(1, 1000):  # the numbers must follow on from each other, which years and pages do not
+                m = re.compile(r"(?m)^\s*" + mark.format(n) + r"\s*").search(text, at, at + 3000)
+                if not m:
+                    break
+                if n > 1:
+                    found[n - 1] = text[at:m.start()]
+                at = m.end()
+            else:
+                n += 1
+            if n > 1:
+                found[n - 1] = text[at:at + 400]
+            if len(found) > len(best):
+                best = found
+    return best if len(best) >= 5 else {}
+
+
+def name_citations(pages, titles, own=""):
+    """Write [Smith et al., 2020] for [12] where entry 12 of the reference list is a paper of the base. `titles`: {norm(title): citation}.
+    `own` is the title of the paper itself, which page headers put between the entries."""
+    names = {}
+    for n, entry in numbered_references("\n".join(pages)).items():
+        entry = norm(entry)
+        if fits := [t for t in titles if t in entry and t != own]:
+            names[n] = titles[max(fits, key=len)]
+
+    def replace(m):
+        numbers = []
+        for part in m[1].split(","):
+            first, *last = map(int, re.split(r"[-–]", part))
+            numbers += range(first, last[0] + 1) if last and last[0] - first < 30 else [first, *last]
+        if not any(n in names for n in numbers):
+            return m[0]
+        return "[" + "; ".join([names[n] for n in numbers if n in names] + [str(n) for n in numbers if n not in names]) + "]"
+    # shortcut: not superscripts, and "in [1, 10]" or "= [2, 5]" is left alone because it is mostly a range of values
+    cite = re.compile(r"(?<![\w=∈×(])(?<!∈ )(?<!= )(?<!in )(?<!range )(?<!interval )\[(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]|(?<=in )\[(\d{1,3})\]")
+    return [cite.sub(lambda m: replace(m) if m[1] else replace(re.match(r"\[(\d+)\]", m[0])), page) for page in pages] if names else pages
 
 
 def is_english(text):
@@ -232,8 +277,10 @@ def main():
             unreadable.append(p.id)
             texts[p.id] = []
     rows, template = [], template_lines(texts.values())
+    titles = {norm(p.title): f"{p.authors[0].split()[-1]}{' et al.' if len(p.authors) > 1 else ''}, {p.year}"
+              for p in papers.itertuples() if len(p.authors) and len(norm(p.title)) >= 15}
     for p in papers.itertuples():
-        pages = ["\n".join(x for x in page.split("\n") if x.strip() not in template) for page in texts[p.id]]
+        pages = ["\n".join(x for x in page.split("\n") if x.strip() not in template) for page in name_citations(texts[p.id], titles, norm(p.title))]
         html = review / "local" / "html" / f"{p.id}.html"
         rows += chunk_paper(p, pages, tok, **cfg["chunks"], html=html.read_text(encoding="utf8") if html.exists() else "")
     df = pd.DataFrame(rows)

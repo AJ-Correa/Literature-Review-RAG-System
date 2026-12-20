@@ -90,3 +90,14 @@ def test_lines_shared_by_many_papers_are_a_template():
     note = "The publisher remains neutral with regard to claims in maps."
     papers = [[f"Own finding number {n} of this long study.\n{note}"] for n in range(5)]
     assert chunk.template_lines(papers) == {note} and chunk.template_lines(papers[:4]) == set()
+
+
+def test_numbered_citations_get_the_name_of_the_paper():
+    entries = "\n".join(f"[{n}] Author {n}. {t}. Journal, 1999." for n, t in enumerate(
+        ["Aspirin in older adults", "Bread prices in Paris", "Our own long title here", "Unknown work", "Another unknown work", "Yet another one"], 1))
+    pages = ["Aspirin helps [1, 4]. See [1-2] and [4]. A value in [1, 2].", f"References\n{entries}"]
+    titles = {"aspirininolderadults": "Lee et al., 2019", "breadpricesinparis": "Roy, 2001", "ourownlongtitlehere": "Me, 2026"}
+    named = chunk.name_citations(pages, titles, "ourownlongtitlehere")
+    assert named[0] == "Aspirin helps [Lee et al., 2019; 4]. See [Lee et al., 2019; Roy, 2001] and [4]. A value in [1, 2]."
+    assert "[3]" in named[1]
+    assert chunk.name_citations(["Aspirin helps [1]."], titles) == ["Aspirin helps [1]."]  # no list

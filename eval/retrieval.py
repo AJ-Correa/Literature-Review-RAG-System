@@ -16,6 +16,7 @@ import numpy as np
 import yaml
 from scipy.stats import binomtest
 
+from litrag.ask import split
 from litrag.search import Searcher
 
 
@@ -47,17 +48,20 @@ def main():
     ap.add_argument("review", type=Path)
     ap.add_argument("questions", type=Path)
     ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="change settings of `retrieval` in config.yaml")
+    ap.add_argument("--plain", action="store_true", help="search the question as it is, without a model that splits it into paper and detail")
+    ap.add_argument("--llm", choices=["local", "claude"], help="default: the one in config.yaml")
     ap.add_argument("--missed", action="store_true", help="list the questions whose passage was not found")
     args = ap.parse_args()
     cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
     cfg["retrieval"] |= {k: yaml.safe_load(v) for k, v in (x.split("=", 1) for x in args.set)}
+    cfg["llm"]["use"] = args.llm or cfg["llm"]["use"]
     questions = [json.loads(x) for x in args.questions.read_text(encoding="utf8").splitlines() if x]
     questions = [q for q in questions if q.get("has")]
     searcher, ranks, seconds = Searcher(args.review, cfg), [], []
     searcher.search("warm up")
     for q in questions:
         start = time.perf_counter()
-        hits = searcher.search(q["question"])
+        hits = searcher.search_parts(q["question"], None if args.plain else split(q["question"], cfg["llm"]))
         seconds.append(time.perf_counter() - start)
         ranks.append(rank(q, hits))
         if args.missed and ranks[-1] is None:

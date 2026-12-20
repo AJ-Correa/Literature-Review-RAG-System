@@ -100,3 +100,14 @@ def test_a_piece_of_a_pdf_table_gets_the_text_before_it():
                              "text": ["P | Results\nDrug Deaths Days", "P | Results\nA 4 30\nB 7 12", "Q | Results\n5 6 7"]})
     texts = list(s.with_headers(s.chunks).text)
     assert texts == ["P | Results\nDrug Deaths Days", "P | Results\nDrug Deaths Days\nA 4 30\nB 7 12", "Q | Results\n5 6 7"]
+
+
+def test_the_detail_is_searched_inside_the_paper_that_is_described(searcher, monkeypatch):
+    full, seen = searcher.search, []
+    monkeypatch.setattr(searcher, "search", lambda q: full(q, mode="dense").head(1))
+    monkeypatch.setattr(searcher, "top_papers", lambda q, n: [searcher.chunks.paper_id[3]])
+    monkeypatch.setattr(searcher, "rerank", lambda q, hits: seen.append(q) or hits)
+    hits = searcher.search_parts("?", {"paper": "a study of depots", "detail": "time"})
+    assert seen[-1] == "time" and searcher.chunks.chunk_id[3] in set(hits.chunk_id) and hits.chunk_id.is_unique
+    assert all(searcher.chunks.chunk_id[i] == c for i, c in hits.chunk_id.items())  # rows keep their number
+    assert len(searcher.search_parts("?", None)) == 1
