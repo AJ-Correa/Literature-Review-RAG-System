@@ -9,6 +9,7 @@ import math
 import re
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import faiss
@@ -154,15 +155,23 @@ class Searcher:
                     found[name] = self.names[name]
         return found
 
+    @lru_cache(8)  # questions about many papers search the same words in every paper
+    def embed(self, query):
+        return self.model.encode([self.cfg["query_prefix"] + query], normalize_embeddings=True)
+
+    @lru_cache(8)
+    def word_scores(self, query):
+        return self.bm25.get_scores(words(query))
+
     def dense(self, query, n, only=None):
-        vector = self.model.encode([self.cfg["query_prefix"] + query], normalize_embeddings=True)
+        vector = self.embed(query)
         params = None if only is None else faiss.SearchParameters(sel=faiss.IDSelectorBatch(only))
         return [i for i in self.index.search(np.asarray(vector, dtype="float32"), n, params=params)[1][0].tolist() if i >= 0]
 
     def sparse(self, query, n, only=None):
-        scores = self.bm25.get_scores(words(query))
+        scores = self.word_scores(query)
         if only is not None:
-            scores[~np.isin(np.arange(len(scores)), only)] = 0
+            scores = np.where(np.isin(np.arange(len(scores)), only), scores, 0)
         return [i for i in np.argsort(-scores, kind="stable")[:n].tolist() if scores[i] > 0]
 
     def rank(self, query, mode=None, only=None, n=None):
