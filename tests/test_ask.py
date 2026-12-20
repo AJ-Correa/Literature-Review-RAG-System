@@ -12,7 +12,7 @@ CFG = {"attempts": 2}
 
 
 class FakeSearcher:
-    papers = pd.DataFrame({"id": ["p", "q", "r"], "title": ["P", "Q", "R"], "year": 2020})
+    papers = pd.DataFrame({"id": ["p", "q", "r"], "title": ["P", "Q", "R"], "year": 2020, "abstract": None})
     texts = ["one", "two", "three"]
 
     def search(self, question):
@@ -29,6 +29,9 @@ class FakeSearcher:
 
     def with_headers(self, hits):
         return hits
+
+    def candidates(self, question, parts):
+        return ["p", "q"]
 
 
 def run(*replies, question="?"):
@@ -231,8 +234,20 @@ def test_reads_on_in_the_next_passages_when_the_first_have_no_answer():
     def llm(cfg, prompt, schema=None):
         if schema is ask.PARTS_SCHEMA:
             return json.dumps({"paper": "a", "detail": "b"})
+        if schema is ask.PICK_SCHEMA:
+            return json.dumps({"papers": []})
         shown.append(prompt)
         return said(("It is four.", [1])) if "four" in prompt else said(found=False)
     text, sources = ask.answer("?", FakeSearcher(), CFG, llm)
     assert (text, sources[0].text, len(shown)) == ("It is four. [1]", "four", 2)
     assert ask.answer("?", FakeSearcher(), CFG, lambda c, p, s=None: json.dumps({"paper": "a", "detail": "b"}) if s is ask.PARTS_SCHEMA else said(found=False)) == (ask.REFUSAL, [])
+
+
+def test_the_model_picks_the_described_paper_among_the_candidates():
+    def llm(cfg, prompt, schema=None):
+        if schema is ask.PICK_SCHEMA:
+            assert "[2] Q (2020)" in prompt
+            return json.dumps({"papers": [2, 2, 7]})
+        return json.dumps({"paper": "a study", "detail": "d"})
+    searcher = FakeSearcher()
+    assert ask.split("?", CFG, llm, searcher) == {"paper": "a study", "detail": "d", "chosen": ["q"]}

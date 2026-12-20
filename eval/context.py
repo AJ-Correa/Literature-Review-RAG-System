@@ -40,7 +40,7 @@ def main():
     questions = [q for q in map(json.loads, args.questions.read_text(encoding="utf8").splitlines()) if q["type"] != "none"]
     searcher, llm = Searcher(args.review, cfg), cfg["llm"]
     with ThreadPoolExecutor(ask.AT_ONCE) as pool:
-        parts = list(pool.map(lambda q: ask.split(q["question"], llm), questions))
+        parts = list(pool.map(lambda q: ask.split(q["question"], llm, searcher=searcher), questions))
         found = [searcher.with_headers(searcher.search_parts(q["question"], p)) for q, p in zip(questions, parts)]
 
         def judge(q, hits):

@@ -119,3 +119,12 @@ def test_papers_known_by_title_are_read_for_many_papers_but_are_no_passage(searc
     assert "q" not in list(searcher.search("depot").paper_id)
     assert sorted(searcher.papers_about("depot", 5)) == ["p", "q"]
     assert searcher.papers_about("depot", 5, year_from=2022) == ["q"]
+
+
+def test_the_chosen_paper_gets_its_places_without_reordering_the_others(searcher, monkeypatch):
+    searcher.cfg |= {"top_k": 2, "chosen_places": 1}
+    monkeypatch.setattr(searcher, "candidates", lambda q, parts: [])
+    monkeypatch.setattr(searcher, "search", lambda q: searcher.chunks.iloc[[0, 1]])
+    ids = list(searcher.search_parts("depot", {"paper": "p", "detail": "attention", "chosen": ["q"]}).chunk_id)
+    assert ids == ["a", "d"]
+    assert list(searcher.search_parts("depot", {"paper": "p", "detail": "attention", "chosen": ["q"]}, skip=2).chunk_id) == ["b"]

@@ -121,17 +121,31 @@ class Searcher:
     def search_parts(self, question, parts, skip=0):
         """`search`, merged with a second one that first finds the paper a question describes and then the detail in it.
 
-        `parts` has both: {"paper": "a trial of aspirin in older adults", "detail": "rate of major bleeding"}.
+        `parts` has both: {"paper": "a trial of aspirin in older adults", "detail": "rate of major bleeding"}, and may have
+        "chosen": the ids of the papers that a model picked from `candidates`, best first. The first one gets `chosen_places` of the
+        first `top_k` places: its passages often rank low among those of other papers.
         `skip` leaves out the best passages, to read on when they had no answer."""
         hits = self.search(question)
         if not parts:
             return hits.iloc[skip:]
-        paper, detail = parts["paper"] or question, parts["detail"] or question
-        by_chunks = [list(self.rank(q).head(self.cfg["candidates"]).paper_id.unique()[:20]) for q in (question, paper)]
-        ids = fuse([*by_chunks, self.top_papers(paper, 20)])[:3]
+        detail, chosen = parts["detail"] or question, parts.get("chosen", [])
+        ids = list(dict.fromkeys([*chosen, *self.candidates(question, parts)]))[:3]
         inside = self.rerank(detail, pd.concat([self.in_papers(detail, [i]).head(20) for i in ids]))
-        best = fuse([list(hits.chunk_id), list(inside.chunk_id)])[skip:skip + self.cfg["top_k"]]
+        best, k = fuse([list(hits.chunk_id), list(inside.chunk_id)]), self.cfg["top_k"]
+        if chosen:
+            own = list(inside.chunk_id[inside.paper_id == chosen[0]][:self.cfg.get("chosen_places", 0)])
+            first = best[:k] + [c for c in own if c not in best[:k]]
+            drop = [c for c in reversed(best[:k]) if c not in own][:len(first) - k]  # the last ones of the other papers
+            first = [c for c in first if c not in drop]
+            best = first + [c for c in best if c not in first]
+        best = best[skip:skip + k]
         return pd.concat([hits, inside]).drop_duplicates("chunk_id").reset_index(names="row").set_index("chunk_id", drop=False).loc[best].set_index("row").rename_axis(None)
+
+    def candidates(self, question, parts, n=30):
+        """Ids of the papers that the question may describe, by its passages and by the paper part's abstracts."""
+        paper = parts["paper"] or question
+        by_chunks = [list(self.rank(q).head(self.cfg["candidates"]).paper_id.unique()[:20]) for q in (question, paper)]
+        return fuse([*by_chunks, self.top_papers(paper, 20)])[:n]
 
     def with_headers(self, hits):
         """Passages of mostly numbers are tables from PDF text. They get the passage before them, which often has their column names."""

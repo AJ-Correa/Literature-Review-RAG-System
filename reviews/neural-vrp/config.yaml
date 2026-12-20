@@ -37,6 +37,7 @@ retrieval:
   top_k: 12             # chunks returned
   candidates: 50        # chunks each method proposes before they are combined
   max_per_paper: 10     # so one paper cannot fill the whole answer
+  chosen_places: 8      # of top_k, for the paper that the model says a question describes
   reranker: BAAI/bge-reranker-v2-m3  # reorders the candidates by reading them with the question; about 1.5 GB of GPU memory. Delete the line to go without
   query_prefix: "Represent this sentence for searching relevant passages: "  # what bge models expect
 

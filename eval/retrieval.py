@@ -61,7 +61,7 @@ def main():
     searcher.search("warm up")
     for q in questions:
         start = time.perf_counter()
-        hits = searcher.search_parts(q["question"], None if args.plain else split(q["question"], cfg["llm"]))
+        hits = searcher.search_parts(q["question"], None if args.plain else split(q["question"], cfg["llm"], searcher=searcher))
         seconds.append(time.perf_counter() - start)
         ranks.append(rank(q, hits))
         if args.missed and ranks[-1] is None:
