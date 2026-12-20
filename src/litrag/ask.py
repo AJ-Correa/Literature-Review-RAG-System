@@ -314,8 +314,9 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
     """(text, cited chunks). The text is a refusal when the passages have no answer.
 
     When nothing in an answer can be confirmed, the model looks again at the best passages only: many passages can hide the
-    right one. The answer with the larger confirmed share is kept."""
-    hits = hits or list(searcher.with_headers(searcher.search_parts(question, split(question, cfg, llm))).itertuples())
+    right one. The answer with the larger confirmed share is kept. When there is no answer at all, it reads on in the next passages, once."""
+    parts = None if hits else split(question, cfg, llm)
+    hits = hits or list(searcher.with_headers(searcher.search_parts(question, parts)).itertuples())
     others, best, refusal = alternatives(question, hits), None, REFUSAL
     names = "".join(f'\n\nOther papers cite {" and ".join(ids)} for "{name}".' for name, ids in searcher.introduced(question).items() if {h.paper_id for h in hits} & {*ids})
     size = len(hits)
@@ -340,7 +341,8 @@ def answer(question, searcher, cfg, llm=ask_llm, hits=None, verifier=None):
             break
         size = FOCUS
     if not best:
-        return refusal, []
+        more = list(searcher.with_headers(searcher.search_parts(question, parts, skip=len(hits))).itertuples()) if parts else []
+        return answer(question, searcher, cfg, llm, more, verifier) if more else (refusal, [])
     _, sentences, checks, absent = best
     text, sources = cite(sentences, hits)
     if checks:

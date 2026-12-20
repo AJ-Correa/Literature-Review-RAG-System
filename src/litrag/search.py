@@ -117,18 +117,19 @@ class Searcher:
                 found.append(p.id)
         return found
 
-    def search_parts(self, question, parts):
+    def search_parts(self, question, parts, skip=0):
         """`search`, merged with a second one that first finds the paper a question describes and then the detail in it.
 
-        `parts` has both: {"paper": "a trial of aspirin in older adults", "detail": "rate of major bleeding"}."""
+        `parts` has both: {"paper": "a trial of aspirin in older adults", "detail": "rate of major bleeding"}.
+        `skip` leaves out the best passages, to read on when they had no answer."""
         hits = self.search(question)
         if not parts:
-            return hits
+            return hits.iloc[skip:]
         paper, detail = parts["paper"] or question, parts["detail"] or question
         by_chunks = [list(self.rank(q).head(self.cfg["candidates"]).paper_id.unique()[:20]) for q in (question, paper)]
         ids = fuse([*by_chunks, self.top_papers(paper, 20)])[:3]
         inside = self.rerank(detail, pd.concat([self.in_papers(detail, [i]).head(20) for i in ids]))
-        best = fuse([list(hits.chunk_id), list(inside.chunk_id)])[:self.cfg["top_k"]]
+        best = fuse([list(hits.chunk_id), list(inside.chunk_id)])[skip:skip + self.cfg["top_k"]]
         return pd.concat([hits, inside]).drop_duplicates("chunk_id").reset_index(names="row").set_index("chunk_id", drop=False).loc[best].set_index("row").rename_axis(None)
 
     def with_headers(self, hits):

@@ -24,8 +24,8 @@ class FakeSearcher:
     def introduced(self, question):
         return {}
 
-    def search_parts(self, question, parts):
-        return self.search(question)
+    def search_parts(self, question, parts, skip=0):
+        return self.search(question) if not skip else pd.DataFrame({"paper_id": ["r"], "section": "Results", "text": ["four"]})
 
     def with_headers(self, hits):
         return hits
@@ -223,3 +223,16 @@ def test_a_question_is_split_or_searched_as_it_is():
     reply = json.dumps({"paper": " a trial of aspirin ", "detail": "rate of bleeding"})
     assert ask.split("?", CFG, lambda *a: reply) == {"paper": "a trial of aspirin", "detail": "rate of bleeding"}
     assert ask.split("?", CFG, lambda *a: "") is None and ask.split("?", CFG, lambda *a: "[]") is None
+
+
+def test_reads_on_in_the_next_passages_when_the_first_have_no_answer():
+    shown = []
+
+    def llm(cfg, prompt, schema=None):
+        if schema is ask.PARTS_SCHEMA:
+            return json.dumps({"paper": "a", "detail": "b"})
+        shown.append(prompt)
+        return said(("It is four.", [1])) if "four" in prompt else said(found=False)
+    text, sources = ask.answer("?", FakeSearcher(), CFG, llm)
+    assert (text, sources[0].text, len(shown)) == ("It is four. [1]", "four", 2)
+    assert ask.answer("?", FakeSearcher(), CFG, lambda c, p, s=None: json.dumps({"paper": "a", "detail": "b"}) if s is ask.PARTS_SCHEMA else said(found=False)) == (ask.REFUSAL, [])
