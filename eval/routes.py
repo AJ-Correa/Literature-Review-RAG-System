@@ -1,6 +1,6 @@
 """Two choices the system makes before it answers: one paper or many, and whether to say that a question fits several values.
 
-    python eval/routes.py reviews/neural-vrp --many eval/many.jsonl --vague eval/vague.jsonl --clear eval/dev.jsonl
+    python eval/routes.py reviews/my-review --many eval/many.jsonl --vague eval/vague.jsonl --clear eval/dev.jsonl
 
 `many` needs many papers, `vague` fits several values, `clear` has one answer in one paper. Clear questions show both false alarms.
 """

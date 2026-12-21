@@ -1,6 +1,6 @@
 """Draft evaluation questions from random passages of the papers of a review. Needs Ollama.
 
-    python eval/generate.py reviews/neural-vrp eval/drafts --exclude eval/practice.jsonl eval/fresh-tables.jsonl
+    python eval/generate.py reviews/my-review eval/drafts --exclude eval/practice.jsonl eval/fresh-tables.jsonl
 
 Writes dev.jsonl and test.jsonl with questions about different papers: facts from the text, values from tables, and
 questions that a real paper does not answer. The local LLM writes a question, then answers it again from the passage

@@ -1,7 +1,7 @@
 """Score the search on questions whose answer passage is known.
 
-    python eval/retrieval.py reviews/neural-vrp eval/practice.jsonl
-    python eval/retrieval.py reviews/neural-vrp eval/practice.jsonl --set top_k=8 max_per_paper=3
+    python eval/retrieval.py reviews/my-review eval/practice.jsonl
+    python eval/retrieval.py reviews/my-review eval/practice.jsonl --set top_k=8 max_per_paper=3
 
 A passage counts as right when it comes from the right paper and contains every pattern in `has`, so the questions
 keep working when the chunks change.

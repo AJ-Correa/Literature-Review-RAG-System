@@ -1,6 +1,6 @@
 """Split abstracts, notes and PDF text into chunks: <review>/local/papers.parquet -> <review>/local/chunks.parquet.
 
-    python -m litrag.chunk reviews/neural-vrp
+    python -m litrag.chunk reviews/my-review
 
 """
 import argparse

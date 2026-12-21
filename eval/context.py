@@ -1,6 +1,6 @@
 """Context precision: how many of the passages that the search gives the model help to answer, as judged by a model.
 
-    python eval/context.py reviews/neural-vrp eval/dev.jsonl
+    python eval/context.py reviews/my-review eval/dev.jsonl
 
 Prints the share of useful passages, and the average precision, which is higher when the useful ones come first.
 """

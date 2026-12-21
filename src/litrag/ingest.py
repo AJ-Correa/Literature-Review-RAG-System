@@ -1,7 +1,7 @@
 """Build the paper table of one review: seeds.csv + literature search -> OpenAlex metadata -> parquet.
 
-    python -m litrag.ingest reviews/neural-vrp          # metadata, abstracts, coverage report
-    python -m litrag.ingest reviews/neural-vrp --pdfs   # also download open-access PDFs (local only)
+    python -m litrag.ingest reviews/my-review          # metadata, abstracts, coverage report
+    python -m litrag.ingest reviews/my-review --pdfs   # also download open-access PDFs (local only)
 
 A review is a folder with config.yaml and seeds.csv. Writes papers.parquet and
 local/papers.parquet (adds abstract, notes and pdf_path) into it.
@@ -69,7 +69,9 @@ def norm(title):
 
 def title_key(title):
     """Title without articles, plurals and punctuation: equal keys mean the same paper."""
-    words = re.findall(r"\w+", unicodedata.normalize("NFKD", title or "").lower().replace("travell", "travel"))
+    # British and American spelling: "travelling" and "traveling", "modelled" and "modeled"
+    text = re.sub(r"(?<=[aeiou])ll(?=(?:ing|ed|er)\b)", "l", unicodedata.normalize("NFKD", title or "").lower())
+    words = re.findall(r"\w+", text)
     return norm("".join(re.sub(r"(?<=\w{3})s$", "", w) for w in words if w not in {"a", "an", "the"}))
 
 

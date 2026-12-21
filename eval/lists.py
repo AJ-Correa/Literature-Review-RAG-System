@@ -1,6 +1,6 @@
 """Score questions such as "Which papers since 2024 do X?": how many of the right papers the answer names, and how many it names wrongly.
 
-    python eval/lists.py reviews/neural-vrp eval/lists.jsonl eval/results/lists.jsonl
+    python eval/lists.py reviews/my-review eval/lists.jsonl eval/results/lists.jsonl
 
 `papers` must be named. `may_be` are borderline and count neither way.
 """

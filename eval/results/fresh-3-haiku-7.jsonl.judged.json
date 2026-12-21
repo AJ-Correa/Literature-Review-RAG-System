@@ -1,29 +1,29 @@
 {
- "3c375e3ba95784b2": [
+ "5d3a6f59bfc4a477": [
   "right",
   "The answer to test gives 30.16% as the average gap for POMO-100 trained with PUPO on U-1000 instances, which matches the expected answer. It also cites the source table (Table 9). The extra figure, 31.23% for vanilla POMO-100, is clearly labeled as a comparison, so it does not make the answer unclear about which value answers the question."
  ],
- "be377e98e10e6749": [
+ "570035d901326ef1": [
   "wrong",
   "The answer leads with the expected value, 1.840, but then says the same setting (uniform TSP-100, Axis B, N=50, S/N=100, K=800) gives a median of 2.083 in the in-distribution audit. That makes the two values competing answers for one setting, so the reader cannot tell which one is the POMO noise floor. The rubric treats that ambiguity as wrong, even though the first value matches."
  ],
- "ef42fc6b8766c98e": [
+ "c75e8540e67b9f09": [
   "wrong",
   "The question asks how long GIMF-P takes on Tri-TSP100 according to Chen et al. (2025). The expected answer is 1.3 minutes, but the answer under test gives 23 seconds. That is a different value, so it does not match the expected answer."
  ],
- "00d5ebcdc010425d": [
+ "c73275965f55cddd": [
   "right",
   "The answer to test gives 200 arcs as the size of the largest HDCARP instances in Nguyen et al. (2025), which matches the expected answer. It also states the value clearly as the upper end of the arc range {30, 40, ..., 200}, so the reader knows which value answers the question. The supporting sentence about the 5-vehicle instances is consistent with that and does not introduce a competing value. I judged this against the expected answer only and did not check the source text myself."
  ],
- "665b303788324549": [
+ "97e07f957d39c6af": [
   "right",
   "The question asks how often the repair operator chooses the cheapest charger insertion in the GREAT paper. The answer to test says the cheapest option is chosen in 85% of cases, which matches the expected answer of 85%. It also states the remaining 15% case, which is clearly separated from the headline figure and does not change the answer to the question. I did not independently check the paper; this verdict relies on the expected answer provided."
  ],
- "9f6856554d624fab": [
+ "a193d4b766a96eb2": [
   "right",
   "The question asks for the cost ratio to optimum of the MLP without graph structure for weighted multipoint relay selection. The answer to test gives 1.218 for exactly that: the structure-blind MLP scorer, on the test set, for weighted MPR selection. It matches the expected answer, and the wording is clear about which value answers the question. The extra details (n = 3200, the single 12-epoch E1 ablation run) add context and do not conflict with the expected value. The bracketed citations [1][2][3] do not map to any sources shown here, so I could not verify them, but that does not change whether the stated value is correct."
  ],
- "a083d9ef63bfe6a3": [
+ "f0290a505b7a0f5c": [
   "right",
   "The question asks for SA's average rank in the LUT-DSP balancing problem at the 65% DSP threshold, and the expected answer is 4.75. The answer to test gives 4.75 as its primary answer, attributed to Table 7 for the LUT-DSP balancing problem in Application II. It also gives a second value, 4.16, but labels it clearly as coming from the Figure 5 averaged-rank table, which is a different table and a different problem (LUT usage under DSP constraints). Because the expected value is stated for the correct setting and the other value is explicitly distinguished, the reader can tell which number answers the question."
  ]

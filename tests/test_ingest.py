@@ -7,7 +7,7 @@ import pytest
 
 from litrag import ingest
 
-REVIEW = Path(__file__).parents[1] / "reviews" / "neural-vrp"
+REVIEWS = Path(__file__).parents[1] / "reviews"
 
 
 def test_abstract_is_rebuilt_in_word_order():
@@ -58,10 +58,16 @@ def test_follow_references_adds_on_topic_papers_cited_often(monkeypatch):
     assert [(r["title"], r["source"]) for r in found] == [("Neural routing", "references")]
 
 
-def test_public_table_has_no_private_columns():
-    public = pd.read_parquet(REVIEW / "papers.parquet")
+@pytest.mark.parametrize("table", sorted(REVIEWS.glob("*/papers.parquet")), ids=lambda p: p.parent.name)
+def test_public_table_has_no_private_columns(table):
+    public = pd.read_parquet(table)
     assert not set(ingest.PRIVATE) & set(public.columns)
     assert public["id"].is_unique
+
+
+def test_british_and_american_spellings_are_the_same_title():
+    assert ingest.title_key("Modelling travelling patients") == ingest.title_key("Modeling traveling patients")
+    assert ingest.title_key("A labelled dataset") == ingest.title_key("Labeled datasets")
 
 
 def test_local_abstract_fills_gaps_and_stays_out_of_the_public_table(tmp_path):

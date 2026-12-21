@@ -1,21 +1,21 @@
 {
- "c524ea38df14c360": [
+ "e3c5420b10873efc": [
   "right",
   "The question asks for the sigmoid parameter used to sample smoother preference weights, and the expected answer is 0.7. The answer to test states that the Sigmoid function's parameter was fine-tuned to 0.7 and shows it in the formula λ1 = 1/(1 + e^(-0.7x)). It names the value and says what it is for, so it matches the expected answer."
  ],
- "fd630bc4ba861a8b": [
+ "659f5fba78ffb0ed": [
   "right",
   "The answer states 0.03% as its headline figure, which matches the expected answer, and it names a specific setting (SIT, TSP1K, greedy decoding). The supporting numbers are muddled, though. It says the 0.03% is an improvement over LEHD, but the figures it cites (1.95% for the model vs 1.98% for LEHD+SIT) compare the model against LEHD+SIT, not against LEHD. I could not check the paper, so I can't confirm the setting or the figures. The core value is still the one the question asks for, so I judge it right with that caveat."
  ],
- "f1eb355ca0ddd859": [
+ "662866a3b7c454b1": [
   "right",
   "The answer to test gives 245.14 as the mean evaluation reward (µ) for the state space with the added driver-to-order distance component, which matches the expected answer. It states clearly what the value refers to and contrasts it with the basic-state benchmark (218.95), so the reader is not left unsure which number answers the question. The list of tested agent inputs also fits the second part of the question. I could not check the cited sources myself, so this rests on the match with the expected answer."
  ],
- "2dbbdc3528912eec": [
+ "ec7224a3cdfe5ed3": [
   "right",
   "The expected answer is 40% for the mean run and 50% for the best run. The answer to test states both values in its first sentence, with the mean-solution figure (40%) and the \"MANR best\" figure (50%) clearly labelled. The per-agent breakdown is extra detail that is also labelled by setting and run type, so it does not make the headline answer ambiguous."
  ],
- "c45803d6a3c69103": [
+ "499c237b0eb671f2": [
   "wrong",
   "The expected answer is 85%, and the answer to test does give that number, but it attributes it to the ALNS baseline's charger repair operator, not to the GREAT planner the question asks about. It then states that the passages give no such frequency for GREAT. That is the expected value for something else, and it leaves the reader without the answer to the question as asked."
  ]

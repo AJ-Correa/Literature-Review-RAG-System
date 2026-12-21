@@ -10,3 +10,5 @@ mlruns/
 __pycache__/
 .pytest_cache/
 *.egg-info/
+.claude/
+tool-results/

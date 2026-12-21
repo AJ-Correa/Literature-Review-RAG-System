@@ -1,7 +1,7 @@
 """Search the chunks of one review: dense (FAISS), BM25, or both combined.
 
-    python -m litrag.search reviews/neural-vrp                      # build the index (local only)
-    python -m litrag.search reviews/neural-vrp "a question" [--mode dense|bm25|hybrid]
+    python -m litrag.search reviews/my-review                      # build the index (local only)
+    python -m litrag.search reviews/my-review "a question" [--mode dense|bm25|hybrid]
 """
 import argparse
 import hashlib

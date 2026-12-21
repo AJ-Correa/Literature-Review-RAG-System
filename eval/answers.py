@@ -1,7 +1,7 @@
 """Answer every question with the whole system and score the answers.
 
-    python eval/answers.py reviews/neural-vrp eval/dev.jsonl eval/results/dev.jsonl
-    python eval/answers.py reviews/neural-vrp eval/dev.jsonl eval/results/dev.jsonl --rescore    # only score the saved answers
+    python eval/answers.py reviews/my-review eval/dev.jsonl eval/results/dev.jsonl
+    python eval/answers.py reviews/my-review eval/dev.jsonl eval/results/dev.jsonl --rescore    # only score the saved answers
 
 Each answer gets one outcome, by rule. A local LLM as judge was too generous. Answers that name several values with what each
 is for break the rules, so with --judge Claude decides the answers that the rules do not call right (see JUDGE); the rules stay

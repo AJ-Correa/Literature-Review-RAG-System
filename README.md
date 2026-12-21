@@ -1,177 +1,179 @@
 # litreview-rag
 
-Build a searchable base of papers for your own literature review, from a list of papers you already have and a search of the open literature. The goal is an assistant that answers questions about those papers, cites the source of every claim, and refuses when the base has no answer.
+![ci](https://github.com/AJ-Correa/Literature-Review-RAG-System/actions/workflows/ci.yml/badge.svg)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-green)
 
-**Status:** you can ask questions on your own computer and get short answers with sources. Every sentence is checked against the passage it cites. Answers have been scored on 245 questions; a final test on untouched questions is still to come, and the API is not built.
+Ask questions about a whole literature review and get answers that cite the page they come from. Code checks every citation, a separate model checks every sentence against its source, and the system refuses when the papers have no answer.
+
+It works for any research field. You describe the review in one config file. Here it runs on 1,182 papers on learning methods for vehicle routing, and on 930 papers on job-shop scheduling.
+
+On 48 test questions that were written before any tuning and run once at the end, it answered all 36 answerable ones right and refused all 12 that the papers cannot answer.
+
+```
+$ python -m litrag.ask reviews/neural-vrp "What optimality gap does the original attention model of Kool et al. reach on TSP100 with greedy decoding?"
+
+In Kool et al.'s Table 1, the attention model (AM) with greedy decoding reaches an optimality gap of 4.53% on TSP100 (n=100),
+where the gap is measured with respect to the best value across all methods in that table. [1]
+
+Check of each sentence against its source:
+  1. supported by [1] "TSP | AM (greedy) | n=100 Gap: 4.53%"
+
+  [1] Kool et al. (2019). Attention, learn to solve routing problems!. Table 1, p. 7. [kool2019attention]
+```
+
+## Results
+
+One final run (`eval/results/final-run.txt`), with Claude Haiku writing the answers. Each set ran once, and nothing changed after the scores came in. The intervals are exact 95% binomial intervals.
+
+|                                           | Untouched test set (48 questions) | Final set (40 questions on papers no earlier question used) |
+| ----------------------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| Answerable questions answered right       | 36 of 36 (90% to 100%)            | 14 of 15 (68% to 100%), 1 refused                           |
+| Unanswerable questions refused            | 12 of 12 (74% to 100%)            | 5 of 5 (48% to 100%)                                        |
+| Right passage in the first 5 / first 12   | 94% / 100%                        | 93% / 93%                                                   |
+| MRR                                       | 0.89                              | 0.86                                                        |
+| Passages that help / average precision    | 13% / 0.83                        | 15% / 0.91                                                  |
+| Time per answer, median (95th percentile) | 19 to 21 s (28 s); refusals 33 s  | 21 to 25 s (33 s); refusals 34 s                            |
+
+Search takes about 10 seconds of that (13 s at the 95th percentile). Most of it goes to the two Claude requests that split the question and pick the paper. Recall is counted on the 36 and 15 questions whose answer passage is known. Usually only one or two of the 12 passages hold the answer, so the share of helpful passages stays low; the average precision shows that those passages come first.
+
+The final set also has 10 questions that ask for a list of papers and 10 that ask for a summary across papers:
+
+| Check                                                             | Result                                                           |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------- |
+| List questions: papers named from a hand-built list               | 93%                                                              |
+| List questions: named papers that are on the list                 | at least 55% (the lists missed relevant papers the system found) |
+| Summary questions on topic, scored by hand                        | 10 of 10                                                         |
+| Answer sentences backed by the passage they cite, checked by hand | 101 of 106; 5 miss a minor detail, none contradicts its source   |
+| Citations pointing to the wrong passage                           | 0 of 106                                                         |
+| Answers checked by the author against the papers                  | 19 of 19 right                                                   |
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[config.yaml + seeds.csv] --> B[OpenAlex search, open PDFs,<br/>exact tables from arXiv HTML]
+    B --> C["Chunks of 500 tokens by section;<br/>[12] becomes (Kool et al., 2019)"]
+    C --> D[(FAISS + BM25,<br/>fused, then reranked)]
+    Q[/Question/] --> R{One paper<br/>or many?}
+    R -- one --> S[Split into paper + detail;<br/>Claude picks the paper among 30]
+    S --> D
+    D --> T[12 passages, 8 from that paper]
+    T --> U[Answer as JSON,<br/>passage number per sentence]
+    U --> V{{Code checks citations and numbers;<br/>NLI model checks each sentence}}
+    V -- no answer --> X[Read the next 12 passages once,<br/>else refuse]
+    R -- many --> M[Read 80 papers, 10 per request]
+    M --> N{{Keep a finding only if its quote<br/>is in the paper}}
+    N --> O[Summary, or mean and median<br/>computed in code]
+    V -- answer --> Z[/Answer with sources<br/>and a check per sentence/]
+    O --> Z
+```
+
+- **Hybrid search.** `bge-small-en-v1.5` embeddings in FAISS and BM25, merged by reciprocal rank fusion and reordered by the `bge-reranker-v2-m3` cross-encoder.
+- **Questions that describe a paper without naming it** ("the solver that learns from easier instances") go through two extra Claude requests. One splits the question into the paper and the detail, and one picks the paper among 30 candidates. That paper gets 8 of the 12 places.
+- **Code enforces citations.** The model answers in JSON with a passage number for every sentence. A cited passage that does not exist means a retry, then a refusal. A number that appears in no passage is flagged as not confirmed.
+- **A separate NLI model checks every sentence.** DeBERTa-v3-large compares each sentence with the passage it cites. You see the supporting quote, or "NOT VERIFIED".
+- **Questions about many papers** are planned as JSON validated against a schema, with year limits. Claude reads 80 papers, 10 per request and 5 requests at once, and keeps a finding only if its quote is in the paper. For averages, Claude reads each number again without the claim, and the system keeps it only if it is the paper's own result for the conditions in the question. The mean, median and range come from code.
+- **Numbered citations** such as "[12]" are replaced by "(Kool et al., 2019)" from the paper's reference list, so the model can tell which work a sentence is about.
+- **Two ways to write answers:** Claude Haiku through Claude Code, or a local model through Ollama. Everything else runs on your computer.
 
 ## Use it for your own review
 
-You need Python 3.11 and one of two ways to write the answers. No API key is needed for either.
+You need Python 3.11 and one of two ways to write the answers. Neither needs an API key.
 
-- **Local:** [Ollama](https://ollama.com) with a model on your own computer (the default needs about 6 GB of GPU memory). Free, and nothing leaves your computer.
-- **Claude:** an installed and signed-in [Claude Code](https://code.claude.com). Better answers in our tests. It counts towards your own plan, and the passages needed for each answer are sent to Anthropic.
+- **Local:** [Ollama](https://ollama.com) running, with `ollama pull qwen3:8b` (about 6 GB of GPU memory). Free, and nothing leaves your computer.
+- **Claude:** [Claude Code](https://code.claude.com), installed and signed in. Better answers in our tests. It counts towards your own plan, and the passages for each answer are sent to Anthropic.
+
+The first run downloads the embedding model, the reranker and the verifier from Hugging Face. An NVIDIA GPU makes indexing and reranking faster but is not required.
 
 1. **Install**
-
-   ```
+  ```
    git clone https://github.com/AJ-Correa/Literature-Review-RAG-System.git
    cd Literature-Review-RAG-System
    python -m venv .venv
    .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126   # NVIDIA GPU; use .../whl/cpu without one
    pip install -r requirements.txt -e .
-   ```
-
-   An NVIDIA GPU makes indexing faster but is not required. To use it on Windows, first run `pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126`.
-
-2. **Create your review:** copy `reviews/template` to `reviews/my-topic`.
-
+  ```
+2. **Create your review.** Copy `reviews/template` to `reviews/my-topic`.
 3. **List the papers you already have** in `seeds.csv`. Each row needs a title or a DOI; a DOI is more reliable.
-
-   ```
+  ```
    title,year,doi
    "Attention, learn to solve routing problems!",2019,10.48550/arxiv.1803.08475
    ,,10.1038/s41746-020-00323-1
-   ```
+  ```
+4. **Edit `config.yaml`.** Set at least `about`, `search.queries`, `search.must_match` and `search.from_year`, and `llm.use`.
 
-4. **Edit `config.yaml`:**
+  | Setting                                   | What it does                                                                                                                           |
+  | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+  | `about`                                   | Your topic in one line, so that the model understands your questions                                                                   |
+  | `search.queries`                          | Finds more papers, in [OpenAlex](https://docs.openalex.org) filter syntax. Delete the `search` block to use only your own list.        |
+  | `search.from_year`, `search.types`        | Publication years and kinds of work to keep                                                                                            |
+  | `search.cited_by_at_least`                | Also adds papers that this many papers of your base cite, if they pass `must_match`. Finds landmark papers that a title search misses. |
+  | `search.must_match`, `search.not_a_paper` | Patterns that every result must contain, and titles that are not papers                                                                |
+  | `search.exclude`                          | OpenAlex ids of off-topic or duplicate papers to leave out                                                                             |
+  | `chunks`, `embedding_model`               | How text is split, and the embedding model. The default reads English only. Changing either means running steps 5b and 5c again.       |
+  | `retrieval`                               | Dense, BM25 or hybrid search, how many passages the model reads, the reranker                                                          |
+  | `verifier`                                | The model that checks each sentence against its source                                                                                 |
+  | `llm`                                     | `use: local` or `use: claude`, and for each, how many papers questions about many papers read                                          |
 
-   | Setting | What it does |
-   |---|---|
-   | `search.queries` | Finds more papers, in [OpenAlex](https://docs.openalex.org) filter syntax. Delete the `search` block to use only your own list. |
-   | `search.cited_by_at_least` | Also adds papers that this many papers of your base cite, if they pass `must_match`. Finds landmark papers that a title search misses. |
-   | `search.must_match` | Patterns that every search result must contain, to drop off-topic papers |
-   | `search.exclude` | OpenAlex ids of off-topic or duplicate papers to leave out |
-   | `about` | Your topic in one line, so that the model understands your questions |
-   | `chunks`, `embedding_model` | How text is split. The default model reads English only. |
-   | `retrieval` | Search by meaning (`dense`), by words (`bm25`) or both (`hybrid`), how many chunks to return, and the reranker |
-   | `verifier` | The model that checks each sentence of an answer against its source |
-   | `llm` | `use: local` or `use: claude`, and the settings of each |
-
-5. **Run it**
-
-   ```
-   python -m litrag.ingest reviews/my-topic --pdfs    # metadata, abstracts, open-access PDFs, exact tables from arXiv
-   python -m litrag.chunk reviews/my-topic            # split everything into chunks
-   python -m litrag.search reviews/my-topic           # build the search index
-   ```
-
+5. **Build the base**
+  ```
+   python -m litrag.ingest reviews/my-topic --pdfs    # a: metadata, abstracts, open-access PDFs, exact tables from arXiv
+   python -m litrag.chunk reviews/my-topic            # b: split everything into chunks
+   python -m litrag.search reviews/my-topic           # c: build the search index
+  ```
    The ingest prints a coverage table. Check it before going on: if few papers have abstracts, improve the queries and run it again. Finished calls are cached in `.cache/`, so repeating a run is cheap. OpenAlex allows a small number of free searches per day.
-
 6. **Ask questions**
-
-   ```
-   ollama pull qwen3:8b                                                 # only for the local model
-   python -m litrag.ask reviews/my-topic                                # several questions in a row
+  ```
+   python -m litrag.ask reviews/my-topic                                     # several questions in a row
    python -m litrag.ask reviews/my-topic "What learning rate does POMO use?"
-   python -m litrag.ask reviews/my-topic --llm claude                   # for this run only, instead of the setting in config.yaml
-   python -m litrag.search reviews/my-topic "What learning rate does POMO use?"    # only the passages, no LLM
-   ```
+   python -m litrag.ask reviews/my-topic --llm claude                        # this run only, instead of config.yaml
+   python -m litrag.search reviews/my-topic "What learning rate does POMO use?"   # only the passages, no LLM
+  ```
+  - **About one paper:** name it ("POMO", a title, "Kool et al. 2019") or describe it. With Claude an answer takes about 20 seconds.
+  - **About many papers** ("Which papers since 2022 apply learning to orienteering problems?", "How do neural solvers handle time windows?"): with Claude it takes 30 seconds to 3 minutes. It says how many papers it read, and it can miss papers outside those.
+  - **A number over many papers** ("What optimality gap do learned solvers report on TSP100?"): it lists each paper's result with the mean, median and range. With the local model this took 5 to 8 minutes on a laptop GPU (RTX 4060, 8 GB).
+  - **If your question fits several values**, such as one per instance size, the answer names each with what it is for, and the program asks which one you mean. Reply in a few words, or press Enter for "in general".
+  - **If the base has no answer**, it says so.
+7. **Add what is missing** (optional), in `reviews/my-topic/local/`, with files named by the paper's `id` in `papers.parquet`. Create the folders if needed, then run step 5 again.
 
-   - **About one paper:** name the method or paper, and the answer comes from its text. It usually takes 6 to 25 seconds on a laptop.
-   - **Every sentence is checked.** Below the answer you see the place in the source that supports each sentence, or "NOT VERIFIED". Trust verified sentences more, and open the source for the others.
-   - **About many papers** ("How do papers handle..."): it reads the `survey_papers` most relevant papers, `read_together` at a time, and keeps only findings with an exact quote.
-   - **For a number over many papers** ("What is the average gap of..."): it looks at twice as many papers, reads each number a second time without knowing what was claimed, and lists the results with their mean, median and range. The calculation is done in code, not by the model. This took 5 to 8 minutes on a laptop GPU (RTX 4060, 8 GB).
-   - **If your question fits several values**, such as one per instance size, it shows the answer and asks which one you mean. For a number over many papers it asks first, because that takes minutes. Reply in a few words, or press Enter for "in general".
-   - **If the base has no answer**, it says so.
+  | File                 | Content                                           |
+  | -------------------- | ------------------------------------------------- |
+  | `pdfs/<id>.pdf`      | A PDF you have access to                          |
+  | `notes/<id>.md`      | Your notes on the paper                           |
+  | `abstracts/<id>.txt` | An abstract, used only when no open one was found |
 
-   Name the method or paper you mean ("POMO", a full title, "Kool et al. 2019"), and its own text is searched first.
+**Copyright.** Abstracts, PDFs, full text, chunks and notes stay in `local/`, which git ignores. Keep it that way: open access does not always mean you may republish. To reproduce the results here, build the index yourself from `papers.parquet`, which lists every paper with a link.
 
-7. **Add what is missing** (optional), in `reviews/my-topic/local/`, with files named by the paper's `id` in `papers.parquet`. Then run step 5 again.
+| File                                         | Content                                                                          | In git? |
+| -------------------------------------------- | -------------------------------------------------------------------------------- | ------- |
+| `papers.parquet`                             | One row per paper: id, title, authors, year, venue, DOI, link and citation count | yes     |
+| `ids.csv`                                    | Every paper id ever given, so that ids never change. Keep it.                    | yes     |
+| `coverage.md`                                | The coverage table                                                               | yes     |
+| `local/papers.parquet`                       | The same table plus abstracts, notes and PDF paths                               | no      |
+| `local/chunks.parquet`, `local/chunks.faiss` | The chunks and the search index                                                  | no      |
 
-   | File | Content |
-   |---|---|
-   | `pdfs/<id>.pdf` | A PDF you have access to |
-   | `notes/<id>.md` | Your notes on the paper |
-   | `abstracts/<id>.txt` | An abstract, used only when no open one was found |
+## How it was evaluated
 
-### What you get
+**Six measures.** Recall@k counts a hit when a passage from the right paper that contains the expected text is among the first k, so it still works when the chunks change; MRR rewards ranking that passage high. For context precision, Claude judges which of the 12 passages help answer the question. Faithfulness and citation correctness were checked by hand, sentence by sentence. Answer correctness is scored by rule: an answer is right when it gives every expected value. A question that the papers cannot answer counts as right only when it is refused. Latency is wall-clock time per question.
 
-| File | Content | In git? |
-|---|---|---|
-| `papers.parquet` | One row per paper: id, title, authors, year, venue, DOI, link and citations | yes |
-| `ids.csv` | Every paper id ever given, so that ids never change. Keep it. | yes |
-| `coverage.md` | The coverage table | yes |
-| `local/papers.parquet` | The same table plus abstracts, notes and PDF paths | no |
-| `local/chunks.parquet` | The chunks, each with its paper, section and page | no |
-| `local/chunks.faiss` | The search index | no |
+**A judge for the answers the rules cannot read.** Answers that give the expected value and also other values, each labelled with its setting or source, fail the rules. Claude judges only those. On 35 such answers that were also judged by hand, it agreed on 32 and was stricter on the other 3. In the final run it judged 14 answers and called all 14 right, which matched the hand check.
 
-**Copyright:** abstracts, PDFs, full text and notes stay in `local/`, which git ignores. Keep it that way: open access does not always mean you may republish.
+**Keeping the tests clean.** All tuning used separate question sets. The 48-question test set was written before tuning and not looked at until the final run. The final 40 questions came from papers that no earlier question used; the author checked every expected answer and every list before the run.
 
-## Results
+**What changed the results.** On 72 questions that describe a paper without naming it, the right passage was at first in the first 12 for 81% to 88%. Splitting the question and letting Claude pick the paper raised that to 97% on the 40 tuning questions and 94% on the 32 kept aside, which were checked once. By hand, 67 of those 72 answers were right, and the 5 misses were all refusals. The job-shop review, which nothing was tuned for, got 22 and then 23 of 23 right in its last two runs.
 
-### Answers
+**Tried and dropped.**
 
-245 questions from papers of two reviews: vehicle routing, and job shop scheduling as a second topic that nothing was tuned for. The answers come from Claude Haiku 5.5.
-
-| Questions | Right | 95% interval |
-|---|---|---|
-| Job shop scheduling | 20 of 23 (87%) | 66% to 97% |
-| Routing, papers not used before (`fresh-3`) | 35 of 41 (85%) | 71% to 94% |
-| Routing, `fresh-2` | 31 of 34 (91%) | 76% to 98% |
-| Routing, `dev` | 57 of 59 (97%) | 88% to 100% |
-| Routing, `practice` | 81 of 88 (92%) | 84% to 97% |
-| **All** | **224 of 245 (91%)** | 87% to 95% |
-| **Answers with every sentence verified** | **118 of 124 (95%)** | 90% to 98% |
-
-Read this with care:
-
-- **The last three routing sets look better than real use.** They were used to find and fix problems. The first two rows are closer to it, but the program was also corrected after a first look at them.
-- **Scoring is by rule and strict.** An answer with the right value and any other number for the same thing counts as a miss, even when the extra number is a correct detail. Of the 21 misses, about 7 are real errors by the author's AI assistant's reading: 3 refusals, 2 wrong or incomplete answers, 1 value from another paper, and 1 answer to a question without one.
-- **An AI assistant (Claude) wrote or checked the questions.** Reading the answers showed several mistakes in the references. They were corrected for every model alike, but no person has checked the questions yet.
-
-### Local model against Claude
-
-The same questions and references, before the latest fixes:
-
-| | qwen3:8b on a laptop | Claude Haiku 5.5 |
-|---|---|---|
-| Practice, right | 73 of 88 | 81 of 88 |
-| Practice, right when every sentence is verified | 47 of 55 | 51 of 51 |
-
-### Search
-
-How often the passage with the answer is among the results, on 206 questions with a known passage:
-
-| | First 5 | First 12 (what the model reads) | MRR |
-|---|---|---|---|
-| Routing, `fresh-3` (34 questions) | 97% | 97% | 0.85 |
-| All five sets (206 questions) | 93% (88% to 96%) | 97% (94% to 99%) | 0.78 |
-
-Most of these questions name the paper or method, which makes the search easier.
-
-### What did not work
-
-- **A language model as judge of the answers** was too generous, so scoring is by rule.
-- **Asking the model what each number means** before accepting it threw away right answers. Checking whole sentences with a small separate model replaced it.
-- **Keeping the column positions of tables in PDF text** did not help: 85 against 86 of 102 right.
-- **What did help** for such tables was adding the text before a piece of a table, where its column names are: 39 instead of 27 of 57 right.
-
-### The papers
-
-`reviews/neural-vrp` has 1,182 papers: 132 seeds, 856 found by a title search since 2015, and 194 found because at least three papers of the base cite them. `reviews/neural-jssp` has 930, found with a config file and no change to the code for the topic.
-
-| | Routing | Job shop |
-|---|---|---|
-| Papers | 1,182 | 930 |
-| With usable full text | 569 | 231 |
-| With exact tables | 364 | 53 |
-| With an abstract | 987 | 600 |
-
-- **References find what titles miss.** The title search alone missed S2V-DQN, DIFUSCO, DIMES, DeepACO and RL4CO.
-- Most papers without full text are behind a paywall. 185 routing papers have only a title and metadata, and cannot be searched.
-- 18 of the 987 abstracts were added by hand, so a fresh run gives fewer.
-
-## Known limits
-
-- **Verified is not proven.** A few verified answers were still wrong or incomplete. Open the cited page before you use an answer.
-- **Right answers are often "not verified"**, mainly values from tables.
-- **Questions over many papers** choose the right way to answer (10 of 10 tested), but the quality of those answers has not been scored. They read only the most relevant papers, so some can be missing.
-- **Tables:** for papers on arXiv, tables come from the HTML that arXiv makes, so every value keeps its column name. For the others, the PDF text loses the columns, and such values are refused or wrong more often.
-- **English only**, and names of methods are linked to papers only through citations like "(Smith et al., 2020)", not "[12]".
-- Questions about details inside a paper can only work for papers with full text.
-- A few off-topic papers remain, and recent papers that few others cite yet can be missing.
-- PDFs that are scanned, garbled or not in English are skipped (5 of 574 in routing).
-- Papers with unnumbered headings get coarse section names, and some appendices are lost.
+| Change                                                      | Measured effect                                                  |
+| ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| Chunks of 250 tokens instead of 500                         | Right passage in the first 12: 80% against 88%                   |
+| `bge-m3` embeddings instead of `bge-small`                  | No clear gain, and about 1.5 hours to index                      |
+| 8 passages instead of 12                                    | 32 against 35 of 40 passages found                               |
+| A local LLM as the judge                                    | Too generous                                                     |
+| Asking the model what each number means before accepting it | Threw away right answers; a sentence-level NLI check replaced it |
+| Keeping the column layout of tables in PDF text             | 85 of 102 right with it, 86 without                              |
 
 ## Tests
 
@@ -179,7 +181,7 @@ Most of these questions name the paper or method, which makes the search easier.
 pytest
 ```
 
-To score your own questions, see the top of `eval/answers.py` (answers), `eval/retrieval.py` (search) and `eval/routes.py` (one paper or many). `eval/generate.py` drafts questions from your papers. Check each of them in its paper: many drafts are wrong.
+117 tests cover ingestion, chunking, search, the citation and number checks, and the schemas. To score your own questions, see the top of `eval/answers.py` (answers), `eval/retrieval.py` (search), `eval/context.py` (context precision) and `eval/lists.py` (list questions). `eval/generate.py` drafts questions from your papers; check each one in its paper before using it.
 
 ## License
 
