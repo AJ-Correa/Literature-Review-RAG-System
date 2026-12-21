@@ -1,0 +1,22 @@
+{
+ "120e82a89f3cf09f": [
+  "right",
+  "The expected answer is 3, and the answer under test gives 3 as the action count for the tactical job-sequencing DQN agent, labeled clearly as dispatching rules FIFO, SPT, and LPT. It also gives 41 for a separate strategic WIP-control agent, but each value is tied to its agent, so the reader is not left unsure which one answers the question. The question's phrasing (\"the DQN agent\") suggests a single agent, so the hedge is a little loose, but the expected value is present and clearly identified, which meets the rubric."
+ ],
+ "6ec8b6bd698ad8ca": [
+  "right",
+  "The question asks for the SPT makespan on Ta29 according to Park et al. (2021). The answer to test gives 2166, which matches the expected answer. It also states the heuristic (SPT) and instance (Ta29) it refers to, so the reader can tell which value is being reported. I did not check the cited sources myself; this verdict rests on the expected answer provided."
+ ],
+ "ca44d0cf13c045ff": [
+  "right",
+  "The answer gives 6140 as the GP makespan on DMU33, which matches the expected answer. It is clearly tied to the GP result in the SeEvo paper's Table II, so the reader knows which value answers the question. The 50×15 size label is also consistent with the DMU31–DMU35 instances. I did not open the paper myself, so this verdict rests on the expected value provided rather than an independent check of the table."
+ ],
+ "becd5a404e8d35a5": [
+  "right",
+  "The question asks for the MOR rule's makespan on Ta52 in the residual scheduling paper, and the expected value is 3303. The answer to test states that MOR gives a makespan of 3303 on Ta52 (50×15 JSP), which matches the expected value and is clearly tied to the requested instance and rule."
+ ],
+ "11dcc5a149e63172": [
+  "right",
+  "The expected answer is 0.7%. The answer to test gives 0.7% as the first value, for the m = 5 generated datasets (Table 1) on PFSS-1000 instances with the imitation learning method. It labels that value clearly, including the table, machine count, and pre-training setting. It also gives a second value, 0.8% for m = 10 on the Gamma distribution dataset (Table 8), and labels that one separately. The rubric allows other values when each is clearly tied to its setting, so the answer matches the expected result. I could only check the answer against the rubric and the expected value, not against the paper itself."
+ ]
+}

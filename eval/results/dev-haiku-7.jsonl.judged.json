@@ -1,0 +1,38 @@
+{
+ "1dc973d2bff88967": [
+  "right",
+  "The answer leads with the expected value, 1.61%, and ties it clearly to the question: 100 retailers, going from 4 to 8 attention heads. The secondary figure, about 1.58%, is labeled as a computed difference from Table 8 (63,166 vs. 62,167), and the answer says it differs from the text's 1.61%. That is a labeled side note, not a competing answer, so the reader is not left unsure which value answers the question. The arithmetic checks out: 999 / 63,166 ≈ 1.58%. I could not check the paper itself, so this verdict rests on the expected answer and the figures as given."
+ ],
+ "2065f0d5c99d85f8": [
+  "right",
+  "The question asks for the sigmoid parameter MOADAM uses to sample smoother preference weights. The expected answer is 0.7, and the answer under test gives 0.7 as that parameter, applied in λ1 = 1/(1 + e^(-0.7x)). It states the value clearly and ties it to the question's purpose (a smoother weight distribution), so the reader is not left unsure which value is meant."
+ ],
+ "11e539cdf4f4f094": [
+  "right",
+  "The question asks how long the base models took to train, and the expected answer is 12 hours. The answer states that the base models were trained for 100,000 steps, or 12 hours, which gives the expected value and ties it directly to the base models. The 0.4-second-per-step detail is consistent with the paper's setup and doesn't change the answer. The citation [1] is not checked here, so this verdict rests on matching the expected answer."
+ ],
+ "6a7dd33f830e43c3": [
+  "right",
+  "The answer to test gives 17.57 as Tspformer's objective value on TSP500 in the GLOP paper's comparison table, which matches the expected answer. It also states that the value is for 128 TSP500 instances. I could not check the paper itself, so the extra claim that the value is asterisked and taken from the original Tspformer literature is unverified. That detail does not change the answer to the question."
+ ],
+ "4f93abda7ec962cc": [
+  "right",
+  "The answer gives 47.61712 as the mean for the VRPTW ablation without Tour Neighbor Expansion, which matches the expected answer. It also gives 47.46744 for the default configuration, and labels it as the default, so the reader can tell which value answers the question. The wording is somewhat awkward (\"the ablation of selection strategies for the VRPTW\" is a confusing phrase), but it does not leave the reader unsure which value is the answer."
+ ],
+ "9388d5cf5ae42c5b": [
+  "right",
+  "The question asks for the gap the neural routing solvers survey reports for ICAM with 8-fold augmentation on TSP100. The answer to test gives that value as 0.147%, matching the expected answer, and places it in the survey's Conventional Evaluation Pipeline table. It also mentions a different value, 0.148%, but labels it clearly as coming from the original ICAM paper, so the reader can tell which number answers the question. I did not check the cited sources myself; this verdict rests on the answer's internal consistency and its match to the expected value."
+ ],
+ "c9fa1b97a372a811": [
+  "right",
+  "The question asks for the OR-Tools tabu search cost on X-n219-k73 with 200 iterations in the NeuroLS paper. The answer under test gives 118373, which matches the expected answer exactly, and it states that this is the OR-Tools TS result at 200 iterations. The added table reference (Table 23) and citation are extra detail that doesn't change the value being answered, and I did not verify them against the paper."
+ ],
+ "b19afb298fc793c6": [
+  "wrong",
+  "The expected answer is 0.7055, and the answer to test does report that value for POCCO-W on Bi-TSP100. But it says the passages do not confirm that this value applies to the weighted sum setting, and then points to WS-LKH (0.7090) as the weighted-sum method. That leaves the reader unsure whether 0.7055 answers the question, so it does not clearly give the expected answer."
+ ],
+ "79da331adce9c0b6": [
+  "right",
+  "The expected answer is 0.05 s for greedy L2R on TSP1K. The answer to test gives 0.05 s as its main answer, attributed to the L2R paper's Table 4 and also to the MiLoop paper's Table 1. The other value it mentions, about 25 s, is clearly labeled as the average runtime of the RL-based L2R, not greedy decoding, so it does not confuse the reader. I could not check the cited tables myself, since I only had the answer text and no access to the papers. Judged on the text as written, the answer matches the expected value and is clear about what each number refers to."
+ ]
+}

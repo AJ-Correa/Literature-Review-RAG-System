@@ -1,0 +1,38 @@
+{
+ "d8a75d3d37e7fab1": [
+  "right",
+  "The question asks for CNH's gap on unperturbed 150-node Bi-TSP instances in the adversarial study. The answer gives 1.48% for that study's clean 150-node test set, which matches the expected answer. It also mentions a 1.09% figure from a different paper (fan2025preference), but it labels that value as belonging to a different evaluation, so it does not compete with the main answer. The answer is clear about which value responds to the question."
+ ],
+ "249e426211da994e": [
+  "right",
+  "The question asks for the success rate against Nearest Neighbor, and the expected answer is \"above 92%\". The answer to test gives 92.2% after 100 training episodes and 92.1% after 500 episodes, both above 92%. It labels each figure with its training-episode count, so the reader can tell what each value refers to. The answer cites [1][2], but I had no access to the source paper here, so I could not confirm those specific figures. The judgement rests on the answer's consistency with the expected value."
+ ],
+ "067e1b9a0d5a382d": [
+  "right",
+  "The answer gives 1.61% as the paper's stated reduction from 4 to 8 heads for 100 retailers, which matches the expected answer. It also gives a second value, about 1.58%, computed from the Table 8 totals (999 / 63,166 ≈ 1.58%), and labels each value's source: the text versus the table. The hedging is somewhat muddled, since the opening sentence leads with the table figure, but the 1.61% is explicitly identified as the paper's reported number. I could not check the paper itself; this judgment relies on the figures as stated in the answer."
+ ],
+ "f3a89c47fa4e4601": [
+  "right",
+  "The answer identifies the correct study (Costa et al., 2020, learning 2-opt heuristics with deep RL, which picks segment-reversal swaps) and gives 22,068 as the optimal tour length for kroE100, which matches the expected answer. The weak point is the wording \"where the table is marked as taken from Costa et al., 2020.\" That reads oddly, since it attributes the table to the same paper, and it could suggest the value comes from another source. It does not make the answer unclear, because the value is stated directly for the study the question asks about. I did not check the paper's Table 5 myself, so this rests on the expected answer."
+ ],
+ "24cdef57ece9a45a": [
+  "right",
+  "The answer's headline value is N = 100, which matches the expected answer and is tied to the question's \"up to how many customers\" wording. It also adds a 64.7% feasibility success rate at N = 100, but labels that figure clearly as a separate metric, so it does not confuse the answer. The phrasing \"generates valid solutions up to N = 100\" sits slightly awkwardly beside \"not all of its solutions at that size are feasible,\" but the reader can still tell which value answers the question. I did not check the paper itself; this judgment is based on the claims as written."
+ ],
+ "b565f7eaed43d737": [
+  "right",
+  "The question asks for the standard deviation of tour length for the greedy-decoding RL model (Nazari et al. 2018 style) on VRP100 with capacity 50. The answer gives 1.97 as the value for RL-Greedy without split delivery, which matches the expected answer. It also gives 1.90 for the split-delivery variant (RL-SD-Greedy), but labels that clearly as a different setting, so it does not confuse which value answers the question."
+ ],
+ "a3a76f38d7bbfbad": [
+  "right",
+  "The question asks for SA's average rank on LUT DSP balancing at a 65% DSP threshold. The answer gives 4.75 for that setting, citing Table 7 in Application II, which matches the expected answer. It also gives a second value, 4.16, but labels it clearly as a different setting (LUT usage under the same 65% DSP constraint, Figure 5), so it does not compete with the main answer. I checked this against the expected value only; I did not verify the table or figure contents in the paper."
+ ],
+ "7d9edde1f730b46a": [
+  "right",
+  "The answer gives 1.83 as RoFormer's stage-4 pre-training loss, which matches the expected value for the question. I could not open the cited sources to check the extra training settings (max length 128, batch size 512, 80k steps) or the [1][2] citations, so the verdict rests on the matching loss value alone."
+ ],
+ "fa9627c873713b04": [
+  "right",
+  "The answer to test gives 0.17% as the MatNet TSP100 gap with ×128 augmentations, which matches the expected answer. It also says the 0.94% figure from another Table D.1 row has no augmentation setting and does not answer the ×128 question, so the reader can tell which value is the answer. I checked this against the expected answer only, not against the paper itself."
+ ]
+}

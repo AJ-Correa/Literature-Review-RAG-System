@@ -3,7 +3,9 @@
     python eval/answers.py reviews/neural-vrp eval/dev.jsonl eval/results/dev.jsonl
     python eval/answers.py reviews/neural-vrp eval/dev.jsonl eval/results/dev.jsonl --rescore    # only score the saved answers
 
-Each answer gets one outcome, by rule. A local LLM as judge was too generous.
+Each answer gets one outcome, by rule. A local LLM as judge was too generous. Answers that name several values with what each
+is for break the rules, so with --judge Claude decides the answers that the rules do not call right (see JUDGE); the rules stay
+shown next to it. Its verdicts are kept in <out>.judged.json, so a rescore does not ask again.
 
     right        everything in `numbers` (in the `unit`, if given) and `says`, and no other value for the same thing;
                  a refusal, when the papers have no answer (type "none")
@@ -19,6 +21,7 @@ Every answer is saved with a fingerprint of the settings, code and index that ma
 it stopped, but never mixes answers of two versions.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import re
@@ -151,12 +154,53 @@ def fingerprint(review, cfg):
     return {k: hashlib.sha1(v).hexdigest()[:10] for k, v in parts.items()}
 
 
-def report(questions, done):
+JUDGE = """A question about research papers, the answer that a checked source gives, and an answer to test.
+
+Question: {question}
+Expected answer: {expected}
+
+Answer to test:
+{answer}
+
+Is the answer to test right?
+- right: it gives the expected answer for what the question asks. Other values are fine if the answer clearly says what each one is for,
+  such as another setting, run, table or paper. Small differences in rounding or wording are fine.
+- wrong: it gives another value as the answer, gives the expected value for something else, leaves the reader unsure which value
+  answers the question, or gives no answer."""
+JUDGE_SCHEMA = {"type": "object", "required": ["verdict", "why"], "properties": {"verdict": {"enum": ["right", "wrong"]}, "why": {"type": "string"}}}
+FLAGGED = ("wrong", "conflicting", "marked", "incomplete")
+
+
+def judged(questions, done, llm, path):
+    """{question: (verdict, why)} for answers that the rules did not call right, asked once and kept in `path`."""
+    by_text, seen = {q["question"]: q for q in questions}, json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
+    todo = [d for d in done if d["question"] in by_text and by_text[d["question"]]["type"] != "none"
+            and score(by_text[d["question"]], d["answer"])["outcome"] in FLAGGED]
+    key = lambda d: hashlib.sha1((d["question"] + d["answer"]).encode()).hexdigest()[:16]
+
+    def ask_judge(d):
+        prompt = JUDGE.format(question=d["question"], expected=by_text[d["question"]]["answer"], answer=d["answer"].split("\n\n")[0])
+        return json.loads(ask.ask_llm(llm, prompt, JUDGE_SCHEMA))
+    new = [d for d in todo if key(d) not in seen]
+    with ThreadPoolExecutor(ask.AT_ONCE) as pool:
+        for d, v in zip(new, pool.map(ask_judge, new)):
+            seen[key(d)] = [v["verdict"], v["why"]]
+    path.write_text(json.dumps(seen, indent=1, ensure_ascii=False), encoding="utf8")
+    return {d["question"]: seen[key(d)] for d in todo}
+
+
+def report(questions, done, verdicts=None):
     """Print the share of right answers per type, and how far an answer without a mark can be trusted."""
     by_text = {q["question"]: q for q in questions}
     done = [d | score(by_text[d["question"]], d["answer"]) for d in done if d["question"] in by_text]
     if len(done) < len(questions):
         print(f"Only {len(done)} of {len(questions)} questions have an answer.")
+    verdicts = verdicts or {}
+    for d in done:
+        if d["question"] in verdicts:
+            d["rule"], d["outcome"] = d["outcome"], verdicts[d["question"]][0]
+    if verdicts:
+        print(f"Claude judged {len(verdicts)} answers that the rules did not call right: {sum(v[0] == 'right' for v in verdicts.values())} right")
     for kind in dict.fromkeys(d["type"] for d in done):
         rows = [d for d in done if d["type"] == kind]
         count = {o: sum(d["outcome"] == o for d in rows) for o in OUTCOMES}
@@ -176,7 +220,7 @@ def report(questions, done):
         if rows:
             print(f"  {name}: {sum(d['outcome'] == 'right' for d in rows)} of {len(rows)} right")
     for d in done:
-        if d.get("competing") and d["content"] == "conflicting":
+        if d.get("competing") and d["content"] == "conflicting" and d["question"] not in verdicts:
             print(f"  check by hand, also says {', '.join(d['competing'])}: {d['question']}")
 
 
@@ -187,6 +231,7 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--rescore", action="store_true", help="score the saved answers, whatever version made them, and change nothing")
     ap.add_argument("--llm", choices=["local", "claude"], help="default: the one in config.yaml")
+    ap.add_argument("--judge", action="store_true", help="let Claude decide the answers that the rules do not call right")
     args = ap.parse_args()
     cfg = yaml.safe_load((args.review / "config.yaml").read_text(encoding="utf8"))
     cfg["llm"]["use"] = args.llm or cfg["llm"]["use"]
@@ -199,7 +244,7 @@ def main():
     if args.rescore:
         versions = {json.dumps(d.get("made_by", "an unknown version")) for d in done}
         print(f"Saved answers, not new ones. Made by: {'; '.join(sorted(versions))}")
-        return report(questions, done)
+        return report(questions, done, judged(questions, done, cfg["llm"] | {"use": "claude"}, Path(f"{args.out}.judged.json")) if args.judge else None)
     now = fingerprint(args.review, cfg)
     if any(d.get("made_by") != now for d in done):
         raise SystemExit(f"{args.out} has answers of another version of the settings, code or index. Choose another output file, or use --rescore.")
@@ -214,7 +259,7 @@ def main():
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
             out.flush()
             done.append(row)
-    report(questions, done)
+    report(questions, done, judged(questions, done, cfg["llm"] | {"use": "claude"}, Path(f"{args.out}.judged.json")) if args.judge else None)
 
 
 if __name__ == "__main__":
