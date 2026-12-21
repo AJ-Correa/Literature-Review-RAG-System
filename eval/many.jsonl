@@ -8,3 +8,8 @@
 {"kind": "many", "question": "Do papers agree on whether learned solvers generalize to other instance distributions?"}
 {"kind": "many", "question": "What are common limitations that authors mention about neural solvers for electric vehicle routing?"}
 {"kind": "many", "question": "How long does it usually take to train a neural solver for the TSP?"}
+{"kind": "many", "question": "Which papers use graph neural networks for the TSP, and what does the network predict?"}
+{"kind": "many", "question": "How do neural routing solvers make sure that vehicle capacity is never exceeded?"}
+{"kind": "many", "question": "How do papers train neural solvers for instances with more than 1,000 nodes?"}
+{"kind": "many", "question": "Which papers combine a learned model with LKH, and what does the model contribute?"}
+{"kind": "many", "question": "What optimality gap do learned solvers report on TSP100?"}

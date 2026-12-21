@@ -139,7 +139,7 @@ WHAT_IS_SCHEMA = {"type": "object", "required": ["method", "metric", "conditions
 SUMMARY = """Answer the question from the numbered findings below. Each finding comes from a different paper.
 
 - Write two to six full sentences. Start with what most papers say, then the papers that differ, with their names and values.
-- With each sentence, list the numbers of all findings that support it.
+- With each sentence, list the numbers of all findings that support it. Do not write these numbers inside the sentences.
 - Use only the findings. Leave out findings that do not answer the question. If none does, set "found" to false.
 
 {findings}
@@ -459,6 +459,8 @@ def survey(p, searcher, cfg, llm=ask_llm, progress=lambda text: None, verifier=N
     findings = "\n".join(f"[{i}] {papers.year[c.paper_id]}: {f}" for i, (f, c, _) in enumerate(found, 1))
     hits = [c for _, c, _ in found]
     sentences, refusal = write(SUMMARY.format(findings=findings, question=p["question"]), hits, cfg, llm)
+    # numbers of findings written inside a sentence would point to the wrong sources after renumbering
+    sentences = [(re.sub(r"\s*\[\d+(?:\s*[,–-]\s*\d+)*\]", "", s), c) for s, c in sentences or []]
     text, sources = cite(sentences, hits) if sentences else (refusal, [])
     cited = {c.paper_id for c in sources}
     others = [f"  - {f} [{c.paper_id}]" for f, c, _ in found if c.paper_id not in cited]
@@ -595,7 +597,10 @@ def show(question, searcher, cfg, history=(), verifier=None):
         print(f"\nUnderstood as: {question}")
     if survey_it:
         read = survey_numbers if p["value"].strip() else partial(survey, verifier=verifier)
-        text, sources, note = read(p, searcher, llm, progress=lambda t: print(f"\r  {t}".ljust(70), end="", file=sys.stderr, flush=True))
+        progress = lambda t: print(f"\r  {t}".ljust(70), end="", file=sys.stderr, flush=True)  # noqa: E731
+        text, sources, note = read(p, searcher, llm, progress=progress)
+        if text == REFUSAL and read is survey_numbers:  # numbers that cannot be compared can still be summarised
+            text, sources, note = survey(p, searcher, llm, progress=progress, verifier=verifier)
         print("\r".ljust(72), end="\r", file=sys.stderr)
     else:
         text, sources = answer(question, searcher, llm, verifier=verifier)
