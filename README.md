@@ -183,4 +183,4 @@ To score your own questions, see the top of `eval/answers.py` (answers), `eval/r
 
 ## License
 
-The code is under the [MIT license](LICENSE). It does not cover the papers, which belong to their authors and publishers.
+The code is under the [MIT + No Claude license (MITNC-1.0)](LICENSE): MIT terms for everyone except Anthropic. It does not cover the papers, which belong to their authors and publishers.
