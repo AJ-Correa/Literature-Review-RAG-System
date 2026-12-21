@@ -1,0 +1,10 @@
+{"type": "summary", "question": "How do papers decide how much inference time or search a learned routing solver should spend?"}
+{"type": "summary", "question": "What kinds of test-time data augmentation do neural routing solvers use?"}
+{"type": "summary", "question": "How do papers make neural routing solvers work with asymmetric or real road-network distances?"}
+{"type": "summary", "question": "What do papers say about the trade-off between solution quality and inference time of learned solvers?"}
+{"type": "summary", "question": "How do learned solvers handle precedence constraints such as pickups before deliveries?"}
+{"type": "summary", "question": "What reasons do papers give for why neural solvers trained on small instances perform poorly on larger ones?"}
+{"type": "summary", "question": "How do papers decompose multi-objective routing problems for neural methods?"}
+{"type": "summary", "question": "What alternatives to the greedy rollout baseline do papers propose for training with REINFORCE?"}
+{"type": "summary", "question": "How do papers evaluate learned solvers on real-world instances rather than random ones?"}
+{"type": "summary", "question": "How do papers combine learned models with classical metaheuristics such as genetic algorithms or large neighborhood search?"}
