@@ -459,8 +459,16 @@ def survey(p, searcher, cfg, llm=ask_llm, progress=lambda text: None, verifier=N
     findings = "\n".join(f"[{i}] {papers.year[c.paper_id]}: {f}" for i, (f, c, _) in enumerate(found, 1))
     hits = [c for _, c, _ in found]
     sentences, refusal = write(SUMMARY.format(findings=findings, question=p["question"]), hits, cfg, llm)
-    # numbers of findings written inside a sentence would point to the wrong sources after renumbering
-    sentences = [(re.sub(r"\s*\[\d+(?:\s*[,–-]\s*\d+)*\]", "", s), c) for s, c in sentences or []]
+    # numbers of findings written inside a sentence would point to the wrong sources after renumbering: name the papers instead
+    def by_name(m):
+        ids = [int(n) for n in re.findall(r"\d+", m[0])]
+        if not all(0 < n <= len(hits) for n in ids):
+            return m[0]
+        def who(c):
+            authors = papers.authors[c.paper_id]
+            return f"{authors[0].split()[-1]}{' et al.' if len(authors) > 1 else ''}, {papers.year[c.paper_id]}" if len(authors) else c.paper_id
+        return " (" + "; ".join(dict.fromkeys(who(hits[n - 1]) for n in ids)) + ")"
+    sentences = [(re.sub(r"\s*\[\d+(?:\s*,\s*\d+)*\]", by_name, s), c) for s, c in sentences or []]
     text, sources = cite(sentences, hits) if sentences else (refusal, [])
     cited = {c.paper_id for c in sources}
     others = [f"  - {f} [{c.paper_id}]" for f, c, _ in found if c.paper_id not in cited]

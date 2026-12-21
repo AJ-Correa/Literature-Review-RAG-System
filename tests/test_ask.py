@@ -73,14 +73,14 @@ def test_survey_keeps_only_findings_whose_quote_is_in_the_paper():
     chunks = pd.DataFrame({"chunk_id": list("abc"), "paper_id": list("abc"), "text": ["A | s\nWe train on 16 VRP vari- ants."] * 3})
 
     class Searcher:
-        papers = pd.DataFrame({"id": list("abc"), "title": list("abc"), "year": 2025})
+        papers = pd.DataFrame({"id": list("abc"), "title": list("abc"), "year": 2025, "authors": [["A B"], ["C D"], ["E F", "G H"]]})
         papers_about = staticmethod(lambda topic, n, a, b: list("abc"))
         in_papers = staticmethod(lambda query, ids: chunks[chunks.paper_id.isin(ids)])
 
     def llm(cfg, prompt, schema=None):
         if schema is not ask.EXTRACT_SCHEMA:
             assert "[2]" in prompt and "[3]" not in prompt
-            return said(("Most use 16.", [2]))
+            return said(("Most use 16 [2].", [2]))
         groups.append(prompt.count("=== Paper"))
         ids = re.findall(r'=== Paper (\d+): "(.)', prompt)
         return json.dumps({"papers": [{"paper": int(n), "finding": f"{id_} uses n.", "quote": quotes[id_]} for n, id_ in ids] + [{"paper": 9, "finding": "x", "quote": "x"}]})
@@ -88,7 +88,7 @@ def test_survey_keeps_only_findings_whose_quote_is_in_the_paper():
     groups = []
     text, sources, note = ask.survey(p, Searcher(), CFG | {"survey_papers": 3, "read_together": 2}, llm)
     assert sorted(groups) == [1, 2]
-    assert (text, [s.paper_id for s in sources]) == ("Most use 16. [1]", ["c"])
+    assert (text, [s.paper_id for s in sources]) == ("Most use 16 (F et al., 2025). [1]", ["c"])
     assert "3 papers, 2 had" in note and "a uses n." in note and "b uses n." not in note
 
 
