@@ -1,0 +1,55 @@
+== search: test
+config.yaml: 36 questions, hit@5 0.94 [0.81-0.99], hit@12 1.00 [0.90-1.00], MRR 0.89 [0.80-0.96], search 10377 ms (p95 13064)
+== search: final facts
+config.yaml: 15 questions, hit@5 0.93 [0.68-1.00], hit@12 0.93 [0.68-1.00], MRR 0.86 [0.69-1.00], search 11354 ms (p95 14449)
+== context precision
+test.jsonl: 36 questions, 13% of the passages help, average precision 0.83, no helpful passage for 0
+final-facts.jsonl: 15 questions, 15% of the passages help, average precision 0.91, no helpful passage for 0
+== answers: test
+Claude judged 6 answers that the rules did not call right: 6 right
+fact: 15 of 15 right (100%, 95% interval 78%-100%), 0 wrong, 0 conflicting, 0 incomplete, 0 marked, 0 refused; median 21 s, p95 28 s
+table: 21 of 21 right (100%, 95% interval 84%-100%), 0 wrong, 0 conflicting, 0 incomplete, 0 marked, 0 refused; median 19 s, p95 23 s
+none: 12 of 12 right (100%, 95% interval 74%-100%), 0 wrong, 0 conflicting, 0 incomplete, 0 marked, 0 refused; median 33 s, p95 38 s
+  every sentence verified: 14 of 14 right
+  a sentence not verified: 22 of 22 right
+== answers: final facts
+Claude judged 8 answers that the rules did not call right: 8 right
+none: 5 of 5 right (100%, 95% interval 48%-100%), 0 wrong, 0 conflicting, 0 incomplete, 0 marked, 0 refused; median 34 s, p95 36 s
+fact: 6 of 7 right (86%, 95% interval 42%-100%), 0 wrong, 0 conflicting, 0 incomplete, 0 marked, 1 refused; median 25 s, p95 33 s
+table: 8 of 8 right (100%, 95% interval 63%-100%), 0 wrong, 0 conflicting, 0 incomplete, 0 marked, 0 refused; median 21 s, p95 24 s
+  every sentence verified: 4 of 4 right
+  a sentence not verified: 10 of 10 right
+== lists
+100% of the right papers, 100% of the named papers right: Which papers from 2015 to 2024 use reinforcement learning or neural networks to route drones, alone or together with trucks?
+  missed: none; wrong: none
+100% of the right papers, 67% of the named papers right: Which papers use learning to solve inventory routing problems?
+  missed: none; wrong: bootaki2024location
+100% of the right papers, 26% of the named papers right: Which papers use reinforcement learning for vehicle routing with stochastic customer demands?
+  missed: none; wrong: balaji2019orl, basso2021dynamic, chen2019can, chen2026dynamic, habib2022multi, joe2020deep, li2026sequential, maity2025electric, maity2026vehicle, najar2026demand, nazari2018reinforcement, osman2026solving, sultana2021fast, wu2025enhancing
+75% of the right papers, 75% of the named papers right: Which papers since 2020 propose learning methods for multi-depot vehicle routing?
+  missed: shahbazian2025knowledge, zhao2026solving, zou2026collective; wrong: bdeir2021rp, movahedkor2026hybrid, shen2026transformer
+83% of the right papers, 56% of the named papers right: Which papers from 2019 to 2024 address min-max routing, where the longest route should be as short as possible?
+  missed: liang2024bignn; wrong: bogyrbayeva2023deep, deng2024multi, wang2023neural, zhang2022learning
+88% of the right papers, 78% of the named papers right: Which papers use machine learning inside column generation or branch-and-price?
+  missed: ibrahim2020capacitated; wrong: hansknecht2018cuts, you2026two
+88% of the right papers, 37% of the named papers right: Which papers use learning for vehicle routing with a heterogeneous fleet?
+  missed: liu20242d; wrong: bektur2024reinforcement, chen2025solving, fu2026deep, hua2025camp, li2025optimizing, li2026reinforcement, lu2026vehicle, mozhdehi2024edge, seth2026ai, wan2025deep, wu2026efficient, xue2026reinforcement
+100% of the right papers, 62% of the named papers right: Which papers up to 2019 use pointer networks for routing or other combinatorial problems?
+  missed: none; wrong: dai2017learning, joshi2019learning, milan2017data
+100% of the right papers, 25% of the named papers right: Which papers since 2022 apply learning to orienteering problems?
+  missed: none; wrong: berto2025rl4co, chenguang2025efficient, dat2025hsevo, drakulic2025goal, jiang2025large, lin2024cross, son2023meta, ye2024reevo, zheng2024udc
+100% of the right papers, 25% of the named papers right: Which papers handle split deliveries, where one customer may be served by several vehicles?
+  missed: none; wrong: dastpak2026deep, drakulic2025goal, levin2022deep, luttmann2024neural, xin2021multi, xu2021reinforcement
+10 questions: 93% of the right papers named (93% in the answer itself), 55% of the named papers right; median 32 s
+== summaries
+many 77.9 s | How do papers decide how much inference time or search a learned routing solver should spend?
+many 52.9 s | What kinds of test-time data augmentation do neural routing solvers use?
+many 50.5 s | How do papers make neural routing solvers work with asymmetric or real road-network distances?
+many 78.8 s | What do papers say about the trade-off between solution quality and inference time of learned solvers?
+many 57.1 s | How do learned solvers handle precedence constraints such as pickups before deliveries?
+many 61.3 s | What reasons do papers give for why neural solvers trained on small instances perform poorly on larger ones?
+many 42.6 s | How do papers decompose multi-objective routing problems for neural methods?
+many 48.9 s | What alternatives to the greedy rollout baseline do papers propose for training with REINFORCE?
+many 59.5 s | How do papers evaluate learned solvers on real-world instances rather than random ones?
+many 58.8 s | How do papers combine learned models with classical metaheuristics such as genetic algorithms or large neighborhood search?
+done

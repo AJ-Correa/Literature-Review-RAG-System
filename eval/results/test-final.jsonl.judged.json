@@ -1,0 +1,26 @@
+{
+ "6f9f7d2e1c9df391": [
+  "right",
+  "The question asks for the factor by which the random guess of n0 is off in the local policies of Zahavy et al. (2018). The expected answer is 2, and the answer under test states \"a factor of at most 2\" as its main answer, so it gives the expected value for the question asked. The extra detail about the guess being drawn as n0 = n/2^i with i uniform over {1, ..., log2(n)}, giving probability 1/log(n), is additional context and does not contradict the expected answer. I have not checked the cited sources myself, so this verdict rests on matching the expected answer."
+ ],
+ "24b94e1f5fa542c6": [
+  "right",
+  "The question asks which early stopping patience was selected for NEO-DSU, and the expected answer is 15. The answer to test states that 15 was the selected patience, chosen from the search range {15, 20}. It gives the expected value for the asked setting and does not present any other value as the selected one, so the reader is not left unsure which value answers the question."
+ ],
+ "50a8c6c3f428950e": [
+  "right",
+  "The question asks for PyVRP's average cost on OVRP with 50 nodes in the unified knowledge embedded RL framework paper. The answer to test gives 6.507, which matches the expected answer. It also labels the other PyVRP OVRP value it mentions, 9.725, as the 100-node result, so the reader can tell which value answers the question. I checked the value against the expected answer only; I did not check the cited sources myself."
+ ],
+ "5dc853a36dc730d8": [
+  "right",
+  "The question asks for the CVRP200 gap of the GFlowNet prior with active search. The answer to test gives 1.47% for that exact setting (GFlowNet prior, active search posterior, CVRP200, Gap (%)), which matches the expected answer. It also names the table and reference row, so the reader can tell which value is meant."
+ ],
+ "b2789279cab33eb9": [
+  "right",
+  "The question asks for the share of TSPTW-50 hard-constraint instances that UCPO with the POMO backbone fails to solve. The expected answer is 1.32%. The answer under test gives 1.32% for UCPO with POMO (warm-started) on TSPTW-50 Hard, and states that this is the share of instances it fails to solve. It also gives 0.13% for the separate cold-start variant UCPO* (POMO), but labels it clearly as a different setting, so it does not confuse which value answers the question."
+ ],
+ "dff868969ea65600": [
+  "right",
+  "The answer gives 11.83 as GRPO's best-checkpoint test cost in the single-seed TSP-200 check (seed 42), which matches the expected answer. The extra note about batch size 128 and non-comparability with the size-50 and size-100 tables is context, not a competing value, so it does not leave the reader unsure which number answers the question."
+ ]
+}
